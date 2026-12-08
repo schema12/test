@@ -1,0 +1,1978 @@
+{
+  "Cell": "a5/display53",
+  "VariantCount": 10,
+  "Truncated": false,
+  "TruncationReason": null,
+  "Variants": [
+    {
+      "Variant": 0,
+      "Preprocess": "\u539F\u59CB\u5C45\u4E2D\u88C1\u526A",
+      "RawText": "\u99AC\u99AC",
+      "DecodedText": "\u99AC",
+      "Confidence": 0.6431773900985718,
+      "IsValidGlyph": true,
+      "IsStableCandidate": false,
+      "IsAccepted": true,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6\u9AD8\u4E8E\u5F53\u524D\u7ED3\u679C\uFF0C\u5DF2\u63A5\u53D7",
+      "ReplacedPrevious": true,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.97628253698349,
+          "Top2Text": "1",
+          "Top2Confidence": 0.001679811510257423,
+          "BlankText": "",
+          "BlankConfidence": 0.97628253698349
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.7496339082717896,
+          "Top2Text": "A",
+          "Top2Confidence": 0.013874287717044353,
+          "BlankText": "",
+          "BlankConfidence": 0.7496339082717896
+        },
+        {
+          "Step": 2,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.5657865405082703,
+          "Top2Text": "",
+          "Top2Confidence": 0.29572081565856934,
+          "BlankText": "",
+          "BlankConfidence": 0.29572081565856934
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.7275835275650024,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.026978880167007446,
+          "BlankText": "",
+          "BlankConfidence": 0.7275835275650024
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.8970439434051514,
+          "Top2Text": "d",
+          "Top2Confidence": 0.008748053573071957,
+          "BlankText": "",
+          "BlankConfidence": 0.8970439434051514
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.8704648613929749,
+          "Top2Text": " ",
+          "Top2Confidence": 0.022163134068250656,
+          "BlankText": "",
+          "BlankConfidence": 0.8704648613929749
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9357573390007019,
+          "Top2Text": " ",
+          "Top2Confidence": 0.025260867550969124,
+          "BlankText": "",
+          "BlankConfidence": 0.9357573390007019
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9313924908638,
+          "Top2Text": " ",
+          "Top2Confidence": 0.005856921896338463,
+          "BlankText": "",
+          "BlankConfidence": 0.9313924908638
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.7194303870201111,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.06219274923205376,
+          "BlankText": "",
+          "BlankConfidence": 0.7194303870201111
+        },
+        {
+          "Step": 9,
+          "Top1Text": "",
+          "Top1Confidence": 0.44730669260025024,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.4279472231864929,
+          "BlankText": "",
+          "BlankConfidence": 0.44730669260025024
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.906493067741394,
+          "Top2Text": "l",
+          "Top2Confidence": 0.007586352527141571,
+          "BlankText": "",
+          "BlankConfidence": 0.906493067741394
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.9331001043319702,
+          "Top2Text": " ",
+          "Top2Confidence": 0.00889403186738491,
+          "BlankText": "",
+          "BlankConfidence": 0.9331001043319702
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9047226309776306,
+          "Top2Text": " ",
+          "Top2Confidence": 0.029086172580718994,
+          "BlankText": "",
+          "BlankConfidence": 0.9047226309776306
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.9396442174911499,
+          "Top2Text": " ",
+          "Top2Confidence": 0.014022733084857464,
+          "BlankText": "",
+          "BlankConfidence": 0.9396442174911499
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.7348563075065613,
+          "Top2Text": ".",
+          "Top2Confidence": 0.014760607853531837,
+          "BlankText": "",
+          "BlankConfidence": 0.7348563075065613
+        },
+        {
+          "Step": 15,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.7205681800842285,
+          "Top2Text": "",
+          "Top2Confidence": 0.17529845237731934,
+          "BlankText": "",
+          "BlankConfidence": 0.17529845237731934
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.7243785858154297,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.0346384160220623,
+          "BlankText": "",
+          "BlankConfidence": 0.7243785858154297
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.8664030432701111,
+          "Top2Text": "0",
+          "Top2Confidence": 0.009078092873096466,
+          "BlankText": "",
+          "BlankConfidence": 0.8664030432701111
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.7815418243408203,
+          "Top2Text": ")",
+          "Top2Confidence": 0.04998918995261192,
+          "BlankText": "",
+          "BlankConfidence": 0.7815418243408203
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.9148119688034058,
+          "Top2Text": ")",
+          "Top2Confidence": 0.019370131194591522,
+          "BlankText": "",
+          "BlankConfidence": 0.9148119688034058
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 1,
+      "Preprocess": "\u57FA\u7840\u88C1\u526A/\u534A\u5F84",
+      "RawText": "\u99AC",
+      "DecodedText": "\u99AC",
+      "Confidence": 0.29274761825799944,
+      "IsValidGlyph": true,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6 0.29 \u4E0D\u9AD8\u4E8E\u5F53\u524D 0.64",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9892951250076294,
+          "Top2Text": "1",
+          "Top2Confidence": 0.0006507913931272924,
+          "BlankText": "",
+          "BlankConfidence": 0.9892951250076294
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.852782130241394,
+          "Top2Text": "E",
+          "Top2Confidence": 0.013286350294947624,
+          "BlankText": "",
+          "BlankConfidence": 0.852782130241394
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.5877552032470703,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.2955269515514374,
+          "BlankText": "",
+          "BlankConfidence": 0.5877552032470703
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.8570212721824646,
+          "Top2Text": "\u5468",
+          "Top2Confidence": 0.008447421714663506,
+          "BlankText": "",
+          "BlankConfidence": 0.8570212721824646
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.8743045926094055,
+          "Top2Text": ")",
+          "Top2Confidence": 0.009094253182411194,
+          "BlankText": "",
+          "BlankConfidence": 0.8743045926094055
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.9178615808486938,
+          "Top2Text": ")",
+          "Top2Confidence": 0.020325884222984314,
+          "BlankText": "",
+          "BlankConfidence": 0.9178615808486938
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9600025415420532,
+          "Top2Text": " ",
+          "Top2Confidence": 0.012627378106117249,
+          "BlankText": "",
+          "BlankConfidence": 0.9600025415420532
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9520031213760376,
+          "Top2Text": " ",
+          "Top2Confidence": 0.004153963644057512,
+          "BlankText": "",
+          "BlankConfidence": 0.9520031213760376
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.8379096984863281,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.04764924570918083,
+          "BlankText": "",
+          "BlankConfidence": 0.8379096984863281
+        },
+        {
+          "Step": 9,
+          "Top1Text": "",
+          "Top1Confidence": 0.710588276386261,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.18257857859134674,
+          "BlankText": "",
+          "BlankConfidence": 0.710588276386261
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.9062697887420654,
+          "Top2Text": "]",
+          "Top2Confidence": 0.006091536954045296,
+          "BlankText": "",
+          "BlankConfidence": 0.9062697887420654
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.9318349361419678,
+          "Top2Text": ")",
+          "Top2Confidence": 0.012668787501752377,
+          "BlankText": "",
+          "BlankConfidence": 0.9318349361419678
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9546279907226562,
+          "Top2Text": " ",
+          "Top2Confidence": 0.009918458759784698,
+          "BlankText": "",
+          "BlankConfidence": 0.9546279907226562
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.9619274735450745,
+          "Top2Text": " ",
+          "Top2Confidence": 0.008520237170159817,
+          "BlankText": "",
+          "BlankConfidence": 0.9619274735450745
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.8506584167480469,
+          "Top2Text": "E",
+          "Top2Confidence": 0.00928440224379301,
+          "BlankText": "",
+          "BlankConfidence": 0.8506584167480469
+        },
+        {
+          "Step": 15,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.45038095116615295,
+          "Top2Text": "",
+          "Top2Confidence": 0.4357742369174957,
+          "BlankText": "",
+          "BlankConfidence": 0.4357742369174957
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.8431828618049622,
+          "Top2Text": "\u5C40",
+          "Top2Confidence": 0.008598525077104568,
+          "BlankText": "",
+          "BlankConfidence": 0.8431828618049622
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.8506993055343628,
+          "Top2Text": ")",
+          "Top2Confidence": 0.02491462416946888,
+          "BlankText": "",
+          "BlankConfidence": 0.8506993055343628
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.6809765696525574,
+          "Top2Text": ")",
+          "Top2Confidence": 0.21101021766662598,
+          "BlankText": "",
+          "BlankConfidence": 0.6809765696525574
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.8814629912376404,
+          "Top2Text": ")",
+          "Top2Confidence": 0.04425949230790138,
+          "BlankText": "",
+          "BlankConfidence": 0.8814629912376404
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 2,
+      "Preprocess": "\u57FA\u7840\u88C1\u526A/\u534A\u5F84",
+      "RawText": "\u99AC\u99AC\u99AC",
+      "DecodedText": "\u99AC",
+      "Confidence": 0.5604526400566101,
+      "IsValidGlyph": true,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6 0.56 \u4E0D\u9AD8\u4E8E\u5F53\u524D 0.64",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9805272817611694,
+          "Top2Text": "1",
+          "Top2Confidence": 0.0017892763717100024,
+          "BlankText": "",
+          "BlankConfidence": 0.9805272817611694
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.8397253155708313,
+          "Top2Text": "J",
+          "Top2Confidence": 0.013050849549472332,
+          "BlankText": "",
+          "BlankConfidence": 0.8397253155708313
+        },
+        {
+          "Step": 2,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.5073005557060242,
+          "Top2Text": "",
+          "Top2Confidence": 0.35392776131629944,
+          "BlankText": "",
+          "BlankConfidence": 0.35392776131629944
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.6526463627815247,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.2555529475212097,
+          "BlankText": "",
+          "BlankConfidence": 0.6526463627815247
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.8894861936569214,
+          "Top2Text": "l",
+          "Top2Confidence": 0.011475639417767525,
+          "BlankText": "",
+          "BlankConfidence": 0.8894861936569214
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.8964524865150452,
+          "Top2Text": "l",
+          "Top2Confidence": 0.008187763392925262,
+          "BlankText": "",
+          "BlankConfidence": 0.8964524865150452
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9635181427001953,
+          "Top2Text": " ",
+          "Top2Confidence": 0.004198742099106312,
+          "BlankText": "",
+          "BlankConfidence": 0.9635181427001953
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9592861533164978,
+          "Top2Text": " ",
+          "Top2Confidence": 0.0034039109013974667,
+          "BlankText": "",
+          "BlankConfidence": 0.9592861533164978
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.8641883134841919,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.031222743913531303,
+          "BlankText": "",
+          "BlankConfidence": 0.8641883134841919
+        },
+        {
+          "Step": 9,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.6155532002449036,
+          "Top2Text": "",
+          "Top2Confidence": 0.3407670557498932,
+          "BlankText": "",
+          "BlankConfidence": 0.3407670557498932
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.9236131906509399,
+          "Top2Text": "l",
+          "Top2Confidence": 0.009469365701079369,
+          "BlankText": "",
+          "BlankConfidence": 0.9236131906509399
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.9354614019393921,
+          "Top2Text": " ",
+          "Top2Confidence": 0.006142785307019949,
+          "BlankText": "",
+          "BlankConfidence": 0.9354614019393921
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9432138204574585,
+          "Top2Text": " ",
+          "Top2Confidence": 0.004907994065433741,
+          "BlankText": "",
+          "BlankConfidence": 0.9432138204574585
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.9571523666381836,
+          "Top2Text": " ",
+          "Top2Confidence": 0.004549308214336634,
+          "BlankText": "",
+          "BlankConfidence": 0.9571523666381836
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.8589957356452942,
+          "Top2Text": " ",
+          "Top2Confidence": 0.005838560871779919,
+          "BlankText": "",
+          "BlankConfidence": 0.8589957356452942
+        },
+        {
+          "Step": 15,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.5585042238235474,
+          "Top2Text": "",
+          "Top2Confidence": 0.3534160256385803,
+          "BlankText": "",
+          "BlankConfidence": 0.3534160256385803
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.7390885949134827,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.16217981278896332,
+          "BlankText": "",
+          "BlankConfidence": 0.7390885949134827
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.8234817981719971,
+          "Top2Text": "l",
+          "Top2Confidence": 0.017925741150975227,
+          "BlankText": "",
+          "BlankConfidence": 0.8234817981719971
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.7650958895683289,
+          "Top2Text": "l",
+          "Top2Confidence": 0.02583865448832512,
+          "BlankText": "",
+          "BlankConfidence": 0.7650958895683289
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.8383800387382507,
+          "Top2Text": ")",
+          "Top2Confidence": 0.02908964641392231,
+          "BlankText": "",
+          "BlankConfidence": 0.8383800387382507
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 3,
+      "Preprocess": "\u57FA\u7840\u88C1\u526A/\u534A\u5F84",
+      "RawText": "",
+      "DecodedText": "",
+      "Confidence": 0,
+      "IsValidGlyph": false,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6 0.00 \u4E0D\u9AD8\u4E8E\u5F53\u524D 0.64",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9725325703620911,
+          "Top2Text": "(",
+          "Top2Confidence": 0.001583241974003613,
+          "BlankText": "",
+          "BlankConfidence": 0.9725325703620911
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.7645803689956665,
+          "Top2Text": "E",
+          "Top2Confidence": 0.024690493941307068,
+          "BlankText": "",
+          "BlankConfidence": 0.7645803689956665
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.6084411144256592,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.2522152066230774,
+          "BlankText": "",
+          "BlankConfidence": 0.6084411144256592
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.6918812990188599,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.10723407566547394,
+          "BlankText": "",
+          "BlankConfidence": 0.6918812990188599
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.8734692931175232,
+          "Top2Text": "i",
+          "Top2Confidence": 0.006079798098653555,
+          "BlankText": "",
+          "BlankConfidence": 0.8734692931175232
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.9378557801246643,
+          "Top2Text": " ",
+          "Top2Confidence": 0.010413382202386856,
+          "BlankText": "",
+          "BlankConfidence": 0.9378557801246643
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.8911924958229065,
+          "Top2Text": " ",
+          "Top2Confidence": 0.05469562113285065,
+          "BlankText": "",
+          "BlankConfidence": 0.8911924958229065
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.910481333732605,
+          "Top2Text": " ",
+          "Top2Confidence": 0.009373655542731285,
+          "BlankText": "",
+          "BlankConfidence": 0.910481333732605
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.7646335959434509,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.04025788977742195,
+          "BlankText": "",
+          "BlankConfidence": 0.7646335959434509
+        },
+        {
+          "Step": 9,
+          "Top1Text": "",
+          "Top1Confidence": 0.5042135119438171,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.38729947805404663,
+          "BlankText": "",
+          "BlankConfidence": 0.5042135119438171
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.8853580951690674,
+          "Top2Text": "i",
+          "Top2Confidence": 0.005952260456979275,
+          "BlankText": "",
+          "BlankConfidence": 0.8853580951690674
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.941991925239563,
+          "Top2Text": " ",
+          "Top2Confidence": 0.006567317992448807,
+          "BlankText": "",
+          "BlankConfidence": 0.941991925239563
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9260771870613098,
+          "Top2Text": " ",
+          "Top2Confidence": 0.025261681526899338,
+          "BlankText": "",
+          "BlankConfidence": 0.9260771870613098
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.8815398812294006,
+          "Top2Text": " ",
+          "Top2Confidence": 0.034645333886146545,
+          "BlankText": "",
+          "BlankConfidence": 0.8815398812294006
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.7291342616081238,
+          "Top2Text": "E",
+          "Top2Confidence": 0.02157157100737095,
+          "BlankText": "",
+          "BlankConfidence": 0.7291342616081238
+        },
+        {
+          "Step": 15,
+          "Top1Text": "",
+          "Top1Confidence": 0.5017440915107727,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.32977092266082764,
+          "BlankText": "",
+          "BlankConfidence": 0.5017440915107727
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.6811200380325317,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.09466620534658432,
+          "BlankText": "",
+          "BlankConfidence": 0.6811200380325317
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.8124202489852905,
+          "Top2Text": ")",
+          "Top2Confidence": 0.015937693417072296,
+          "BlankText": "",
+          "BlankConfidence": 0.8124202489852905
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.8153119683265686,
+          "Top2Text": ")",
+          "Top2Confidence": 0.03366442769765854,
+          "BlankText": "",
+          "BlankConfidence": 0.8153119683265686
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.8589300513267517,
+          "Top2Text": ")",
+          "Top2Confidence": 0.03012983687222004,
+          "BlankText": "",
+          "BlankConfidence": 0.8589300513267517
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 4,
+      "Preprocess": "\u57FA\u7840\u88C1\u526A/\u534A\u5F84",
+      "RawText": "",
+      "DecodedText": "",
+      "Confidence": 0,
+      "IsValidGlyph": false,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u53D8\u4F53 4 \u7EC4\u4EF6\u89C6\u56FE\u4EC5\u63A5\u53D7 \u8ECA/\u99AC \u7C7B\u5B57\u5F62",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9890897870063782,
+          "Top2Text": "(",
+          "Top2Confidence": 0.0013182424008846283,
+          "BlankText": "",
+          "BlankConfidence": 0.9890897870063782
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.8852640390396118,
+          "Top2Text": "5",
+          "Top2Confidence": 0.020898163318634033,
+          "BlankText": "",
+          "BlankConfidence": 0.8852640390396118
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.9076058864593506,
+          "Top2Text": "i",
+          "Top2Confidence": 0.00941387191414833,
+          "BlankText": "",
+          "BlankConfidence": 0.9076058864593506
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.9039594531059265,
+          "Top2Text": "3",
+          "Top2Confidence": 0.009640894830226898,
+          "BlankText": "",
+          "BlankConfidence": 0.9039594531059265
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.936892032623291,
+          "Top2Text": ")",
+          "Top2Confidence": 0.012732994742691517,
+          "BlankText": "",
+          "BlankConfidence": 0.936892032623291
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.9739161133766174,
+          "Top2Text": " ",
+          "Top2Confidence": 0.0032264154870063066,
+          "BlankText": "",
+          "BlankConfidence": 0.9739161133766174
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9829488396644592,
+          "Top2Text": " ",
+          "Top2Confidence": 0.0015970247332006693,
+          "BlankText": "",
+          "BlankConfidence": 0.9829488396644592
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9486312866210938,
+          "Top2Text": "5",
+          "Top2Confidence": 0.005185852758586407,
+          "BlankText": "",
+          "BlankConfidence": 0.9486312866210938
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.848472535610199,
+          "Top2Text": "\u4E0E",
+          "Top2Confidence": 0.02032926119863987,
+          "BlankText": "",
+          "BlankConfidence": 0.848472535610199
+        },
+        {
+          "Step": 9,
+          "Top1Text": "",
+          "Top1Confidence": 0.9214808344841003,
+          "Top2Text": " ",
+          "Top2Confidence": 0.015860823914408684,
+          "BlankText": "",
+          "BlankConfidence": 0.9214808344841003
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.958165168762207,
+          "Top2Text": ")",
+          "Top2Confidence": 0.005833035334944725,
+          "BlankText": "",
+          "BlankConfidence": 0.958165168762207
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.9750133156776428,
+          "Top2Text": ")",
+          "Top2Confidence": 0.0028964970260858536,
+          "BlankText": "",
+          "BlankConfidence": 0.9750133156776428
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9834396243095398,
+          "Top2Text": " ",
+          "Top2Confidence": 0.001949158962816,
+          "BlankText": "",
+          "BlankConfidence": 0.9834396243095398
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.9645150303840637,
+          "Top2Text": " ",
+          "Top2Confidence": 0.002216990338638425,
+          "BlankText": "",
+          "BlankConfidence": 0.9645150303840637
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.8557367920875549,
+          "Top2Text": "5",
+          "Top2Confidence": 0.027058091014623642,
+          "BlankText": "",
+          "BlankConfidence": 0.8557367920875549
+        },
+        {
+          "Step": 15,
+          "Top1Text": "",
+          "Top1Confidence": 0.8677749037742615,
+          "Top2Text": " ",
+          "Top2Confidence": 0.021755823865532875,
+          "BlankText": "",
+          "BlankConfidence": 0.8677749037742615
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.8667253255844116,
+          "Top2Text": ")",
+          "Top2Confidence": 0.015581504441797733,
+          "BlankText": "",
+          "BlankConfidence": 0.8667253255844116
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.9372075200080872,
+          "Top2Text": ")",
+          "Top2Confidence": 0.026061760261654854,
+          "BlankText": "",
+          "BlankConfidence": 0.9372075200080872
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.9319856762886047,
+          "Top2Text": ")",
+          "Top2Confidence": 0.018288249149918556,
+          "BlankText": "",
+          "BlankConfidence": 0.9319856762886047
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.9347149729728699,
+          "Top2Text": ")",
+          "Top2Confidence": 0.01308613270521164,
+          "BlankText": "",
+          "BlankConfidence": 0.9347149729728699
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 5,
+      "Preprocess": "\u57FA\u7840\u88C1\u526A/\u534A\u5F84",
+      "RawText": "",
+      "DecodedText": "",
+      "Confidence": 0,
+      "IsValidGlyph": false,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u53D8\u4F53 5 \u7EC4\u4EF6\u89C6\u56FE\u4EC5\u63A5\u53D7 \u8ECA/\u99AC \u7C7B\u5B57\u5F62",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9787300229072571,
+          "Top2Text": "(",
+          "Top2Confidence": 0.0020669777877628803,
+          "BlankText": "",
+          "BlankConfidence": 0.9787300229072571
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.8558402061462402,
+          "Top2Text": "l",
+          "Top2Confidence": 0.029063453897833824,
+          "BlankText": "",
+          "BlankConfidence": 0.8558402061462402
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.8995975255966187,
+          "Top2Text": "l",
+          "Top2Confidence": 0.015756601467728615,
+          "BlankText": "",
+          "BlankConfidence": 0.8995975255966187
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.9018532633781433,
+          "Top2Text": "D",
+          "Top2Confidence": 0.0071218302473425865,
+          "BlankText": "",
+          "BlankConfidence": 0.9018532633781433
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.9044742584228516,
+          "Top2Text": ")",
+          "Top2Confidence": 0.027629239484667778,
+          "BlankText": "",
+          "BlankConfidence": 0.9044742584228516
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.8798118233680725,
+          "Top2Text": ")",
+          "Top2Confidence": 0.04760951176285744,
+          "BlankText": "",
+          "BlankConfidence": 0.8798118233680725
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9671162962913513,
+          "Top2Text": " ",
+          "Top2Confidence": 0.0024150325916707516,
+          "BlankText": "",
+          "BlankConfidence": 0.9671162962913513
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9270471930503845,
+          "Top2Text": "5",
+          "Top2Confidence": 0.004449018277227879,
+          "BlankText": "",
+          "BlankConfidence": 0.9270471930503845
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.8548939824104309,
+          "Top2Text": "l",
+          "Top2Confidence": 0.025725774466991425,
+          "BlankText": "",
+          "BlankConfidence": 0.8548939824104309
+        },
+        {
+          "Step": 9,
+          "Top1Text": "",
+          "Top1Confidence": 0.9260790348052979,
+          "Top2Text": " ",
+          "Top2Confidence": 0.014562675729393959,
+          "BlankText": "",
+          "BlankConfidence": 0.9260790348052979
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.9378116726875305,
+          "Top2Text": ")",
+          "Top2Confidence": 0.006589986849576235,
+          "BlankText": "",
+          "BlankConfidence": 0.9378116726875305
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.910120964050293,
+          "Top2Text": ")",
+          "Top2Confidence": 0.04647461697459221,
+          "BlankText": "",
+          "BlankConfidence": 0.910120964050293
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9501242637634277,
+          "Top2Text": ")",
+          "Top2Confidence": 0.006323189474642277,
+          "BlankText": "",
+          "BlankConfidence": 0.9501242637634277
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.9363993406295776,
+          "Top2Text": "e",
+          "Top2Confidence": 0.00485262693837285,
+          "BlankText": "",
+          "BlankConfidence": 0.9363993406295776
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.8198227882385254,
+          "Top2Text": "s",
+          "Top2Confidence": 0.020343279466032982,
+          "BlankText": "",
+          "BlankConfidence": 0.8198227882385254
+        },
+        {
+          "Step": 15,
+          "Top1Text": "",
+          "Top1Confidence": 0.8172731995582581,
+          "Top2Text": "s",
+          "Top2Confidence": 0.030717633664608,
+          "BlankText": "",
+          "BlankConfidence": 0.8172731995582581
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.8653639554977417,
+          "Top2Text": " ",
+          "Top2Confidence": 0.009169398806989193,
+          "BlankText": "",
+          "BlankConfidence": 0.8653639554977417
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.8664206862449646,
+          "Top2Text": ")",
+          "Top2Confidence": 0.06824764609336853,
+          "BlankText": "",
+          "BlankConfidence": 0.8664206862449646
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.7435196042060852,
+          "Top2Text": ")",
+          "Top2Confidence": 0.17863155901432037,
+          "BlankText": "",
+          "BlankConfidence": 0.7435196042060852
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.9078367948532104,
+          "Top2Text": ")",
+          "Top2Confidence": 0.03383556753396988,
+          "BlankText": "",
+          "BlankConfidence": 0.9078367948532104
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 6,
+      "Preprocess": "\u57FA\u7840\u88C1\u526A/\u534A\u5F84",
+      "RawText": "",
+      "DecodedText": "",
+      "Confidence": 0,
+      "IsValidGlyph": false,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6 0.00 \u4E0D\u9AD8\u4E8E\u5F53\u524D 0.64",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9841058850288391,
+          "Top2Text": "1",
+          "Top2Confidence": 0.0010786943603307009,
+          "BlankText": "",
+          "BlankConfidence": 0.9841058850288391
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.8430091738700867,
+          "Top2Text": "E",
+          "Top2Confidence": 0.012354889884591103,
+          "BlankText": "",
+          "BlankConfidence": 0.8430091738700867
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.6856193542480469,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.23019355535507202,
+          "BlankText": "",
+          "BlankConfidence": 0.6856193542480469
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.8569517135620117,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.016454432159662247,
+          "BlankText": "",
+          "BlankConfidence": 0.8569517135620117
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.8793889284133911,
+          "Top2Text": "3",
+          "Top2Confidence": 0.008483580313622952,
+          "BlankText": "",
+          "BlankConfidence": 0.8793889284133911
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.9533764719963074,
+          "Top2Text": " ",
+          "Top2Confidence": 0.004088233225047588,
+          "BlankText": "",
+          "BlankConfidence": 0.9533764719963074
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9669018387794495,
+          "Top2Text": " ",
+          "Top2Confidence": 0.006552794948220253,
+          "BlankText": "",
+          "BlankConfidence": 0.9669018387794495
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9473874568939209,
+          "Top2Text": " ",
+          "Top2Confidence": 0.0032516908831894398,
+          "BlankText": "",
+          "BlankConfidence": 0.9473874568939209
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.8465672731399536,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.06762859970331192,
+          "BlankText": "",
+          "BlankConfidence": 0.8465672731399536
+        },
+        {
+          "Step": 9,
+          "Top1Text": "",
+          "Top1Confidence": 0.8130376935005188,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.10077465325593948,
+          "BlankText": "",
+          "BlankConfidence": 0.8130376935005188
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.9074056148529053,
+          "Top2Text": "a",
+          "Top2Confidence": 0.00487921666353941,
+          "BlankText": "",
+          "BlankConfidence": 0.9074056148529053
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.9500619173049927,
+          "Top2Text": " ",
+          "Top2Confidence": 0.00383921735920012,
+          "BlankText": "",
+          "BlankConfidence": 0.9500619173049927
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9659689664840698,
+          "Top2Text": " ",
+          "Top2Confidence": 0.005890338681638241,
+          "BlankText": "",
+          "BlankConfidence": 0.9659689664840698
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.9528051614761353,
+          "Top2Text": " ",
+          "Top2Confidence": 0.006649545393884182,
+          "BlankText": "",
+          "BlankConfidence": 0.9528051614761353
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.8574175238609314,
+          "Top2Text": "E",
+          "Top2Confidence": 0.007087872363626957,
+          "BlankText": "",
+          "BlankConfidence": 0.8574175238609314
+        },
+        {
+          "Step": 15,
+          "Top1Text": "",
+          "Top1Confidence": 0.5607349276542664,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.3394871652126312,
+          "BlankText": "",
+          "BlankConfidence": 0.5607349276542664
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.8515533804893494,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.0118331890553236,
+          "BlankText": "",
+          "BlankConfidence": 0.8515533804893494
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.8529360294342041,
+          "Top2Text": ")",
+          "Top2Confidence": 0.00932967197149992,
+          "BlankText": "",
+          "BlankConfidence": 0.8529360294342041
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.8268228769302368,
+          "Top2Text": ")",
+          "Top2Confidence": 0.04962199926376343,
+          "BlankText": "",
+          "BlankConfidence": 0.8268228769302368
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.9004161357879639,
+          "Top2Text": ")",
+          "Top2Confidence": 0.023255713284015656,
+          "BlankText": "",
+          "BlankConfidence": 0.9004161357879639
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 7,
+      "Preprocess": "\u76D8\u9762\u5C45\u4E2D\u002B\u7070\u5EA6",
+      "RawText": "",
+      "DecodedText": "",
+      "Confidence": 0,
+      "IsValidGlyph": false,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6 0.00 \u4E0D\u9AD8\u4E8E\u5F53\u524D 0.64",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9452551007270813,
+          "Top2Text": "(",
+          "Top2Confidence": 0.016977060586214066,
+          "BlankText": "",
+          "BlankConfidence": 0.9452551007270813
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.8764675855636597,
+          "Top2Text": "(",
+          "Top2Confidence": 0.006191043648868799,
+          "BlankText": "",
+          "BlankConfidence": 0.8764675855636597
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.5589816570281982,
+          "Top2Text": ".",
+          "Top2Confidence": 0.14403018355369568,
+          "BlankText": "",
+          "BlankConfidence": 0.5589816570281982
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.5521183013916016,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.2027658373117447,
+          "BlankText": "",
+          "BlankConfidence": 0.5521183013916016
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.8890273571014404,
+          "Top2Text": "l",
+          "Top2Confidence": 0.006099235266447067,
+          "BlankText": "",
+          "BlankConfidence": 0.8890273571014404
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.9151102304458618,
+          "Top2Text": " ",
+          "Top2Confidence": 0.009834867902100086,
+          "BlankText": "",
+          "BlankConfidence": 0.9151102304458618
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.8993014097213745,
+          "Top2Text": " ",
+          "Top2Confidence": 0.04348227009177208,
+          "BlankText": "",
+          "BlankConfidence": 0.8993014097213745
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9388816356658936,
+          "Top2Text": " ",
+          "Top2Confidence": 0.009168429300189018,
+          "BlankText": "",
+          "BlankConfidence": 0.9388816356658936
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.8009375929832458,
+          "Top2Text": ".",
+          "Top2Confidence": 0.033541593700647354,
+          "BlankText": "",
+          "BlankConfidence": 0.8009375929832458
+        },
+        {
+          "Step": 9,
+          "Top1Text": "",
+          "Top1Confidence": 0.5945824384689331,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.15332837402820587,
+          "BlankText": "",
+          "BlankConfidence": 0.5945824384689331
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.8943628072738647,
+          "Top2Text": ".",
+          "Top2Confidence": 0.01107748132199049,
+          "BlankText": "",
+          "BlankConfidence": 0.8943628072738647
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.9563411474227905,
+          "Top2Text": " ",
+          "Top2Confidence": 0.004049384500831366,
+          "BlankText": "",
+          "BlankConfidence": 0.9563411474227905
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9137489199638367,
+          "Top2Text": " ",
+          "Top2Confidence": 0.02031373232603073,
+          "BlankText": "",
+          "BlankConfidence": 0.9137489199638367
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.8995323777198792,
+          "Top2Text": " ",
+          "Top2Confidence": 0.03877149522304535,
+          "BlankText": "",
+          "BlankConfidence": 0.8995323777198792
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.8000572323799133,
+          "Top2Text": "d",
+          "Top2Confidence": 0.009044695645570755,
+          "BlankText": "",
+          "BlankConfidence": 0.8000572323799133
+        },
+        {
+          "Step": 15,
+          "Top1Text": "",
+          "Top1Confidence": 0.5332561135292053,
+          "Top2Text": ".",
+          "Top2Confidence": 0.1561407893896103,
+          "BlankText": "",
+          "BlankConfidence": 0.5332561135292053
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.5281178951263428,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.20235846936702728,
+          "BlankText": "",
+          "BlankConfidence": 0.5281178951263428
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.9004263877868652,
+          "Top2Text": ".",
+          "Top2Confidence": 0.006600351072847843,
+          "BlankText": "",
+          "BlankConfidence": 0.9004263877868652
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.8496266603469849,
+          "Top2Text": "e",
+          "Top2Confidence": 0.006319439969956875,
+          "BlankText": "",
+          "BlankConfidence": 0.8496266603469849
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.9160215854644775,
+          "Top2Text": ")",
+          "Top2Confidence": 0.009998585097491741,
+          "BlankText": "",
+          "BlankConfidence": 0.9160215854644775
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 8,
+      "Preprocess": "\u76D8\u9762\u5C45\u4E2D\u002B\u7070\u5EA6",
+      "RawText": "\u99AC",
+      "DecodedText": "\u99AC",
+      "Confidence": 0.27461573034524916,
+      "IsValidGlyph": true,
+      "IsStableCandidate": false,
+      "IsAccepted": false,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6 0.27 \u4E0D\u9AD8\u4E8E\u5F53\u524D 0.64",
+      "ReplacedPrevious": false,
+      "PreviousResult": null,
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9465048313140869,
+          "Top2Text": "(",
+          "Top2Confidence": 0.012225924991071224,
+          "BlankText": "",
+          "BlankConfidence": 0.9465048313140869
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.7788379192352295,
+          "Top2Text": "l",
+          "Top2Confidence": 0.014312869869172573,
+          "BlankText": "",
+          "BlankConfidence": 0.7788379192352295
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.6312141418457031,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.08750272542238235,
+          "BlankText": "",
+          "BlankConfidence": 0.6312141418457031
+        },
+        {
+          "Step": 3,
+          "Top1Text": "",
+          "Top1Confidence": 0.49238935112953186,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.3258700966835022,
+          "BlankText": "",
+          "BlankConfidence": 0.49238935112953186
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.8563421368598938,
+          "Top2Text": "3",
+          "Top2Confidence": 0.004961336962878704,
+          "BlankText": "",
+          "BlankConfidence": 0.8563421368598938
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.9547932147979736,
+          "Top2Text": " ",
+          "Top2Confidence": 0.008150456473231316,
+          "BlankText": "",
+          "BlankConfidence": 0.9547932147979736
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9256596565246582,
+          "Top2Text": " ",
+          "Top2Confidence": 0.029304107651114464,
+          "BlankText": "",
+          "BlankConfidence": 0.9256596565246582
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9399751424789429,
+          "Top2Text": " ",
+          "Top2Confidence": 0.009091767482459545,
+          "BlankText": "",
+          "BlankConfidence": 0.9399751424789429
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.7914578914642334,
+          "Top2Text": "E",
+          "Top2Confidence": 0.015216433443129063,
+          "BlankText": "",
+          "BlankConfidence": 0.7914578914642334
+        },
+        {
+          "Step": 9,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.42248573899269104,
+          "Top2Text": "",
+          "Top2Confidence": 0.4148991107940674,
+          "BlankText": "",
+          "BlankConfidence": 0.4148991107940674
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.87939453125,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.010564610362052917,
+          "BlankText": "",
+          "BlankConfidence": 0.87939453125
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.947009265422821,
+          "Top2Text": " ",
+          "Top2Confidence": 0.007776197977364063,
+          "BlankText": "",
+          "BlankConfidence": 0.947009265422821
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9451324343681335,
+          "Top2Text": " ",
+          "Top2Confidence": 0.017530595883727074,
+          "BlankText": "",
+          "BlankConfidence": 0.9451324343681335
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.8630802035331726,
+          "Top2Text": " ",
+          "Top2Confidence": 0.049935393035411835,
+          "BlankText": "",
+          "BlankConfidence": 0.8630802035331726
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.7928493618965149,
+          "Top2Text": " ",
+          "Top2Confidence": 0.012977362610399723,
+          "BlankText": "",
+          "BlankConfidence": 0.7928493618965149
+        },
+        {
+          "Step": 15,
+          "Top1Text": "",
+          "Top1Confidence": 0.5387300252914429,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.1206398531794548,
+          "BlankText": "",
+          "BlankConfidence": 0.5387300252914429
+        },
+        {
+          "Step": 16,
+          "Top1Text": "",
+          "Top1Confidence": 0.45444950461387634,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.30929502844810486,
+          "BlankText": "",
+          "BlankConfidence": 0.45444950461387634
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.7845245599746704,
+          "Top2Text": ".",
+          "Top2Confidence": 0.010877666994929314,
+          "BlankText": "",
+          "BlankConfidence": 0.7845245599746704
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.7956852912902832,
+          "Top2Text": ")",
+          "Top2Confidence": 0.017431193962693214,
+          "BlankText": "",
+          "BlankConfidence": 0.7956852912902832
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.8621552586555481,
+          "Top2Text": ")",
+          "Top2Confidence": 0.02163568325340748,
+          "BlankText": "",
+          "BlankConfidence": 0.8621552586555481
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    },
+    {
+      "Variant": 9,
+      "Preprocess": "\u76D8\u9762\u5C45\u4E2D\u002B\u7070\u5EA6",
+      "RawText": "\u99AC\u99AC\u99AC",
+      "DecodedText": "\u99AC",
+      "Confidence": 0.8576482534408569,
+      "IsValidGlyph": true,
+      "IsStableCandidate": true,
+      "IsAccepted": true,
+      "RejectReason": "\u7F6E\u4FE1\u5EA6\u9AD8\u4E8E\u5F53\u524D\u7ED3\u679C\uFF0C\u5DF2\u63A5\u53D7",
+      "ReplacedPrevious": true,
+      "PreviousResult": "\u99AC 0.64",
+      "Timesteps": [
+        {
+          "Step": 0,
+          "Top1Text": "",
+          "Top1Confidence": 0.9889574646949768,
+          "Top2Text": "1",
+          "Top2Confidence": 0.000814948056358844,
+          "BlankText": "",
+          "BlankConfidence": 0.9889574646949768
+        },
+        {
+          "Step": 1,
+          "Top1Text": "",
+          "Top1Confidence": 0.9286649227142334,
+          "Top2Text": "1",
+          "Top2Confidence": 0.003014227142557502,
+          "BlankText": "",
+          "BlankConfidence": 0.9286649227142334
+        },
+        {
+          "Step": 2,
+          "Top1Text": "",
+          "Top1Confidence": 0.5976157784461975,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.2982710003852844,
+          "BlankText": "",
+          "BlankConfidence": 0.5976157784461975
+        },
+        {
+          "Step": 3,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.8757463693618774,
+          "Top2Text": "",
+          "Top2Confidence": 0.10435013473033905,
+          "BlankText": "",
+          "BlankConfidence": 0.10435013473033905
+        },
+        {
+          "Step": 4,
+          "Top1Text": "",
+          "Top1Confidence": 0.9582216739654541,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.0026466702111065388,
+          "BlankText": "",
+          "BlankConfidence": 0.9582216739654541
+        },
+        {
+          "Step": 5,
+          "Top1Text": "",
+          "Top1Confidence": 0.9714602828025818,
+          "Top2Text": " ",
+          "Top2Confidence": 0.00247739115729928,
+          "BlankText": "",
+          "BlankConfidence": 0.9714602828025818
+        },
+        {
+          "Step": 6,
+          "Top1Text": "",
+          "Top1Confidence": 0.9737939834594727,
+          "Top2Text": " ",
+          "Top2Confidence": 0.00713430205360055,
+          "BlankText": "",
+          "BlankConfidence": 0.9737939834594727
+        },
+        {
+          "Step": 7,
+          "Top1Text": "",
+          "Top1Confidence": 0.9780615568161011,
+          "Top2Text": " ",
+          "Top2Confidence": 0.0035624795127660036,
+          "BlankText": "",
+          "BlankConfidence": 0.9780615568161011
+        },
+        {
+          "Step": 8,
+          "Top1Text": "",
+          "Top1Confidence": 0.9413851499557495,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.004608579445630312,
+          "BlankText": "",
+          "BlankConfidence": 0.9413851499557495
+        },
+        {
+          "Step": 9,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.8182727098464966,
+          "Top2Text": "",
+          "Top2Confidence": 0.15461920201778412,
+          "BlankText": "",
+          "BlankConfidence": 0.15461920201778412
+        },
+        {
+          "Step": 10,
+          "Top1Text": "",
+          "Top1Confidence": 0.864951491355896,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.09389317780733109,
+          "BlankText": "",
+          "BlankConfidence": 0.864951491355896
+        },
+        {
+          "Step": 11,
+          "Top1Text": "",
+          "Top1Confidence": 0.979482889175415,
+          "Top2Text": " ",
+          "Top2Confidence": 0.0013801191234961152,
+          "BlankText": "",
+          "BlankConfidence": 0.979482889175415
+        },
+        {
+          "Step": 12,
+          "Top1Text": "",
+          "Top1Confidence": 0.9749882817268372,
+          "Top2Text": " ",
+          "Top2Confidence": 0.005158275831490755,
+          "BlankText": "",
+          "BlankConfidence": 0.9749882817268372
+        },
+        {
+          "Step": 13,
+          "Top1Text": "",
+          "Top1Confidence": 0.9656111598014832,
+          "Top2Text": " ",
+          "Top2Confidence": 0.01005932129919529,
+          "BlankText": "",
+          "BlankConfidence": 0.9656111598014832
+        },
+        {
+          "Step": 14,
+          "Top1Text": "",
+          "Top1Confidence": 0.9301834106445312,
+          "Top2Text": " ",
+          "Top2Confidence": 0.004363066051155329,
+          "BlankText": "",
+          "BlankConfidence": 0.9301834106445312
+        },
+        {
+          "Step": 15,
+          "Top1Text": "",
+          "Top1Confidence": 0.5113334059715271,
+          "Top2Text": "\u99AC",
+          "Top2Confidence": 0.3906077742576599,
+          "BlankText": "",
+          "BlankConfidence": 0.5113334059715271
+        },
+        {
+          "Step": 16,
+          "Top1Text": "\u99AC",
+          "Top1Confidence": 0.878925621509552,
+          "Top2Text": "",
+          "Top2Confidence": 0.10181563347578049,
+          "BlankText": "",
+          "BlankConfidence": 0.10181563347578049
+        },
+        {
+          "Step": 17,
+          "Top1Text": "",
+          "Top1Confidence": 0.9192264676094055,
+          "Top2Text": ".",
+          "Top2Confidence": 0.007660118397325277,
+          "BlankText": "",
+          "BlankConfidence": 0.9192264676094055
+        },
+        {
+          "Step": 18,
+          "Top1Text": "",
+          "Top1Confidence": 0.900263249874115,
+          "Top2Text": ")",
+          "Top2Confidence": 0.006419195327907801,
+          "BlankText": "",
+          "BlankConfidence": 0.900263249874115
+        },
+        {
+          "Step": 19,
+          "Top1Text": "",
+          "Top1Confidence": 0.9072271585464478,
+          "Top2Text": ")",
+          "Top2Confidence": 0.013007516972720623,
+          "BlankText": "",
+          "BlankConfidence": 0.9072271585464478
+        }
+      ],
+      "Truncated": false,
+      "TruncationReason": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "a6a5",
+      "From": "a6",
+      "To": "a5",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "a5"
+      ],
+      "Candidates": "n",
+      "CombinedBoardFen": "xx1xkxxxx/9/1x2a2x1/2x1x1x2/n1r6/4C4/X3X1X1X/1X2P1PX1/9/XX1XKXX1X",
+      "Recognized": true,
+      "Moves": "a6a5n",
+      "Diagnostics": "confirmedFen=xx1xkxxxx/9/1x2a2x1/x1x1x1x2/2r6/4C4/X3X1X1X/1X2P1PX1/9/XX1XKXX1X b R2A2C2P3N2B2r1a1c2p5n2b2 6 4 | readFen=xx1xkxxxx/9/1x2a2x1/2x1x1x2/n1r6/4C4/X3X1X1X/1X2P1PX1/9/XX1XKXX1X | reconcileFen=xx1xkxxxx/9/1x2a2x1/2x1x1x2/n1r6/4C4/X3X1X1X/1X2P1PX1/9/XX1XKXX1X | changedCells=3 | unresolved= | candidates=1 | pending=a6a5 | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    }
+  ]
+}

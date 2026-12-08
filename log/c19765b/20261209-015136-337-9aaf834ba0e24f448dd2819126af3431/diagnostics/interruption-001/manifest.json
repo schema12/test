@@ -1,0 +1,44 @@
+{
+  "RunId": "20261209-015136-337-9aaf834ba0e24f448dd2819126af3431",
+  "DiagnosticId": "interruption-001",
+  "Time": "2026-12-09T01:56:27.2162874\u002B08:00",
+  "InterruptionType": "PausedAmbiguity",
+  "Phase": "PausedAmbiguity",
+  "Reason": "\u7B2C2\u884C\u7B2C5\u5217\u7684\u68CB\u5B50\u8EAB\u4EFD\u65E0\u6CD5\u786E\u8BA4\uFF08\u7B2C2\u884C\u7B2C5\u5217\uFF1A\u6574\u76D8\u8BC6\u522B r 66% / n 21%\uFF1BOCR \u65E0\u7ED3\u679C\uFF1B\u89C4\u5219\u53EF\u89E3\u91CA\u683C 1\uFF0C\u9700\u8BC1\u636E\u683C 0\uFF0C\u5019\u9009\u7EBF 3\uFF0C\u5C1D\u8BD5\u7EC4\u5408 3\uFF0C\u6210\u529F 0\uFF1B\u6574\u76D8\u6838\u9A8C\uFF1Acandidates=1 outcome=changed-uncertain\uFF09\u3002\n\u5355\u5B57\u8BC6\u522B\u5373\u4F7F\u8BFB\u5F97\u5F88\u51C6\u4E5F\u53EA\u662F\u5019\u9009\uFF1A\u6309\u89C4\u5219\uFF0C\u5019\u9009\u5199\u56DE\u540E\u6574\u76D8\u5FC5\u987B\u6070\u597D\u5BF9\u5E94\u4E00\u6761\u5408\u6CD5\u63ED\u68CB\u7740\u6CD5\u624D\u4F1A\u91C7\u7EB3\uFF1B\u82E5\u7EA2\u9ED1\u672A\u5B9A\u6216\u5B58\u5728\u591A\u6761\u5408\u6CD5\u7EBF\uFF0C\u5C31\u4E0D\u731C\u6D4B\u3001\u4E0D\u6539\u52A8\u68CB\u8C31\u3002\u8BF7\u6838\u5BF9\u8FD9\u51E0\u683C\u540E\u6821\u51C6\u3002\n\u672A\u731C\u6D4B\u8EAB\u4EFD\uFF0C\u68CB\u8C31\u4FDD\u6301\u5230\u4E0A\u4E00\u624B\u3002\u8BF7\u70B9\u51FB\u9875\u9762\u4E0A\u7684\u300C\u6682\u505C\u5E76\u6821\u6B63\u300D\u76F4\u63A5\u6838\u5BF9\u8FD9\u51E0\u683C\uFF1B\u5DF2\u8BB0\u5F55\u7684\u68CB\u8C31\u4F1A\u4FDD\u7559\u5E76\u63A5\u7EED\uFF08\u5BF9\u65B9\u82E5\u5DF2\u5E94\u624B\uFF0C\u7167\u5F53\u524D\u753B\u9762\u6838\u5BF9\u5373\u53EF\uFF09\u3002",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "Ply": 37,
+  "CurrentFen": "x3kx2x/9/2p2ap2/3R2x1x/4N4/p3C1P1P/9/1X2P2X1/9/1A2K2bX b R1A1P1N1B2r1c1p1n1b1 1 19",
+  "StartFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1",
+  "MoveTokens": "a3a4P h7h0b i3i4P b7b0p a0b0A c6c5c d0e1N c5c0 g3g4P e6e5n e3e4R c9e7r g0e2P d9e8a e1c0 b9c7p f0e1C h9g7p e4e5 e7d7 c3c4C e9d9 c0d2 g9e7a e1d1 e7d6 e5e6 e8f7 d1d6 d7d6 e6d6 d9e9 c4e4 a6a5p d2c4 a5a4 c4e5",
+  "RedToMove": false,
+  "ControllerRed": true,
+  "Calibration": {
+    "Left": 263.0845375133836,
+    "Top": 206.804654843771,
+    "Right": 834.0222494505515,
+    "Bottom": 843.5592810591104,
+    "RedAtTop": false
+  },
+  "Window": {
+    "Id": 8784420,
+    "Pid": 23156,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 12 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": -6,
+    "Y": 23,
+    "Width": 1097,
+    "Height": 965,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": "e7/display22",
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "ocr-raw-trace.json",
+    "fusion-trace.json",
+    "matcher-trace.json",
+    "exception.txt"
+  ]
+}
