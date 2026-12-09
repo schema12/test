@@ -1,0 +1,72 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "c3c4",
+      "From": "c3",
+      "To": "c4",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "c4"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxxx/9/1x5x1/x1x3x2/4a3p/P1N3B2/4X3X/1X5X1/9/XXXXKXXXX",
+      "Recognized": true,
+      "Moves": "c3c4N",
+      "Diagnostics": "confirmedFen=xxxxkxxxx/9/1x5x1/x1x3x2/4a3p/P5B2/2X1X3X/1X5X1/9/XXXXKXXXX w R2A2C2P4N2B1r2a1c2p4n2b2 4 3 | readFen=xxxxkxxxx/9/1x5x1/x1x3x2/4a3p/P1N3B2/4X3X/1X5X1/9/XXXXKXXXX | reconcileFen=xxxxkxxxx/9/1x5x1/x1x3x2/4a3p/P1N3B2/4X3X/1X5X1/9/XXXXKXXXX | changedCells=3 | unresolved= | candidates=1 | pending=c3c4 | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 1,
+      "Move": "b9c7",
+      "From": "b9",
+      "To": "c7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "c7"
+      ],
+      "Candidates": "r",
+      "CombinedBoardFen": "x1xxkx1xx/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX",
+      "Recognized": true,
+      "Moves": "b9c7r",
+      "Diagnostics": "confirmedFen=xxxxkx1xx/9/1x2b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX b R1A2C2P4N1B1r2c2p4n2b1 2 6 | readFen=x1xxkx1xx/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX | reconcileFen=x1xxkx1xx/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX | changedCells=3 | unresolved= | candidates=2 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 2,
+      "Move": "b9a7",
+      "From": "b9",
+      "To": "a7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "c7"
+      ],
+      "Candidates": "r",
+      "CombinedBoardFen": "x1xxkx1xx/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX",
+      "Recognized": true,
+      "Moves": "b9c7r",
+      "Diagnostics": "confirmedFen=xxxxkx1xx/9/1x2b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX b R1A2C2P4N1B1r2c2p4n2b1 2 6 | readFen=x1xxkx1xx/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX | reconcileFen=x1xxkx1xx/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX | changedCells=3 | unresolved= | candidates=2 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 3,
+      "Move": "h2h9",
+      "From": "h2",
+      "To": "h9",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "h9"
+      ],
+      "Candidates": "c",
+      "CombinedBoardFen": "x1xxkx1c1/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X7/9/XXXXKXXXX",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=x1xxkx1xx/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X5X1/9/XXXXKXXXX w R1A2C2P4N1B1r1c2p4n2b1 3 7 | readFen=x1xxkx1c1/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X7/9/XXXXKXXXX | reconcileFen=x1xxkx1c1/9/1xr1b2x1/x5x2/2a5p/P1N2RB2/8X/1X7/9/XXXXKXXXX | changedCells=4 | unresolved= | candidates=1 | pending=h2h9 | outcome=no-legal-successor",
+      "Accepted": false,
+      "RejectReason": "\u5F53\u524D\u68CB\u5B50\u4E0D\u80FD\u5BF9\u5E94\u5DF2\u8BB0\u5F55\u5C40\u9762\u7684\u5408\u6CD5\u540E\u7EE7"
+    }
+  ]
+}
