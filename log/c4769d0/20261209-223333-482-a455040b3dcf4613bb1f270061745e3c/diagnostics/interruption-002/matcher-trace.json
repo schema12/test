@@ -1,0 +1,803 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "a9a8",
+      "From": "a9",
+      "To": "a8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 1,
+      "Move": "a9a7",
+      "From": "a9",
+      "To": "a7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 2,
+      "Move": "a9a6",
+      "From": "a9",
+      "To": "a6",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 3,
+      "Move": "b9c7",
+      "From": "b9",
+      "To": "c7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 4,
+      "Move": "b9a7",
+      "From": "b9",
+      "To": "a7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 5,
+      "Move": "c9e7",
+      "From": "c9",
+      "To": "e7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 6,
+      "Move": "c9a7",
+      "From": "c9",
+      "To": "a7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 7,
+      "Move": "d9e8",
+      "From": "d9",
+      "To": "e8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 8,
+      "Move": "d9c8",
+      "From": "d9",
+      "To": "c8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 9,
+      "Move": "e9e8",
+      "From": "e9",
+      "To": "e8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 10,
+      "Move": "f9g8",
+      "From": "f9",
+      "To": "g8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 11,
+      "Move": "f9e8",
+      "From": "f9",
+      "To": "e8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 12,
+      "Move": "g9i7",
+      "From": "g9",
+      "To": "i7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 13,
+      "Move": "g9e7",
+      "From": "g9",
+      "To": "e7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 14,
+      "Move": "i9h9",
+      "From": "i9",
+      "To": "h9",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 15,
+      "Move": "i9i8",
+      "From": "i9",
+      "To": "i8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 16,
+      "Move": "i9i7",
+      "From": "i9",
+      "To": "i7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 17,
+      "Move": "b7c7",
+      "From": "b7",
+      "To": "c7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 18,
+      "Move": "b7d7",
+      "From": "b7",
+      "To": "d7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 19,
+      "Move": "b7e7",
+      "From": "b7",
+      "To": "e7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 20,
+      "Move": "b7f7",
+      "From": "b7",
+      "To": "f7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 21,
+      "Move": "b7g7",
+      "From": "b7",
+      "To": "g7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 22,
+      "Move": "b7a7",
+      "From": "b7",
+      "To": "a7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 23,
+      "Move": "b7b6",
+      "From": "b7",
+      "To": "b6",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 24,
+      "Move": "b7b5",
+      "From": "b7",
+      "To": "b5",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 25,
+      "Move": "b7b4",
+      "From": "b7",
+      "To": "b4",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 26,
+      "Move": "b7b3",
+      "From": "b7",
+      "To": "b3",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 27,
+      "Move": "b7b8",
+      "From": "b7",
+      "To": "b8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 28,
+      "Move": "h7i7",
+      "From": "h7",
+      "To": "i7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 29,
+      "Move": "h7g7",
+      "From": "h7",
+      "To": "g7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 30,
+      "Move": "h7f7",
+      "From": "h7",
+      "To": "f7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 31,
+      "Move": "h7e7",
+      "From": "h7",
+      "To": "e7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 32,
+      "Move": "h7d7",
+      "From": "h7",
+      "To": "d7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 33,
+      "Move": "h7c7",
+      "From": "h7",
+      "To": "c7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 34,
+      "Move": "h7h6",
+      "From": "h7",
+      "To": "h6",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 35,
+      "Move": "h7h5",
+      "From": "h7",
+      "To": "h5",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 36,
+      "Move": "h7h4",
+      "From": "h7",
+      "To": "h4",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 37,
+      "Move": "h7h3",
+      "From": "h7",
+      "To": "h3",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 38,
+      "Move": "h7h2",
+      "From": "h7",
+      "To": "h2",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 39,
+      "Move": "h7h1",
+      "From": "h7",
+      "To": "h1",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 40,
+      "Move": "h7h8",
+      "From": "h7",
+      "To": "h8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 41,
+      "Move": "c6c5",
+      "From": "c6",
+      "To": "c5",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 42,
+      "Move": "e6e5",
+      "From": "e6",
+      "To": "e5",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 43,
+      "Move": "g6g5",
+      "From": "g6",
+      "To": "g5",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 44,
+      "Move": "i6i5",
+      "From": "i6",
+      "To": "i5",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 45,
+      "Move": "a5a4",
+      "From": "a5",
+      "To": "a4",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "N",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X",
+      "Recognized": true,
+      "Moves": "i6i5a h0g2N",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1 | readFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x1x2/p7a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X | changedCells=5 | unresolved= | candidates=46 | pending=- | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 46,
+      "Move": "c2e2",
+      "From": "c2",
+      "To": "e2",
+      "RuleExplained": [
+        "e2"
+      ],
+      "NeedsEvidence": [],
+      "Candidates": "",
+      "CombinedBoardFen": "xxxxkxxAx/9/1x5x1/2x1x4/p5c1a/9/X1X1X1X1X/1XC3N2/9/X1XXKX2X",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=xxxxkxxAx/9/1x5x1/2x1x4/p5c1a/9/X1X1X1X1X/1XC3N2/9/X1XXKXX1X w R2A1C1P5N1B2r2a1c1p4n2b2 3 3 | readFen=xxxxkxxAx/9/1x5x1/2x1x4/p5c1a/9/X1X1X1X1X/1XC3N2/9/X1XXKX2X | reconcileFen=xxxxkxxAx/9/1x5x1/2x1x4/p5c1a/9/X1X1X1X1X/1XC3N2/9/X1XXKX2X | changedCells=3 | unresolved=e2 | candidates=0 | pending=- | outcome=changed-uncertain",
+      "Accepted": false,
+      "RejectReason": "\u53D1\u751F\u53D8\u5316\u7684\u683C\u5B50\u5C1A\u4E0D\u80FD\u786E\u5B9A\uFF1A\u7B2C8\u884C\u7B2C5\u5217"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "RunId": "20261209-223333-482-a455040b3dcf4613bb1f270061745e3c",
+  "DiagnosticId": "interruption-002",
+  "Time": "2026-12-09T22:34:44.8548499\u002B08:00",
+  "InterruptionType": "PausedVerification",
+  "Phase": "PausedVerification",
+  "Reason": "\u5DF2\u53D1\u9001\u7684\u7740\u6CD5 e5e2 \u5728 20 \u79D2\u5185\u672A\u5F97\u5230\u68CB\u76D8\u786E\u8BA4\uFF0C\u5DF2\u6682\u505C\u4EE5\u907F\u514D\u91CD\u590D\u70B9\u51FB\u3002\n\u68CB\u8C31\u5DF2\u4FDD\u7559\u3002\u82E5\u76EE\u6807\u7A97\u53E3\u672A\u54CD\u5E94\uFF0C\u8BF7\u70B9\u51FB\u300C\u91CD\u65B0\u5B9A\u4F4D\u300D\u540E\u7EE7\u7EED\u3002",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "Ply": 6,
+  "CurrentFen": "xxxxkxxAx/9/1x5x1/2x1x4/p3c3a/9/X1X1X1X1X/1XC1R1N2/4P4/X1XXK3X b R1A1C1P4N1B2r2a1c1p4n2b2 6 4",
+  "StartFen": "xxxxkxxAx/9/1x5x1/2x1x1x1x/p8/9/X1X1X1X1X/1XC6/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c2p4n2b2 0 1",
+  "MoveTokens": "i6i5a h0g2N g6g5c g0e2R g5e5 f0e1P",
+  "RedToMove": false,
+  "ControllerRed": false,
+  "Calibration": {
+    "Left": 269.1754464545713,
+    "Top": 222.19460072043086,
+    "Right": 853.1073058770096,
+    "Bottom": 873.1459691807155,
+    "RedAtTop": true
+  },
+  "Window": {
+    "Id": 5964014,
+    "Pid": 18552,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 12 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": 1,
+    "Y": 10,
+    "Width": 1122,
+    "Height": 1011,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": "e2/display22",
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "ocr-raw-trace.json",
+    "fusion-trace.json",
+    "matcher-trace.json",
+    "exception.txt"
+  ]
+}

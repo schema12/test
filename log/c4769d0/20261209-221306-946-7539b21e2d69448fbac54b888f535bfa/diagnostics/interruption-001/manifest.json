@@ -1,0 +1,44 @@
+{
+  "RunId": "20261209-221306-946-7539b21e2d69448fbac54b888f535bfa",
+  "DiagnosticId": "interruption-001",
+  "Time": "2026-12-09T22:13:12.8097409\u002B08:00",
+  "InterruptionType": "Exception",
+  "Phase": "PausedVerification",
+  "Reason": "Object reference not set to an instance of an object.",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "Ply": 0,
+  "CurrentFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1",
+  "StartFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1",
+  "MoveTokens": "",
+  "RedToMove": true,
+  "ControllerRed": true,
+  "Calibration": {
+    "Left": 269.1137241667717,
+    "Top": 222.17963748016086,
+    "Right": 853.1806515497072,
+    "Bottom": 873.1715045504938,
+    "RedAtTop": false
+  },
+  "Window": {
+    "Id": 5964014,
+    "Pid": 18552,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 12 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": 1,
+    "Y": 10,
+    "Width": 1122,
+    "Height": 1011,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": null,
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "ocr-raw-trace.json",
+    "fusion-trace.json",
+    "matcher-trace.json",
+    "exception.txt"
+  ]
+}
