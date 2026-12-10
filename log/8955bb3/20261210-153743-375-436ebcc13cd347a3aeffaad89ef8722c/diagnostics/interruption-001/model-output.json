@@ -1,0 +1,8 @@
+{
+  "StartFen": "xxxxkxxxx/9/1x5x1/2x1x1x1x/p8/2A5P/X3X1X2/1X5X1/9/XXXXKXXXX b R2A1C2P4N2B2r2a2c2p4n2b2 0 1",
+  "CurrentFen": "x1xxk1x1x/4c4/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2R1PX1/9/XX1XKXX1X b C2P3N2B2r1a2c1p1n2b1 12 7",
+  "Diagnosis": null,
+  "Unresolved": [
+    "e2"
+  ]
+}

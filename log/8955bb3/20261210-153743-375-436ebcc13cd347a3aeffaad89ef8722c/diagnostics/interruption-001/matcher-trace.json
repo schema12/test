@@ -1,0 +1,55 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "h9g7",
+      "From": "h9",
+      "To": "g7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "g7"
+      ],
+      "Candidates": "r",
+      "CombinedBoardFen": "xxxxkxx1x/9/1x4rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X5X1/9/XXXXKXXXX",
+      "Recognized": true,
+      "Moves": "h9g7r g3g4R",
+      "Diagnostics": "confirmedFen=xxxxkxxxx/9/1x5x1/8x/p1p1p1b2/8P/X2A1AX2/1X5X1/9/XXXXKXXXX b R2C2P4N2B2r2a2c2p2n2b1 6 4 | readFen=xxxxkxx1x/9/1x4rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X5X1/9/XXXXKXXXX | reconcileFen=xxxxkxx1x/9/1x4rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X5X1/9/XXXXKXXXX | changedCells=5 | unresolved= | candidates=1 | pending=h9g7 | outcome=matched",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 1,
+      "Move": "c0e2",
+      "From": "c0",
+      "To": "e2",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "e2"
+      ],
+      "Candidates": "R",
+      "CombinedBoardFen": "x1xxk1x1x/4c4/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2R1PX1/9/XX1XKXX1X",
+      "Recognized": true,
+      "Moves": "c0e2R",
+      "Diagnostics": "route=c0e2 | confirmedFen=x1xxk1x1x/4c4/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X4PX1/9/XXXXKXX1X w R1C2P3N2B2r1a2c1p1n2b1 11 7 | readFen=x1xxk1x1x/4c4/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2R1PX1/9/XX1XKXX1X | reconcileFen=x1xxk1x1x/4c4/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2R1PX1/9/XX1XKXX1X | changedCells=3 | unresolved= | outcome=matched-reveal",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 2,
+      "Move": "e8e2",
+      "From": "e8",
+      "To": "e2",
+      "RuleExplained": [
+        "e2"
+      ],
+      "NeedsEvidence": [],
+      "Candidates": "",
+      "CombinedBoardFen": "x1xxk1x1x/9/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2N1PX1/9/XX1XKX2X",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=x1xxk1x1x/4c4/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2R1PX1/9/XX1XKXX1X b C2P3N2B2r1a2c1p1n2b1 12 7 | readFen=x1xxk1x1x/9/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2N1PX1/9/XX1XKX2X | reconcileFen=x1xxk1x1x/9/1xp3rx1/8x/p1p1p1b2/6R1P/X2A1A3/1X2N1PX1/9/XX1XKX2X | changedCells=4 | unresolved=e2 | candidates=0 | pending=e8e2 | outcome=changed-uncertain",
+      "Accepted": false,
+      "RejectReason": "\u53D1\u751F\u53D8\u5316\u7684\u683C\u5B50\u5C1A\u4E0D\u80FD\u786E\u5B9A\uFF1A\u7B2C8\u884C\u7B2C5\u5217"
+    }
+  ]
+}
