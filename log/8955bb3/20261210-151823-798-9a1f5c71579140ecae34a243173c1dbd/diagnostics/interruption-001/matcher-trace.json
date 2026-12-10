@@ -1,0 +1,55 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "a3a4",
+      "From": "a3",
+      "To": "a4",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "a4"
+      ],
+      "Candidates": "C",
+      "CombinedBoardFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX",
+      "Recognized": true,
+      "Moves": "a3a4C",
+      "Diagnostics": "route=a3a4 | confirmedFen=xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1 | readFen=xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX | reconcileFen=xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX | changedCells=2 | unresolved= | outcome=matched-reveal",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 1,
+      "Move": "b9a7",
+      "From": "b9",
+      "To": "a7",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "a7"
+      ],
+      "Candidates": "r",
+      "CombinedBoardFen": "x1xxkxxxx/9/rx5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX",
+      "Recognized": true,
+      "Moves": "b9a7r",
+      "Diagnostics": "route=b9a7 | confirmedFen=xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX b R2A2C1P5N2B2r2a2c2p5n2b2 1 1 | readFen=x1xxkxxxx/9/rx5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX | reconcileFen=x1xxkxxxx/9/rx5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX | changedCells=3 | unresolved= | outcome=matched-reveal",
+      "Accepted": true,
+      "RejectReason": ""
+    },
+    {
+      "PlanIndex": 2,
+      "Move": "a4a7",
+      "From": "a4",
+      "To": "a7",
+      "RuleExplained": [
+        "a7"
+      ],
+      "NeedsEvidence": [],
+      "Candidates": "",
+      "CombinedBoardFen": "x2xkxxxx/9/kx5x1/x1x1x1x1x/9/9/2X1X1X1X/1X5X1/9/XXXXKXXXX",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=x1xxkxxxx/9/rx5x1/x1x1x1x1x/9/C8/2X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C1P5N2B2r1a2c2p5n2b2 2 2 | readFen=x2xkxxxx/9/kx5x1/x1x1x1x1x/9/9/2X1X1X1X/1X5X1/9/XXXXKXXXX | reconcileFen=x2xkxxxx/9/kx5x1/x1x1x1x1x/9/9/2X1X1X1X/1X5X1/9/XXXXKXXXX | changedCells=4 | unresolved=a7 | candidates=0 | pending=a4a7 | outcome=changed-uncertain",
+      "Accepted": false,
+      "RejectReason": "\u53D1\u751F\u53D8\u5316\u7684\u683C\u5B50\u5C1A\u4E0D\u80FD\u786E\u5B9A\uFF1A\u7B2C3\u884C\u7B2C1\u5217"
+    }
+  ]
+}
