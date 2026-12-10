@@ -1,0 +1,38 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "e9e8",
+      "From": "e9",
+      "To": "e8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "f8"
+      ],
+      "Candidates": "n",
+      "CombinedBoardFen": "x1xxkxx2/5nN2/9/x5a2/3rB3b/P1p1p3C/9/1XP1P4/9/3AKX3",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=x1xxkxx2/6N2/3r5/x5a2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 b R2A1C1P2N1B1r1a1c2p3n1b1 13 7 | readFen=x1xxkxx2/5nN2/9/x5a2/3rB3b/P1p1p3C/9/1XP1P4/9/3AKX3 | reconcileFen=x1xxkxx2/5nN2/9/x5a2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 | changedCells=3 | unresolved= | candidates=2 | pending=- | outcome=single-ply-mismatch",
+      "Accepted": false,
+      "RejectReason": "\u5F53\u524D\u68CB\u5B50\u4E0D\u80FD\u5BF9\u5E94\u5DF2\u8BB0\u5F55\u5C40\u9762\u7684\u5408\u6CD5\u540E\u7EE7"
+    },
+    {
+      "PlanIndex": 1,
+      "Move": "f9g8",
+      "From": "f9",
+      "To": "g8",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "f8"
+      ],
+      "Candidates": "n",
+      "CombinedBoardFen": "x1xxkxx2/5nN2/9/x5a2/3rB3b/P1p1p3C/9/1XP1P4/9/3AKX3",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=x1xxkxx2/6N2/3r5/x5a2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 b R2A1C1P2N1B1r1a1c2p3n1b1 13 7 | readFen=x1xxkxx2/5nN2/9/x5a2/3rB3b/P1p1p3C/9/1XP1P4/9/3AKX3 | reconcileFen=x1xxkxx2/5nN2/9/x5a2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 | changedCells=3 | unresolved= | candidates=2 | pending=- | outcome=single-ply-mismatch",
+      "Accepted": false,
+      "RejectReason": "\u5F53\u524D\u68CB\u5B50\u4E0D\u80FD\u5BF9\u5E94\u5DF2\u8BB0\u5F55\u5C40\u9762\u7684\u5408\u6CD5\u540E\u7EE7"
+    }
+  ]
+}

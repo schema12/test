@@ -1,0 +1,6 @@
+{
+  "StartFen": "x1xxkxx2/5nN2/9/x5a2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 w R2A1C1P2N1B1r2a1c2p3b1 0 1",
+  "CurrentFen": "x1xxkxx2/9/9/x3nNa2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 w R2A1C1P2N1B1r2a1c2p3b1 14 8",
+  "Diagnosis": "failure=UnresolvedPieceIdentity | confirmedFen=x1xxkxx2/9/9/x3nNa2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 w R2A1C1P2N1B1r2a1c2p3b1 14 8 | readFen=x1xxkxx2/5nN2/9/x5a2/3rB3b/P1p1p3C/9/1XP1P4/9/3AKX3 | reconcileFen=x1xxkxx2/5nN2/9/x5a2/3nB3b/P1p1p3C/9/1XP1P4/9/3AKX3 | changedCells=4 | unresolved=f8 | candidates=1 | pending=f6g8 | outcome=unresolved-piece-identity",
+  "Unresolved": null
+}
