@@ -1,0 +1,49 @@
+{
+  "RunId": "20261211-124804-784-c00c5830ccb5419fa53607620e546b7a",
+  "DiagnosticId": "interruption-001",
+  "Time": "2026-12-11T12:52:16.5069746\u002B08:00",
+  "InterruptionType": "PausedVerification",
+  "Phase": "PausedVerification",
+  "Reason": "\u5DF2\u53D1\u9001\u7684\u7740\u6CD5 c5g5 \u5728 20 \u79D2\u5185\u672A\u5F97\u5230\u68CB\u76D8\u786E\u8BA4\uFF0C\u5DF2\u6682\u505C\u4EE5\u907F\u514D\u91CD\u590D\u70B9\u51FB\u3002\n\u68CB\u8C31\u5DF2\u4FDD\u7559\u3002\u82E5\u76EE\u6807\u7A97\u53E3\u672A\u54CD\u5E94\uFF0C\u8BF7\u70B9\u51FB\u300C\u91CD\u65B0\u5B9A\u4F4D\u300D\u540E\u7EE7\u7EED\u3002",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "GameEpoch": 1,
+  "RecoveryEpoch": 1,
+  "FrameId": 62,
+  "ReadId": 62,
+  "EvidenceChain": "session=20261211-124804-784-c00c5830ccb5419fa53607620e546b7a gameEpoch=1 recoveryEpoch=1 frame=62 read=62 -\u003E OCR -\u003E Fusion -\u003E Matcher -\u003E position",
+  "Ply": 29,
+  "CurrentFen": "A1x1kx2x/9/2p1p1n2/4x4/a1r3R1b/1r2P1P2/9/4C3B/9/1C1XKXXB1 b R1A1P2N1c2p2n1b1 2 15",
+  "StartFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1",
+  "MoveTokens": "g3g4P i6i5b c3c4P a6a5a e3e4P h7h0a i0h0B b9c7p i3i4R d9e8r i4h4 h9g7n h2i2B b7b0p a0b0C e8d8 a3a4N g9e7p h4h6 d8d4 h6g6 d4c4 c0e2C c4a4 b2b8A a4b4 b8a9 c6c5r g6g5",
+  "RedToMove": false,
+  "ControllerRed": false,
+  "Calibration": {
+    "Left": 269.1109433873812,
+    "Top": 223.17909035458626,
+    "Right": 853.1325056799055,
+    "Bottom": 873.8934343288521,
+    "RedAtTop": true
+  },
+  "Window": {
+    "Id": 19204462,
+    "Pid": 29336,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 9 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": 4,
+    "Y": 16,
+    "Width": 1122,
+    "Height": 1014,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": null,
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "ocr-raw-trace.json",
+    "fusion-trace.json",
+    "matcher-trace.json",
+    "exception.txt"
+  ]
+}
