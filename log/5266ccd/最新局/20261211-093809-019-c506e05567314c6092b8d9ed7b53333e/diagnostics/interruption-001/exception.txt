@@ -1,0 +1,12 @@
+System.InvalidOperationException
+HResult=-2146233079
+Message=窗口位置或大小改变，请重新标定
+Inner=
+StackTrace=   at PaddiXiangqi.External.WindowsExternalDesktop.MoveCoreAsync(ExternalWindow window, Double fromX, Double fromY, Double toX, Double toY, CancellationToken ct, Boolean finishSelection) in /_/PaddiChess/External/ExternalDesktop.cs:line 534
+   at PaddiXiangqi.Sessions.JieqiTakeoverSession.StepAsync(CancellationToken ct) in /_/PaddiChess/Sessions/JieqiTakeoverSession.cs:line 1103
+   at PaddiXiangqi.Sessions.JieqiTakeoverSession.RunAsync(CancellationToken ct) in /_/PaddiChess/Sessions/JieqiTakeoverSession.cs:line 805
+
+System.InvalidOperationException: 窗口位置或大小改变，请重新标定
+   at PaddiXiangqi.External.WindowsExternalDesktop.MoveCoreAsync(ExternalWindow window, Double fromX, Double fromY, Double toX, Double toY, CancellationToken ct, Boolean finishSelection) in /_/PaddiChess/External/ExternalDesktop.cs:line 534
+   at PaddiXiangqi.Sessions.JieqiTakeoverSession.StepAsync(CancellationToken ct) in /_/PaddiChess/Sessions/JieqiTakeoverSession.cs:line 1103
+   at PaddiXiangqi.Sessions.JieqiTakeoverSession.RunAsync(CancellationToken ct) in /_/PaddiChess/Sessions/JieqiTakeoverSession.cs:line 805

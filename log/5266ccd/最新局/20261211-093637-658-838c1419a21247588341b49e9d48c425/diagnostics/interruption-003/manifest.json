@@ -1,0 +1,49 @@
+{
+  "RunId": "20261211-093637-658-838c1419a21247588341b49e9d48c425",
+  "DiagnosticId": "interruption-003",
+  "Time": "2026-12-11T09:37:59.2503742\u002B08:00",
+  "InterruptionType": "PausedVerification",
+  "Phase": "PausedVerification",
+  "Reason": "\u5DF2\u53D1\u9001\u7684\u7740\u6CD5 b7b3 \u5728 20 \u79D2\u5185\u672A\u5F97\u5230\u68CB\u76D8\u786E\u8BA4\uFF0C\u5DF2\u6682\u505C\u4EE5\u907F\u514D\u91CD\u590D\u70B9\u51FB\u3002\n\u68CB\u8C31\u5DF2\u4FDD\u7559\u3002\u82E5\u76EE\u6807\u7A97\u53E3\u672A\u54CD\u5E94\uFF0C\u8BF7\u70B9\u51FB\u300C\u91CD\u65B0\u5B9A\u4F4D\u300D\u540E\u7EE7\u7EED\u3002",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "GameEpoch": 1,
+  "RecoveryEpoch": 1,
+  "FrameId": 17,
+  "ReadId": 17,
+  "EvidenceChain": "session=20261211-093637-658-838c1419a21247588341b49e9d48c425 gameEpoch=1 recoveryEpoch=1 frame=17 read=17 -\u003E OCR -\u003E Fusion -\u003E Matcher -\u003E position",
+  "Ply": 5,
+  "CurrentFen": "xxxxkxxxx/9/1x5x1/2x1B1x2/c7p/9/X1X1X3X/PX5X1/9/X1XXKXXXX b R2A2C2P4N2B1r2a2c1p4n2b2 2 3",
+  "StartFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1",
+  "MoveTokens": "g3g4B i6i5p g4e6 a6a5c b0a2P",
+  "RedToMove": false,
+  "ControllerRed": false,
+  "Calibration": {
+    "Left": 266.9895996199951,
+    "Top": 222.5814409391017,
+    "Right": 858.3656509414293,
+    "Bottom": 874.7328690638562,
+    "RedAtTop": true
+  },
+  "Window": {
+    "Id": 19204462,
+    "Pid": 29336,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 9 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": -6,
+    "Y": 15,
+    "Width": 1122,
+    "Height": 1014,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": null,
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "ocr-raw-trace.json",
+    "fusion-trace.json",
+    "matcher-trace.json",
+    "exception.txt"
+  ]
+}
