@@ -1,0 +1,50 @@
+{
+  "RunId": "20261211-224135-233-fbc46f6850e74794a6414dcf36ec0814",
+  "DiagnosticId": "interruption-001",
+  "Time": "2026-12-11T22:41:55.5376388\u002B08:00",
+  "InterruptionType": "PausedAmbiguity",
+  "Phase": "PausedAmbiguity",
+  "Reason": "\u7B2C5\u884C\u7B2C1\u5217\u7684\u68CB\u5B50\u8EAB\u4EFD\u65E0\u6CD5\u786E\u8BA4\uFF08\u7B2C5\u884C\u7B2C1\u5217\uFF1A\u6574\u76D8\u8BC6\u522B r 78% / n 7%\uFF1BOCR \u8F93\u51FA\u300C(\u300D8%\uFF0C\u4E0D\u5728\u652F\u6301\u5B57\u8868\u5185\uFF0C\u672A\u53C2\u4E0E\u878D\u5408\uFF1B\u5355\u5B57\u4E0D\u662F\u6709\u6548\u68CB\u5B50\u5019\u9009\uFF0C\u672A\u53C2\u4E0E\u878D\u5408\uFF1B\u9501\u5B9A\u8DEF\u7EBF a6a5\uFF1B\u5019\u9009\u7EBF 1\uFF0C\u5C1D\u8BD5\u7EC4\u5408 0\uFF0C\u6210\u529F 0\uFF1B\u65E0\u8EAB\u4EFD\u7EC4\u5408\u88AB\u5C1D\u8BD5\uFF0C\u6574\u76D8\u6838\u9A8C\u672A\u6267\u884C\uFF08\u539F\u56E0\u89C1\u5404\u683C OCR/\u878D\u5408\u8BF4\u660E\uFF09\uFF1B\u6574\u76D8\u6838\u9A8C\uFF1Aoutcome=reveal-unresolved\uFF09\u3002\n\u5355\u5B57\u8BC6\u522B\u5373\u4F7F\u8BFB\u5F97\u5F88\u51C6\u4E5F\u53EA\u662F\u5019\u9009\uFF1A\u6309\u89C4\u5219\uFF0C\u5019\u9009\u5199\u56DE\u540E\u6574\u76D8\u5FC5\u987B\u6070\u597D\u5BF9\u5E94\u4E00\u6761\u5408\u6CD5\u63ED\u68CB\u7740\u6CD5\u624D\u4F1A\u91C7\u7EB3\uFF1B\u82E5\u7EA2\u9ED1\u672A\u5B9A\u6216\u5B58\u5728\u591A\u6761\u5408\u6CD5\u7EBF\uFF0C\u5C31\u4E0D\u731C\u6D4B\u3001\u4E0D\u6539\u52A8\u68CB\u8C31\u3002\u8BF7\u6838\u5BF9\u8FD9\u51E0\u683C\u540E\u6821\u51C6\u3002\n\u672A\u731C\u6D4B\u8EAB\u4EFD\uFF0C\u68CB\u8C31\u4FDD\u6301\u5230\u4E0A\u4E00\u624B\u3002\u8BF7\u70B9\u51FB\u9875\u9762\u4E0A\u7684\u300C\u6682\u505C\u5E76\u6821\u6B63\u300D\u76F4\u63A5\u6838\u5BF9\u8FD9\u51E0\u683C\uFF1B\u5DF2\u8BB0\u5F55\u7684\u68CB\u8C31\u4F1A\u4FDD\u7559\u5E76\u63A5\u7EED\uFF08\u5BF9\u65B9\u82E5\u5DF2\u5E94\u624B\uFF0C\u7167\u5F53\u524D\u753B\u9762\u6838\u5BF9\u5373\u53EF\uFF09\u3002",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "GameEpoch": 1,
+  "RecoveryEpoch": 0,
+  "FrameId": 5,
+  "ReadId": 5,
+  "MoveStepId": 1,
+  "EvidenceChain": "session=20261211-224135-233-fbc46f6850e74794a6414dcf36ec0814 gameEpoch=1 recoveryEpoch=0 frame=5 read=5 moveStep=1 -\u003E OCR -\u003E Fusion -\u003E Matcher -\u003E position",
+  "Ply": 1,
+  "CurrentFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/A8/2X1X1X1X/1X5X1/9/XXXXKXXXX b R2A1C2P5N2B2r2a2c2p5n2b2 1 1",
+  "StartFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1",
+  "MoveTokens": "a3a4A",
+  "RedToMove": false,
+  "ControllerRed": true,
+  "Calibration": {
+    "Left": 268.9641451397233,
+    "Top": 223.63127586251554,
+    "Right": 853.0914423629166,
+    "Bottom": 873.78015474677,
+    "RedAtTop": false
+  },
+  "Window": {
+    "Id": 19204462,
+    "Pid": 29336,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 12 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": -1,
+    "Y": 6,
+    "Width": 1122,
+    "Height": 1014,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": "a5/display36",
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "window-capture.png",
+    "ocr-raw-trace.json",
+    "fusion-trace.json",
+    "reveal-evidence.json"
+  ]
+}
