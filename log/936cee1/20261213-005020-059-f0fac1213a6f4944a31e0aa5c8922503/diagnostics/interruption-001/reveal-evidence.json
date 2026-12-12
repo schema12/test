@@ -1,0 +1,60 @@
+{
+  "SessionId": "20261213-005020-059-f0fac1213a6f4944a31e0aa5c8922503",
+  "FrameId": 64,
+  "ReadId": 64,
+  "MoveStepId": 3,
+  "GameEpoch": 1,
+  "RecoveryEpoch": 0,
+  "ScreenshotSha256": "c0cb7dddbafac4828381290b32d95afb0406de8401b7897b1c5db2ba2e783655",
+  "SourceFen": "xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w R2A2C2P5N2B2r2a2c2p5n2b2 0 1",
+  "SourcePool": "R1A2C1P2B1a2c1p3b1",
+  "SourceRedToMove": true,
+  "Route": null,
+  "PendingMove": "d5e7",
+  "Cells": [
+    {
+      "Cell": {
+        "File": 4,
+        "Rank": 2,
+        "IsValid": true,
+        "Uci": "e7"
+      },
+      "ReadPiece": "a",
+      "OcrText": "",
+      "OcrConfidence": 0,
+      "OcrNote": null,
+      "TopCandidates": [
+        {
+          "Key": "a",
+          "Value": 0.8974164596864442
+        },
+        {
+          "Key": "r",
+          "Value": 0.02922337856631285
+        },
+        {
+          "Key": "p",
+          "Value": 0.028281433905892137
+        },
+        {
+          "Key": "A",
+          "Value": 0.015690165801451526
+        },
+        {
+          "Key": "x",
+          "Value": 0.010521600035071873
+        }
+      ],
+      "FusedIdentity": null,
+      "FusedScore": 0,
+      "FusionReason": null,
+      "Margin": 0.8681930811201314,
+      "ApprovalSource": null,
+      "ApprovalEvidence": null
+    }
+  ],
+  "OcrRawTrace": null,
+  "OcrTraceStatus": "none",
+  "FusionTraces": [],
+  "MatcherTraces": []
+}
