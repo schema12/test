@@ -1,0 +1,61 @@
+{
+  "RunId": "20261213-182403-236-940896ac4fc547f791e007950034a21d",
+  "DiagnosticId": "interruption-001",
+  "Time": "2026-12-13T18:24:12.1589948\u002B08:00",
+  "InterruptionType": "PausedVerification",
+  "Phase": "PausedVerification",
+  "Reason": "a4 \u7684\u68CB\u5B50\u8EAB\u4EFD\u4E0E\u7F51\u9875\u753B\u9762\u4E0D\u4E00\u81F4\uFF0C\u5DF2\u963B\u6B62\u53D1\u9001\u3002\n\u5185\u90E8\u5C40\u9762\uFF1AB\uFF1B\u7F51\u9875\u753B\u9762\uFF1AB\uFF1B\u72EC\u7ACB\u8BC6\u522B\uFF1A\u99AC 78%\u3002\n\u672A\u521B\u5EFA\u8F93\u5165\u4E8B\u52A1\u3001\u672A\u70B9\u51FB\u8D77\u70B9\u6216\u7EC8\u70B9\u3002\u8D77\u70B9 a4 \u4E0A\u5185\u90E8\u5C40\u9762\u8BB0\u5F55 B\uFF0C\u5355\u5B57\u8BC6\u522B\u8BFB\u51FA \u99AC\u2192N\uFF0878%\uFF09\uFF0C\u6574\u76D8\u753B\u9762\u4E3A B\u3002\n\u8BF7\u6838\u5BF9\u8D77\u70B9\u8FD9\u679A\u68CB\u5B50\u540E\u6821\u6B63\u5C40\u9762\u518D\u7EE7\u7EED\u3002",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "GameEpoch": 1,
+  "RecoveryEpoch": 1,
+  "FrameId": 4,
+  "ReadId": 4,
+  "MoveStepId": 0,
+  "EvidenceChain": "session=20261213-182403-236-940896ac4fc547f791e007950034a21d gameEpoch=1 recoveryEpoch=1 frame=4 read=4 moveStep=0 -\u003E OCR -\u003E Fusion -\u003E Matcher -\u003E position",
+  "Ply": 2,
+  "CurrentFen": "1a1xkxx1x/9/1x2r1nx1/2x3x2/a3c3p/B1B3R2/4X1X2/4P2X1/9/XXXXKX1XX w R1A2C2P4N2r1c1p4n1b2 2 2",
+  "StartFen": "1axxkxx1x/9/1x4nx1/2x3x2/a3c3p/B1B3R2/4X1X2/7X1/9/XXXXKXXXX w R1A2C2P5N2r2c1p4n1b2 0 1",
+  "MoveTokens": "g0e2P c9e7r",
+  "RedToMove": true,
+  "ControllerRed": true,
+  "Calibration": {
+    "Left": 266.9894342919509,
+    "Top": 224.52938414370584,
+    "Right": 858.4193339774287,
+    "Bottom": 876.951141402135,
+    "RedAtTop": false
+  },
+  "Window": {
+    "Id": 32706284,
+    "Pid": 11332,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 11 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": -5,
+    "Y": 19,
+    "Width": 1124,
+    "Height": 1017,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": "a4/display45",
+  "OcrTraceStatus": "executed",
+  "InputTicket": null,
+  "SendPreflight": {
+    "Allowed": false,
+    "Mover": "a4",
+    "TrustedIdentity": "B",
+    "ScreenIdentity": "B",
+    "OcrText": "\u99AC",
+    "OcrConfidence": 0.7801856398582458,
+    "Verdict": "ocr-conflict",
+    "Conflict": "\u8D77\u70B9 a4 \u4E0A\u5185\u90E8\u5C40\u9762\u8BB0\u5F55 B\uFF0C\u5355\u5B57\u8BC6\u522B\u8BFB\u51FA \u99AC\u2192N\uFF0878%\uFF09\uFF0C\u6574\u76D8\u753B\u9762\u4E3A B\u3002",
+    "Describe": "mover=a4 trusted=B screen=B ocr=\u99AC 78% verdict=ocr-conflict conflict=\u8D77\u70B9 a4 \u4E0A\u5185\u90E8\u5C40\u9762\u8BB0\u5F55 B\uFF0C\u5355\u5B57\u8BC6\u522B\u8BFB\u51FA \u99AC\u2192N\uFF0878%\uFF09\uFF0C\u6574\u76D8\u753B\u9762\u4E3A B\u3002"
+  },
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "window-capture.png",
+    "ocr-raw-trace.json"
+  ]
+}
