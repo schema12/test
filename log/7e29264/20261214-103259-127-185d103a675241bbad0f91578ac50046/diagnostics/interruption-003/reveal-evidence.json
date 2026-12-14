@@ -1,0 +1,60 @@
+{
+  "SessionId": "20261214-103259-127-185d103a675241bbad0f91578ac50046",
+  "FrameId": 52,
+  "ReadId": 52,
+  "MoveStepId": 5,
+  "GameEpoch": 1,
+  "RecoveryEpoch": 0,
+  "ScreenshotSha256": "fd5adc01977cf8e31f7f9739bcff909a105291b83e967843ed60154dabf1bdba",
+  "SourceFen": "xAxxkxx1P/9/1x7/2x1x3x/6p2/8P/X1X1X1X2/A3N4/7b1/X1XXKX1Xb b R2C2P3N1B2r2a2c2p4n2 0 1",
+  "SourcePool": "R1C2P2N1B2a2c2p4n1",
+  "SourceRedToMove": true,
+  "Route": null,
+  "PendingMove": null,
+  "Cells": [
+    {
+      "Cell": {
+        "File": 5,
+        "Rank": 9,
+        "IsValid": true,
+        "Uci": "f0"
+      },
+      "ReadPiece": "n",
+      "OcrText": "",
+      "OcrConfidence": 0,
+      "OcrNote": null,
+      "TopCandidates": [
+        {
+          "Key": "n",
+          "Value": 0.5848759016958323
+        },
+        {
+          "Key": "r",
+          "Value": 0.3225917982072487
+        },
+        {
+          "Key": "p",
+          "Value": 0.027526354011529284
+        },
+        {
+          "Key": "b",
+          "Value": 0.0193555578373017
+        },
+        {
+          "Key": "c",
+          "Value": 0.016335805080799605
+        }
+      ],
+      "FusedIdentity": null,
+      "FusedScore": 0,
+      "FusionReason": null,
+      "Margin": 0.2622841034885835,
+      "ApprovalSource": null,
+      "ApprovalEvidence": null
+    }
+  ],
+  "OcrRawTrace": null,
+  "OcrTraceStatus": "none",
+  "FusionTraces": [],
+  "MatcherTraces": []
+}
