@@ -1,0 +1,23 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "h0g2",
+      "From": "h0",
+      "To": "g2",
+      "RuleExplained": [
+        "i4"
+      ],
+      "NeedsEvidence": [
+        "g2"
+      ],
+      "Candidates": "B",
+      "CombinedBoardFen": "xxxxkxxxx/9/1x7/x3x4/2p5b/P5Acb/2X1X4/1XA3BX1/9/X1XXKXX1X",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=xxxxkxxxx/9/1x7/x3x4/2p3n1b/P5AcN/2X1X4/1XA4X1/9/X1XXKXXXX w R2C2P4N1B2r2a2c1p4n1b1 8 5 | readFen=xxxxkxxxx/9/1x7/x3x4/2p5b/P5Acb/2X1X4/1XA3BX1/9/X1XXKXX1X | reconcileFen=xxxxkxxxx/9/1x7/x3x4/2p5b/P5Acb/2X1X4/1XA3BX1/9/X1XXKXX1X | changedCells=5 | unresolved=i4 | candidates=1 | pending=h0g2 | outcome=stale-anchor",
+      "Accepted": false,
+      "RejectReason": "\u5F53\u524D\u5C40\u9762\u65E0\u6CD5\u7531\u5DF2\u786E\u8BA4\u5C40\u9762\u7684\u4E00\u6B65\u5408\u6CD5\u7740\u6CD5\u89E3\u91CA\uFF0C\u65E7\u5C40\u9762\u53EF\u80FD\u5DF2\u8FC7\u671F"
+    }
+  ]
+}
