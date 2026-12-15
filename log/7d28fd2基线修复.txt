@@ -1,0 +1,642 @@
+PaddiChess 揭棋模式专项架构审计报告
+审计范围：分支 research/jieqi-auto-takeover-reliability，基线 7d28fd2，当前 HEAD 5b109be。全程只读，未修改任何源代码、测试、模型、配置、阈值或规则参数，未构建、未提交、未推送。
+
+当前状态确认
+
+HEAD：5b109bea2cefc3ce0feccaec03d467c9ae399ca7
+分支：research/jieqi-auto-takeover-reliability
+7d28fd2 是当前 HEAD 的祖先
+git diff --stat 7d28fd2..HEAD 仅有 docs/research/side-type-separation-report.md 的 3 行文档修改
+git status --porcelain 为空，工作区与审计开始时一致
+A. 当前真实架构：完整调用链
+A.1 主循环与观察
+
+MainWindow.StartJieqiAsync()
+  └─ session.RunAsync()
+       └─ StepAsync()
+            ├─ _desktop.CaptureAsync()
+            ├─ ExternalObservationReader.ReadAsync() → BoardObservation
+            └─ ObserveAsync()
+                 ├─ _tracker.Match() / MatchLockedRoute()
+                 ├─ BoardChangeConfirmation.ObserveAsync()   // 两帧稳定确认
+                 ├─ TryLockRoute()
+                 └─ RecognizeAsync()
+真实文件与方法：
+
+阶段	文件/方法	说明
+启动接管	MainWindow.ExternalJieqi.cs:1420 StartJieqiAsync	循环运行 session.RunAsync，暂停后最多自动重新定位 2 次（AutomaticRecoveryLimit=2，MainWindow.ExternalJieqi.cs:1460）
+会话主循环	JieqiTakeoverSession.cs:1040 RunAsync → :1083 StepAsync	截图、稳定帧、识别、搜索、输入、提交
+观察	JieqiTakeoverSession.cs:1833 ObserveAsync	像素变化 + 稳定帧 + 路线锁定 + RecognizeAsync
+像素匹配	JieqiBoardTracker.cs:217 Match	与 _baseline 比较 90 格 patch，阈值 .025
+整盘/路线匹配	JieqiBoardTracker.cs:302 MatchRecognizedPosition、:486 MatchLockedRoute	使用 Reconcile 生成混合棋盘，再枚举合法 1–2 手
+候选线生成	JieqiBoardTracker.cs:120 Candidates → :136 EnumerateCandidates	缓存键 `StartFen
+棋盘拼接	JieqiBoardTracker.cs:704 Reconcile	按像素距离决定每格取旧棋局还是本次模型读数
+单/双手解析	JieqiBoardTracker.cs:594 ResolveLines → :641 ResolvePair	双手用 SameBoard(replay.Board, board) 做整盘逐格相等比较
+规则固定格	JieqiBoardTracker.cs:853 RuleFixedCells	只返回坐标集合，不预测/写入身份
+未决规划	JieqiBoardTracker.cs:729 PlanUnresolved、:818 PlanLockedRoute	区分 RuleExplained 与 NeedsEvidence
+模型读取	JieqiTakeoverSession.cs:2569 ReadObservationAsync → Web16	JieqiRead 含 BoardFen/Uncertain/ClassProbabilities/Approvals
+第二意见	JieqiTakeoverSession.cs:1911 RecognizeAsync → :2114 SecondOpinionNames	OCR + MeasureSide + MergeTypeProbabilities + FuseType + Compose
+未决记录	JieqiTakeoverSession.cs:2408 TrackUnresolved	用 InheritedIdentity 过滤已继承格，保存 Unresolved 快照
+身份继承	JieqiTakeoverSession.cs:1637-1665 _inherited/InheritedIdentity/RememberInherited/CheckInheritedIdentity	仅 Commit 写入落点，TrackUnresolved 过滤；CheckInheritedIdentity 无生产调用者
+引擎搜索	JieqiTakeoverSession.cs PrepareEngineAsync / JieqiEngineClient	30 秒预算内取时；JieqiEngineClient.cs:74 Math.Max(45, ...)
+输入票据	JieqiTakeoverSession.cs:1504 建立 ticket → :1517 DispatchStarted → :1602 AwaitingConfirmation	JieqiInputTicket.cs:12-26 六态
+提交	JieqiTakeoverSession.cs:2748 Commit	TryMove → ValidateIdentityBookkeeping → Accept → RememberInherited → ticket 确认
+票据证明	JieqiTakeoverSession.cs:2718 ProvenByCommit	要求首手等于 ticket.Move、generation 匹配、BeforeFen 匹配
+人工确认	MainWindow.ExternalJieqi.cs:372 ApplyJieqiCandidatesAsync → JieqiTakeoverSession.cs:3168 ApplyManualIdentitiesAsync	历史副本重放 → 历史匹配 → 重新截图 → JieqiContinuity.Check → AdoptContinuity 或 manual-rebuild
+连续性恢复	MainWindow.ExternalJieqi.cs:1340 ResumeFromContinuityAsync	以 continuity.Reached 调用 ConnectAsync(adoptGame)，再 AdoptContinuity
+重新定位	MainWindow.ExternalJieqi.cs:734 ConnectJieqiExternalAsync	保留 previousLine/livePool/baseline，JieqiContinuity.Check 失败则自动 continuity-rebuild
+新局	MainWindow.ExternalJieqi.cs:326 NewJieqiGameAsync → :734 ConnectJieqiExternalAsync(freshGame:true)	传 controllerRedOverride/firstMoveRed，但 freshGame 分支未使用
+UI 候选	JieqiTakeoverView.axaml.cs:167 ShowCandidates、:191 RenderCandidates、:266 ConfirmCell	确认后点击“应用确认并继续”
+UI 状态行	JieqiTakeoverView.axaml.cs:348 PauseLine、:362 RenderStatusLine	暂停时 NeedsAttention 优先，_notice 被隐藏
+A.2 状态流的关键事实
+棋局权威状态在 JieqiTakeoverSession._game（JieqiGame），但 _tracker 内部保存 _baseline、_baselineEmpty、_candidates 缓存，_lastStable 保存上一稳定帧；UI 又有一份棋盘显示。四者没有统一事务。
+未决状态由 position.Unresolved（匹配器原始 observed.Uncertain ∩ changed）进入 TrackUnresolved，再经 _inherited 过滤后写入 _unresolved，同时投影到 ProjectCandidates() 与 UI _candidates/_confirmed。
+身份状态分散在 _game.Board、_approvedIdentities、_inherited、_unresolved.CellEvidence、UI _confirmed。
+输入状态分散在 _pendingBaseMove、_pendingFrom/_pendingFrame/_pendingSentAt、_ticketVerifyOnly、_inputTicket、磁盘 JieqiInputTicketFileStore。
+恢复状态分散在 JieqiLogicalBaseline（内存/磁盘）、_jieqiLastSetup、_jieqiSession、previousLine、livePool、carriedBudget。
+B. 根因清单（含日志证据、源码位置、调用链、分类）
+B.1 根因 R1：Reconcile 按像素距离拼接“不同时刻的两张棋盘”
+类型：已证实（源码 + 日志）
+
+源码：JieqiBoardTracker.cs:704-715
+
+var board = observed.ToBoard();
+for (var i = 0; i < 90; i++)
+    if (!changed.Contains(i)) board[i / 9, i % 9] = game.Board[i / 9, i % 9];
+changed 只由 BoardObservation.Distance(_baseline.Cells[i], frame.Cells[i]) >= .025 得出。
+结果：变化格取本次模型读数，未变化格取上一已确认棋局。没有任何约束保证起点和终点来自同一帧，也没有先验证“这必须是一步合法走法”。
+162735 日志证据（jieqi-20261214-162735-682-f86fdff8cf2941a2bd24f44b7e3ef14c.jsonl）：
+
+16:27:39.087 new-game standard opening controllerRed=False redFirst=True
+16:27:43.009 pending：
+confirmedFen=xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/9/X1X1X1X1X/1X5X1/9/XXXXKXXXX w ...
+readFen=xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/4B4/X1X3X1X/1X5X1/9/XXXXKXXXX
+reconcileFen=xxxxkxxxx/9/1x5x1/x1x1x1x1x/9/4B4/X1X1X1X1X/1X5X1/9/XXXXKXXXX
+changedCells=1 | unresolved= | candidates=0 | outcome=board-read-invalid
+解读：readFen 中 e4=B（红相翻开），但 e3 仍是 X；changedCells=1 说明像素差只把 e4 标为变化。Reconcile 对未变化的 e3 取旧棋局初始值 X，对 e4 取模型读数 B，得到 e3=X + e4=B 的混合棋盘 = 17 枚红子（9 暗子 + 1 相 + 2 兵 + 5 底线明子），被 JieqiRecognition.ValidateBoard 以 一方棋子数量超过 16 枚 拒绝，outcome=board-read-invalid。
+之后 16:28:04.900 move-committed e3e4B i6i5n，说明真实走法确实是 e3e4B + 黑方 i6i5n；当两个格都进入变化集合后，ResolvePair 才成功。
+为什么 changedCells=1 而不是 2：日志只证明像素差没有把 e3 标为变化（可能是截帧处于动画/稳定阶段、旧基线采样时机或 .025 阈值导致）；具体像素成因未单独证明，但架构后果已证实：Reconcile 无条件信任 changed 集合并拼接旧棋局与本次读数。
+为什么旧设计失败：旧设计把“像素变化”当作“哪些格需要采用新读数”的裁决器，而不是“从权威局面模拟合法路径，再拿模拟结果与屏幕证据逐格核对”。这既会造出 17 子这种非法局面，也会让 e3 的旧值覆盖当前真实空格。ValidateBoard 只是在拼接之后做数量上限兜底，且检查发生在 ResolveLines 失败之后，不能保证拼接出来的局面合法。
+
+B.2 根因 R2：RuleFixedCells 只给坐标，不给身份；ResolvePair 用整盘 SameBoard 让规则固定格上的模型误读否决整条合法路径
+类型：已证实（源码 + 日志 + 引擎探针）
+
+RuleFixedCells（JieqiBoardTracker.cs:853-871）返回的只是坐标集合：起点、明子移动的落点；它不把规则预测的身份写回棋盘。
+ResolvePair（JieqiBoardTracker.cs:641-672）用 replay.TryMove 模拟两手后，执行：
+
+if (SameBoard(replay.Board, board)) line = [a, b];
+这里 board 是 Reconcile 的混合棋盘，包含模型对规则固定格的误读。
+PlanUnresolved（:729-809）却已经能算出：RuleExplained=["i4"]、NeedsEvidence=["g2"]，即规则能解释 i4，只有 g2 需要屏幕证据。规划器与解析器对“规则固定格是否需要屏幕证据”的判断互相矛盾：规划器知道 i4 由规则决定，ResolvePair 却要求模型读数在 i4 上完全等于规则模拟值。
+163246 日志与诊断包证据：
+
+历史棋谱：a3a4P c6c5p i3i4N i6i5b g3g4A h7h4c b0c2A g6g5n，其中 i3i4N 确认 i4 是红马 N；g6g5n 确认 g5 是黑马 n。
+真实两步：h0g2（红暗子翻开） + g5i4（黑马吃红马）。
+16:33:32.611 ticket-prepared g2-s1-0005 h0g2；16:33:33.111 input-sent；16:33:39.419 pending 显示：
+changedCells=5 | unresolved=i4 | candidates=1 | pending=h0g2 | outcome=stale-anchor
+诊断包 20261214-163251-040-.../diagnostics/interruption-001/matcher-trace：
+Plan 0 Move h0g2
+RuleExplained=["i4"]，NeedsEvidence=["g2"]，Candidates=["B"]
+CombinedBoardFen=.../2p5b/P5Acb/...（i4=b，黑象）
+readFen 同样是 i4=b；changedCells=5，unresolved=i4，outcome=stale-anchor
+探针验证（只读脚本，仓库外）：
+8 手后 i4=N、i5=b、g5=n、g2 空；
+h0g2B 合法；随后 g5i4 合法，结果为 i4=n、g5 空；
+没有任何一步合法应手能在 i4=b 的同时复现该帧；
+因此模型把 i4=n 误读为 i4=b（黑象）。
+完整失败链：Reconcile 产生含 i4=b 的混合棋盘 → ResolvePair 模拟 h0g2B + g5i4 得 i4=n → SameBoard(replay.Board, board) 因 i4 不等而返回 false → lines.Count=0 → changed.Count=5 > 4 被归类为 stale-anchor → 暂停并只显示 g2 候选。实际上 i4 根本不需要屏幕证据，规则已由“g5 是明子黑马，走 g5i4 吃 i4 的红马”确定为 n。
+
+B.3 根因 R3：_inherited 绑定的是“格子”而不是“棋子”，且只写不删、只过滤不验证
+类型：已证实（源码 + 日志）
+
+源码位置：JieqiTakeoverSession.cs:1637-1665、:2408-2434、:2829。
+
+
+private readonly Dictionary<Square, char> _inherited = [];
+private long _inheritedGeneration = -1;
+...
+private char? InheritedIdentity(Square square)
+{
+    if (_inheritedGeneration != _gameGeneration) return null;
+    return _inherited.TryGetValue(square, out var piece) ? piece : null;
+}
+private void RememberInherited(Square square, char piece) { ... _inherited[square] = piece; }
+问题：
+
+键是 Square 而不是棋子/着法步骤：i4 在 i3i4N 提交时被写成 N；之后 g5i4 吃掉它，i4 上换成黑马 n，旧字典仍把 i4 记为 N，没有清空、没有在源格离开时删除、没有在吃子时失效。
+只记录落点：Commit 只对每个 answer.Moves 的 move.To 写 RememberInherited(move.To, arriving)（:2829），不记录/清理 move.From，也不记录被吃子的失效。
+过滤未决但不断言匹配：TrackUnresolved 只把 InheritedIdentity(cell) is not null 的格从 cells 中剔除（:2428-2434），不把该身份写回棋盘、不用于重算合法路径。163246 中 16:34:42.983 的 identity-inherited | i4 已由已确认着法确定为 N，不再作为待确认身份；当前画面只用于核对 正是这个过滤；它把 i4 从候选面板隐藏了，但匹配器仍用 i4=b 比较，导致暂停无法通过人工确认解除。
+CheckInheritedIdentity 无生产调用者：grep 仅定义处，说明“用已确认身份核对画面”的设计没有接入任何调用链。
+新棋子进入旧格、吃子、两手交换都会产生错误继承：如果 i4 被吃后又有己方/对方棋子落到 i4，InheritedIdentity(i4) 仍返回 N；如果暗子翻开为 B 后走到别处，原格仍保留；如果同一帧内先走再被吃，落点记录的是被吃子而不是最终子。
+generation 只在 _gameGeneration 变化时清空：重新定位/重建会话会创建新 JieqiTakeoverSession，_inherited 自然为空；但同一会话内 _game 重建（如 ApplyManualIdentitiesAsync 的 AdoptContinuity 后）若 _gameGeneration 未变，旧继承会继续存在。
+结论：应删除 _inherited、_inheritedGeneration、InheritedIdentity、RememberInherited、CheckInheritedIdentity。身份应始终从权威 JieqiGame 的历史/局面派生：_game.Board 上的明子身份 + 规则模拟路径。若需要“画面核对已确认身份”，应作为诊断/证据冲突记录，不能作为未决过滤或匹配豁免。Unresolved 应只由候选路径中真正需要屏幕证据的格（暗子落点翻开、被吃暗子身份）产生，而不是由“模型原始 Uncertain ∩ changed”产生。
+
+B.4 根因 R4：Unresolved 的真实来源是模型原始不确定集合，不是失败约束
+类型：已证实（源码 + 日志）
+
+MatchRecognizedPosition（:302-384）：
+
+var unresolved = observed.Uncertain.Where(s => changed.Contains(...)).ToArray();
+i4 是 observed.Uncertain ∩ changed，所以出现在 Diagnostics 的 unresolved=i4 中；但 PlanUnresolved 已经知道 i4 是 RuleExplained。
+当 lines.Count==0 且 changed.Count>4 时，MatchRecognizedPosition 返回 StaleAnchor，Unresolved = unresolved；TrackUnresolved 随后用 _inherited 把 i4 过滤掉，只剩 g2。所以候选面板显示 g2，而日志/诊断显示 unresolved=i4，两者描述的不是同一个集合。
+面板要求用户确认 g2，但失败根因是 ResolvePair 在 i4 上的整盘相等比较；人工确认 g2=B 不会改变 i4=b，因此永远失败。
+B.5 根因 R5：人工确认链路重复同一匹配、失败被 UI 吞掉、且无单飞/异常日志
+类型：已证实（源码 + 日志缺失）
+
+ApplyManualIdentitiesAsync（JieqiTakeoverSession.cs:3168）：
+用 candidate = read 把人工身份写入 open.Cells（只有 g2）；
+调用 _tracker!.MatchRecognizedPosition(candidate, historyGame, observation, pending)；
+这里 observation 仍是旧帧，historyGame 是 8 手历史局面，Reconcile 仍产生 i4=b 混合棋盘，ResolvePair 仍因 i4 不等失败；
+返回字符串 "历史着法 h0g2 的人工身份未通过规则核验：..."，且在写 manual-history-confirmed 日志之前就返回，所以日志里完全没有 manual-identity / manual-history-confirmed / manual-fresh-capture 事件。
+MainWindow.ExternalJieqi.cs:372 ApplyJieqiCandidatesAsync：
+通过 OnJieqiCommand 的 case JieqiViewCommand.ApplyCandidates: _ = ApplyJieqiCandidatesAsync(); 直接 fire-and-forget（:308-310）；
+没有走 RunJieqiCommand，因此没有 _jieqiCommandBusy 单飞保护、没有 ui-command-error 异常日志、没有按钮禁用/重复点击保护。
+UI 隐藏失败：
+ApplyJieqiCandidatesAsync 失败后调用 JieqiNotice(reason)，设置 ExternalStatusText 和 JieqiPage.SetNotice(reason)；
+紧接着 RefreshJieqiPage() → JieqiPage.Bind(session)，phase 仍是 PausedAmbiguity → ShowCandidates(_jieqiSession.ProjectCandidates())；
+ShowCandidates（JieqiTakeoverView.axaml.cs:167-176）无条件 _confirmed.Clear()，用户刚选的“红相”被清空，界面回到 0/1；
+RenderStatusLine（:362-369）：
+
+var noticeLine = _notice is not null && !_model.IsConnected ? _notice : null;
+StatusText.Text = _model.NeedsAttention ? PauseLine(_model) : noticeLine ?? statusLine;
+暂停时 NeedsAttention=true，显示 PauseLine(_model)，其 reason 来自 model.StatusText（旧会话状态文本），不是刚返回的 reason；_notice 只在 !IsConnected 时才会显示。结果：失败原因完全不可见，界面看起来“点了没反应”。
+状态被提前清空：ApplyManualIdentitiesAsync 在进入“Thinking/同步”阶段后把 _unresolved = null; _identityAnswer = null; _pendingBaseMove = null; ... 清掉；若后续重新截图/识别失败，可信状态与待确认信息已丢失。
+状态刷新与候选确认互相踩：StartJieqiSessionAsync 的 session.StateChanged += () => Dispatcher.UIThread.Post(RefreshJieqiPage)，任何 SetPhase 都可能导致 RefreshJieqiPage → ShowCandidates → _confirmed.Clear()，人工确认过程被状态事件打断。
+B.6 根因 R6：连续性失败自动 continuity-rebuild，把旧棋谱/池/基线丢弃；票据 Uncertain 遗留；恢复成功只相对“重建后的根”
+类型：已证实（源码 + 日志 + 诊断包）
+
+ConnectJieqiExternalAsync（MainWindow.ExternalJieqi.cs:1094-1135）：
+JieqiContinuity.Check(saved, read.ToBoard(), baseline.LastMarker ?? baseline.LastCommittedOrigin) 返回 ManualResyncRequired；
+代码直接执行 continuity-rebuild：previousLine = null; livePool = null; carriedPool = null; baseline = null; redCaptures = null; blackCaptures = null; _jieqiLastSetup = null;
+然后落入普通中局连接，没有让用户确认，也没有把旧的“已确认棋谱”保留为可恢复历史；旧池/吃子记录被清空，新根 Ply=0, MoveTokens=""。
+163246 日志：
+16:35:00.469 continuity verdict=ManualResyncRequired ... saved=<8手> read=<中局>
+16:35:00.470 continuity-rebuild reason=...：以当前识别局面重建中局
+16:35:00.703 PausedVerification 上次发送的着法 h0g2 无法由当前局面确认
+诊断包 163500 manifest：Ply=0，MoveTokens=""，CurrentFen 为重建中局，InputTicket h0g2 Status=Uncertain，MayHaveReachedPage=true，BeforeFen 仍是 8 手旧局面。
+16:37:23.520 第二次重新定位再次 ManualResyncRequired → 16:37:23.521 continuity-rebuild；
+16:37:38.968 第三次 verdict=Unchanged reason=当前画面与上一已确认局面完全相同 explored=0 saved=<第二次重建根> read=<同一局面> → 16:37:39.258 Connected 已恢复接管：当前画面与上一已确认局面完全相同。
+诊断包 163723、163738：Ply=0、MoveTokens=""、InputTicket h0g2 Uncertain、MayHaveReachedPage=true；163738 的 Phase 已是 Connected 但票据仍是 Uncertain。
+关键细节：ResumeFromContinuityAsync（:1340）在 session.ConnectAsync(...) 返回后，仍调用 session.AdoptContinuity(...)；ConnectAsync 内部因恢复票据失败会 SetPhase(PausedVerification, ...) 并提前 return，但 AdoptContinuity 随后无条件 SetPhase(Connected, ...)，把票据暂停覆盖成“已恢复接管”。这解释了 16:37:39.252 PausedVerification 与 16:37:39.258 Connected 只隔 6ms。
+ConnectAsync 恢复票据逻辑（:767、:834-910）：
+新会话加载持久化票据，若 MayHaveReachedPage 则恢复 _inputTicket；
+只接受 BeforeFen、ExpectedFen、SubmittedMoveLanded 或“恢复棋谱已含该着”四种证明；
+重建后 MoveTokens=""，SubmittedMoveLanded 从旧 BeforeFen 到重建中局通常失败，于是票据进入 Uncertain 并暂停；但 ResumeFromContinuityAsync 又把暂停覆盖。
+JieqiContinuity.Check（JieqiContinuity.cs:69）本身是纯函数，BFS 4 手/4096 节点，RevealFor 从观测落点读取翻开身份，CanStillReach 剪枝，逻辑基本正确；问题在于调用策略：连续性证明失败被当成“自动重建新根”的理由，而不是“暂停并保留旧状态、等待用户明确选择重建”。三种操作没有区分：
+A. 重新捕获/重新定位：只更新视觉基线，保留权威棋局、棋谱、池、票据、预算；
+B. 连续性恢复：证明唯一合法后继（1–2 手或允许范围内多手），把缺失着法追加提交到权威棋局，并证明/确认票据；
+C. 丢弃旧局面、重建新根：有损操作，必须由用户明确发起并确认，不能自动执行。
+第二次/第三次“Unchanged”只是相对于第二次重建根，不是原 8 手棋谱的延续，因此不能称为恢复原对局。
+B.7 根因 R7：新局忽略用户选择的控制方
+类型：已证实（源码 + 日志）
+
+NewJieqiGameAsync（MainWindow.ExternalJieqi.cs:326-345）读取：
+
+var controllerRed = JieqiPage.SelectedControllerRed;
+var redFirst = JieqiPage.SelectedTurnRed;
+await ConnectJieqiExternalAsync(target, freshGame: true,
+    controllerRedOverride: controllerRed, firstMoveRed: redFirst);
+ConnectJieqiExternalAsync freshGame 分支（:924-1020）：
+
+var openingControllerRed = !geometry.RedAtTop;
+var redFirst = true;   // jieqi opening always starts with red
+JieqiPage.ShowSelection(openingControllerRed, redFirst);
+controllerRedOverride 与 firstMoveRed 完全没有被使用；ShowSelection 还直接改写页面选择器，把用户选择覆盖掉。
+163246 日志 16:32:51.040 new-game standard opening controllerRed=True redFirst=True；用户实际选择的是“接管黑方 / 红方先走”，程序却把自己当成红方控制者并发送红方首手。162735 的 controllerRed=False 只是恰好与 !geometry.RedAtTop 相同。
+正确规则：控制方（controllerRed）是用户意图，与棋盘显示方向 geometry.RedAtTop 无关；标准揭棋红方先走（redFirst=true）是规则。用户选红/黑控制方必须被尊重；若用户选择与规则/几何存在真正冲突（例如标准揭棋选择黑方先走，或页面方向无法确定且用户选择无法成立），应明确拒绝并说明原因，不能静默改写。若 ShowSelection 需要更新显示，也不能覆盖用户尚未消费的选择。
+B.8 根因 R8：Commit 在 ValidateIdentityBookkeeping 失败时不回滚
+类型：已证实（源码）
+
+JieqiTakeoverSession.cs:2789-2808：先循环 game.TryMove 修改 _game，再调用 game.ValidateIdentityBookkeeping()；若返回非空：
+
+
+SetPhase(JieqiPhase.PausedAmbiguity, $"揭棋身份池不一致：{problem}");
+return StepResult.Paused;
+没有 for (var i = tokens.Count; i > 0; i--) game.Undo();。这与循环中 TryMove 失败时的回滚路径不一致。虽然 TryMove 自身校验池，但账本不一致时 _game 已被推进，后续恢复/持久化可能保存一个“已提交但已暂停”的中间态。
+
+B.9 根因 R9：同一事实多份状态、缺少单一权威与事务边界
+类型：已证实（源码）
+
+棋盘：_game.Board、_tracker._baseline/_baselineEmpty、_lastStable、_unresolved.Read/Observation、_identityAnswer、UI Board。
+未决：_unresolved、position.Unresolved、_identityAnswer、UI _candidates/_confirmed。
+路线：_route、IdentityAnswer.Route、_routeRejection、UI 候选。
+输入：_pendingBaseMove、_inputTicket、_pendingFrom/_pendingFrame/_pendingSentAt、_ticketVerifyOnly、磁盘票据。
+身份：_inherited、_approvedIdentities、_game.Board、_unresolved.CellEvidence、UI _confirmed。
+代际：_gameGeneration、_sessionGeneration、_gameEpoch、_recoveryEpoch、_gameVersion、_approvedGeneration、_inheritedGeneration 语义重叠。
+基线/持久化：JieqiLogicalBaseline、_game、_lastStable、_tracker、_jieqiLastSetup、磁盘捕获/池、票据 BeforeFen。
+没有“一次观察批次 → 一个不可变快照 → 一次原子提交”的事务边界；UI 的 ShowCandidates 每次清空 _confirmed，StateChanged 每次重绘，导致确认过程本身不稳定。
+
+B.10 根因关系与独立性
+根因	关系	独立性
+R1 Reconcile 混合棋盘	是 162735 17 子和 163246 stale-anchor 的共同基础	独立架构缺陷，必须先修
+R2 ResolvePair 整盘相等 + RuleFixedCells 仅坐标	依赖 R1 产生错误 i4=b 才爆发，但即使 Reconcile 修好，只要模型读数进入规则固定格比较，仍会否决合法路径	独立，需在模拟器层修
+R3 _inherited 按格绑定	放大 R2：隐藏 i4 候选但不修匹配；本身会在移动/吃子/重建时产生错误身份	独立，应删除并由权威状态派生
+R4 Unresolved 来自模型原始 Uncertain	与 R2/R3 共同造成“面板只要 g2、匹配却因 i4 失败”	独立的数据来源缺陷
+R5 人工确认重复匹配 + UI 隐藏失败	是 R2 的直接后果，但 fire-and-forget、ShowCandidates 清空、RenderStatusLine 隐藏 notice 是独立 UI/并发缺陷	独立，需单独修
+R6 自动 continuity-rebuild + 票据遗留 + AdoptContinuity 覆盖暂停	与 R1/R2 导致的暂停互相触发（暂停→重新定位→重建→票据暂停→再次定位）	独立恢复策略缺陷
+R7 新局忽略控制方	与识别/匹配无关，纯参数传递缺陷	独立
+R8 Commit 账本失败不回滚	独立原子性缺陷	独立
+R9 重复状态	使 R1–R8 难以定位和修复的共性架构问题	共性根因
+C. 保留 / 替换清单与状态所有权
+C.1 文件/类/方法级保留与替换
+文件/类/方法	决定	理由
+Core/JieqiGame.cs JieqiGame/JieqiIdentityPool	保留	规则、池、撤销、账本校验是正确核心；不放松池约束
+JieqiGame.TryMove/Undo/ValidateIdentityBookkeeping/CurrentFen/UciMoveList/History	保留	权威状态与事务回滚基础
+External/JieqiBoardTracker.cs Match（像素基线）	保留但降级为观察辅助	只用于判断“画面是否变化/是否稳定”，不作为棋局拼接依据
+JieqiBoardTracker.Reconcile	替换	删除“按像素距离混合两张棋盘”；改为纯模拟 ExpectedBoard + 证据格分类
+JieqiBoardTracker.RuleFixedCells	替换/重构	从“坐标集合”改为“规则预测身份映射（含被吃明子/暗子结果）”
+JieqiBoardTracker.ResolveLines/ResolvePair	替换	用完整模拟 + 仅比较证据格；规则固定格不再与模型读数做整盘相等
+JieqiBoardTracker.PlanUnresolved/PlanLockedRoute	保留思路，重写输入	继续区分 RuleExplained/NeedsEvidence，但输入来自模拟器，输出证据需求集合
+JieqiBoardTracker.Candidates/EnumerateCandidates/ReplayOf/ReplyUnion	保留	候选路径枚举可复用
+JieqiBoardTracker.LinesTo/SubmittedMoveLanded	保留	票据/连续性证明可复用
+JieqiBoardTracker.MatchRecognizedPosition/MatchLockedRoute	保留 API，内部替换	兼容现有调用与测试，内部改用新模拟器
+Sessions/JieqiTakeoverSession.cs _game	保留为唯一权威状态	所有提交只改它，且原子回滚
+_inherited/_inheritedGeneration/InheritedIdentity/RememberInherited/CheckInheritedIdentity	删除	按格绑定、只写不删、过滤不验证；由 _game 历史/模拟派生
+TrackUnresolved	替换	输入改为模拟器给出的 EvidenceRequiredCells，不再用模型 Uncertain + _inherited 过滤
+Commit	保留并加固	增加事务：所有 TryMove + ValidateIdentityBookkeeping 成功后才 Accept/清状态/写票据；失败 Undo 全部并保留 _unresolved
+ApplyManualIdentities / ApplyManualIdentitiesAsync	替换内部	用人工身份重放完整路径模拟；历史匹配与当前同步分开；失败不先清状态；返回结构化 FailureLayer
+RecognizeAsync/SecondOpinionNames/MeasureSide/MergeTypeProbabilities	保留	阵营/棋种分离已落地；接入新模拟器输出
+JieqiSideReader/OcrAttempt/JieqiRevealIdentity	保留	已符合先阵营后棋种
+JieqiContinuity.Check	保留纯函数	逻辑基本正确；增加调用方策略与结果分类
+JieqiInputTicket/JieqiInputTicketFileStore	保留	六态与原子写正确；补充“重建根”处理与显式退役
+MainWindow.ExternalJieqi.cs ConnectJieqiExternalAsync 的 continuity-rebuild 自动分支	替换	拆成 A 重新定位 / B 连续性恢复 / C 用户确认重建根
+NewJieqiGameAsync / freshGame 分支	修复	使用 controllerRedOverride/firstMoveRed；不静默覆盖用户选择
+ApplyJieqiCandidatesAsync	修复	走 RunJieqiCommand 单飞；保留确认；显示失败层；不自动清状态
+JieqiTakeoverView.ShowCandidates/RenderStatusLine/PauseLine	修复	同 MoveStepId 不 _confirmed.Clear()；暂停时显示最新错误原因；busy 时禁用按钮
+ResumeFromContinuityAsync	修复	检查 ConnectAsync 返回的 phase；票据未决时不得用 AdoptContinuity 覆盖暂停
+JieqiTurnBudget/JieqiFrameStability/RevealIdentityGrace/UnsettledLimit	保留	30 秒预算与 5 秒常量不动
+Engine/JieqiEngineClient.cs Math.Max(45, ...)	保留	不改超时下限
+C.2 状态所有权与生命周期表
+状态字段	当前所有者	生命周期/写入点	问题	新架构归属
+_game	Session	ConnectAsync/Commit/AdoptContinuity/ApplyManual*	账本失败未回滚；被多处直接改	唯一权威 PositionState，仅事务提交修改
+_tracker	Session	ConnectAsync/AdoptContinuity	内部 _baseline/_candidates 与 _game 分离	降级为 ObservationTracker（只做画面差分），不再拥有棋局
+_lastStable	Session	每次稳定帧/Accept	与 _tracker._baseline 重复	归入 VisualBaseline，仅观察用
+_lastFrame	Session	每次截图	诊断/重识别	归入 ObservationBatch
+_pendingBaseMove	Session	发送前设置，提交/暂停清理	与 _inputTicket 重复；人工确认时清空	删除，统一由 InputTicket 表达
+_inputTicket	Session + 磁盘	建立/发送/确认/失败	ResumeFromContinuity 覆盖暂停；重建根后遗留	唯一 InputTicket 状态机，提交事务内更新
+_ticketVerifyOnly	Session	ConnectAsync 恢复时	与票据状态耦合	归入 InputTicket.VerificationMode
+_readFrame/_readObservation/_readResult	Session	每帧/识别	与 Unresolved 快照重复	归入不可变 ObservationBatch
+_identityAnswer	Session	ObserveAsync/RecognizeAsync/Commit	与 _prepared、_route 重叠	归入 MatchVerdict（不可变）
+_unresolved	Session	TrackUnresolved/Commit/ApplyManual	快照含旧 observation/read；失败提前清空	归入 PendingDecision，按 MoveStepId 版本化
+_route/_routeRejection	Session	TryLockRoute/Commit/ResetObservation	与 IdentityAnswer.Route 重复	归入 MatchVerdict.Route
+_approvedIdentities/_approvedGeneration	Session	识别/人工确认/ResetObservation 清空	每次状态变化清空，与 _inherited 重复	归入 EvidenceApproval，按 MoveStepId 保存
+_inherited/_inheritedGeneration	Session	Commit 写，TrackUnresolved 读	删除	由 PositionState.History + 模拟派生
+_prepared	Session	准备发送	与 _identityAnswer 重叠	归入 PreparedMove，仅 UI/发送阶段
+_gameGeneration	Session	ConnectAsync 新局/票据	与 _sessionGeneration/_gameEpoch 语义重叠	保留为游戏代际，票据/持久化引用
+_sessionGeneration	Session	每新建 session	仅票据 ID	保留为会话代际
+_gameEpoch/_recoveryEpoch/_gameVersion	Session	诊断/刷新	重叠计数	合并为 StateVersion + RecoveryEpoch
+_frameId/_readId/_moveStepId	Session	每帧/读/未决步骤	诊断有用	保留并贯穿所有日志/UI
+JieqiLogicalBaseline	Session/磁盘	StateChanged 保存	与 _game 重复，重建后覆盖旧根	作为持久化快照，带 RootKind（原局/重建）
+_jieqiLastSetup/持久化 captures/pool	MainWindow/磁盘	StartJieqiSessionAsync/SaveJieqiPersistence	重定位/重建时清空	归入 SessionSetup，重建根时显式标记
+UI _candidates/_confirmed/_activeCandidateCell	View	ShowCandidates/HideCandidates/ConfirmCell	每次 ShowCandidates 清空	由 PendingDecision 驱动，同 MoveStepId 保留确认
+UI _notice/StatusText	View	JieqiNotice/Bind	暂停时 notice 被 PauseLine 隐藏	统一 StatusModel：暂停原因 + 最近操作反馈
+InheritedBudget/_budget	Session	ConnectAsync Adopt	重定位保留；人工确认/重建需明确是否继承	保留，随 A/B/C 策略决定
+D. 新架构设计：单一权威状态、原始观察批次、完整候选路径模拟
+D.1 核心原则
+单一权威状态：PositionState 拥有唯一 JieqiGame（棋盘、池、历史、行棋方、吃子账本）与 GameGeneration。任何棋盘显示、票据、未决集合、候选面板都从它派生，不能反向修改它。
+原始观察批次不可变：每帧生成 ObservationBatch { FrameId, ReadId, Frame, BoardObservation, JieqiRead, SideEvidence, OcrAttempts, ChangedPixels }，只读、带 id，不直接改棋局。
+候选路径先行，整盘模拟：从 PositionState 枚举合法 1–2 手路径，对每条路径完整模拟 JieqiGame.TryMove（含翻开身份、被吃身份、池扣减），得到 SimulatedBoard 和每个格子的 CellRole：
+RuleFixed(identity)：起点、明子落点、被明子吃掉的已知子、规则推导出的暗子落点身份；
+EvidenceRequired(kind)：暗子落点翻开身份、被吃暗子身份（屏幕唯一来源）；
+NoiseIgnored：模型对规则固定格/空格/起点的误读，只记录诊断，不参与否决。
+证据只填 EvidenceRequired 格：模型/OCR/人工只用于 EvidenceRequired 格；RuleFixed 格以模拟结果为准，模型读数与之冲突时记录 model-noise，不改变棋局、不否决路径。
+人工确认重放完整路径：用户确认的身份写回 EvidenceRequired 格，重新从权威 PositionState 模拟整条路径；所有 TryMove + ValidateIdentityBookkeeping 成功后一次性原子提交；失败不修改 PositionState，保留 PendingDecision 和用户已确认项，返回失败层（证据/规则模拟/池/账本/连续性）。
+输入票据与提交原子绑定：InputTicket 的 Prepared → DispatchStarted → AwaitingConfirmation → Confirmed/Uncertain/Rejected 只在事务中转换；提交成功且 ProvenByCommit 才 Confirmed；重建根/重新定位不能悄悄改变票据语义。
+三种恢复语义分离：
+A. 重新定位（RelocateVisual）：只重新截图、定位、读取当前画面，更新 VisualBaseline；保留 PositionState、历史、池、票据、预算。若画面与权威状态一致，直接继续；若不一致，进入 B 或暂停。
+B. 连续性恢复（RecoverContinuity）：从 PositionState 出发，BFS/DFS 证明存在唯一合法后继路径（默认 1–2 手，保留 4 手/4096 节点上限），且路径上的翻开身份由画面证据唯一确定；把路径作为“缺失着法”追加提交到 PositionState，更新基线；若票据着法在路径中则确认票据；无法唯一证明则暂停，不自动重建。
+C. 重建新根（RebuildRoot）：有损操作。只有用户明确点击“以当前画面重建”并确认后才执行；执行前保存旧状态快照（至少日志/诊断），明确标记 RootKind=Rebuilt、清空/标记旧票据为 Rejected 或 Uncertain(rebuild)，并显示“已丢弃原棋谱”的提示。自动流程永不选择 C。
+删除 _inherited：身份从 PositionState 派生。需要核对画面时，用 RuleFixed/EvidenceRequired 分类；CheckInheritedIdentity 的语义改为诊断比较，不参与未决过滤。
+D.2 数据模型
+
+PositionState (authoritative, immutable snapshot + transaction)
+  ├─ JieqiGame Game           // Board, Pool, History, RedToMove, StartFen, UciMoveList
+  ├─ GameGeneration
+  ├─ StateVersion
+  ├─ RootKind { Original, Rebuilt }
+  └─ VisualBaseline { FrameId, BoardObservation, LastMarker, LastCommittedOrigin }
+ObservationBatch (immutable, per frame)
+  ├─ FrameId, ReadId, CapturedAt
+  ├─ ExternalFrame Frame
+  ├─ BoardObservation Observation
+  ├─ JieqiRead Read           // BoardFen, Uncertain, ClassProbabilities
+  ├─ SideEvidence[90]
+  └─ OcrAttempt[90]
+CandidateLine (derived, not state)
+  ├─ JieqiMove[] Moves
+  ├─ SimulatedBoard After
+  ├─ RuleFixedCell[] RuleFixed     // coordinate + predicted identity
+  ├─ EvidenceCell[] EvidenceNeeded // coordinate + kind + candidate identities
+  └─ CellComparison[] Comparison   // matched / model-noise / missing-evidence / conflict
+MatchVerdict (immutable, tied to ObservationBatch + PositionState.StateVersion)
+  ├─ Kind { Unchanged, Matched, NeedsEvidence, Ambiguous, NoLegalPath, PoolConflict }
+  ├─ CandidateLines[]
+  ├─ EvidenceRequiredCells
+  ├─ FailureLayer { None, Evidence, RuleSimulation, Pool, Bookkeeping, Continuity }
+  └─ Diagnostics
+PendingDecision (versioned by MoveStepId)
+  ├─ MoveStepId
+  ├─ ObservationBatch
+  ├─ EvidenceRequiredCells
+  ├─ ConfirmedIdentities (UI edits, preserved until applied/cancelled)
+  └─ CandidateLines
+InputTicket (durable)
+  ├─ Status
+  ├─ Move, BeforeFen, ExpectedFen
+  ├─ GameGeneration
+  ├─ Provenance { Original, RecoveredPath, RebuildRoot }
+  └─ MayHaveReachedPage
+D.3 流程
+
+Capture
+  → ObservationBatch (immutable)
+  → VisualDiff (only for "did anything change / settled?", never for board splicing)
+  → CandidateLines from PositionState (full simulation)
+      ├─ RuleFixed cells: predicted identities from simulation
+      └─ EvidenceRequired cells: only these need model/OCR/manual
+  → MatchVerdict
+      ├─ Unchanged → continue
+      ├─ Matched (all evidence present & valid) → atomic Commit
+      ├─ NeedsEvidence → PendingDecision (only EvidenceRequired cells shown)
+      ├─ Ambiguous / NoLegalPath / PoolConflict → Pause with exact layer
+      └─ InputTicket: Confirmed only if ProvenByCommit
+D.4 合法两手路径示例（163246）
+权威状态（8 手后）：
+
+
+h0 = X（红暗子）  g2 = 空  i4 = N（红马，i3i4N 已确认）
+g5 = n（黑马，g6g5n 已确认）  i5 = b
+用户走 h0g2（红暗子翻开），对方 g5i4（黑马吃红马）。
+
+模拟路径 [h0g2, g5i4]：
+
+第一手 h0g2：
+起点 h0：RuleFixed(empty)；
+落点 g2：EvidenceRequired(red dark reveal)，候选身份来自模型/OCR/人工（本例 B 红相）；
+TryMove(h0, g2, 'B') 成功，池扣红相 1；模拟棋盘：h0 空、g2=B。
+第二手 g5i4：
+g5 是明子黑马 n（RuleFixed），走 g5i4；
+目标 i4 上是红马 N（明子，RuleFixed 被吃）；
+TryMove(g5, i4) 成功，无翻开；模拟棋盘：g5 空、i4=n（黑马）。
+证据核对：
+g2 需要证据：模型 B 87%、OCR 相 98%、融合 B 100% → 通过（或人工确认 B）；
+i4 是 RuleFixed(n)：模型读数 i4=b 被记录为 model-noise，不参与相等比较、不否决路径、不写入棋盘；
+其余格（h0、g5、i5）均为 RuleFixed/未变化。
+结果：唯一合法路径 h0g2B g5i4，PositionState 原子提交，i4=n，g5 空，票据 g2-s1-0005 h0g2 由 ProvenByCommit 确认。
+若 g2 无证据/证据冲突：只显示 g2 为 NeedsEvidence，不显示 i4；人工确认 g2=B 后重新模拟整条路径并提交；若人工选错（例如 g2=车）则返回 Evidence/RuleSimulation 层原因，保留 PendingDecision，不修改棋局。
+D.5 162735 示例
+权威状态初始：e3=X（红暗子），e4 空。
+
+观测：e4=B，e3 模型仍读 X 或像素未标变化；
+新架构不再用像素差拼接。候选路径从权威状态枚举 e3e4：
+e3：RuleFixed(empty)；
+e4：EvidenceRequired(red dark reveal)，证据 B；
+模拟结果：e3 空、e4=B；
+模型在 e3 的 X 被标为 model-noise（起点规则固定为空），不产生 17 子混合棋盘；
+同时可枚举对方 i6i5，形成 e3e4B i6i5n 唯一两手路径并原子提交。
+E. 最小实施计划（按依赖分批）
+批次 0：特征化与回归夹具（只加测试，不改行为）
+文件：PaddiChess.Tests/JieqiArchitectureRegressionTests.cs（新）、现有测试补充。
+内容：把 162735、163246、163500/163723/163738 的 FEN/历史/诊断包数据固化为测试夹具；记录当前已知失败基线（连续接管 24/28）与 30s 预算 16/16。
+验收：测试能复现 162735 17 子、163246 i4 误读、手工确认失败、relocate 重建、新局控制方错误。
+回滚：仅测试文件，可整体回退。
+批次 1：纯模拟核心 JieqiLineSimulator（替换 R1/R2 核心）
+文件：PaddiChess/External/JieqiLineSimulator.cs（新）；JieqiBoardTracker.cs 内部委托。
+职责：
+Simulate(PositionState, ObservationBatch, pendingMove) 枚举 1–2 手；
+输出 CandidateLine { Moves, After, RuleFixed, EvidenceNeeded, Comparison }；
+RuleFixedCells 升级为 RuleFixed 身份映射；
+不再使用 Reconcile 混合棋盘；MatchRecognizedPosition/MatchLockedRoute API 保持兼容，内部改用模拟结果；
+保留 ValidateBoard 作为最终兜底，但不再依赖它发现拼接错误。
+替换旧逻辑：Reconcile、ResolveLines/ResolvePair 的 SameBoard(replay.Board, board) 整盘比较、RuleFixedCells 仅坐标。
+保留：Candidates/EnumerateCandidates/ReplayOf/ReplyUnion/LinesTo/SubmittedMoveLanded/RevealFor 语义（RevealFor 仍从观测落点取暗子翻开，不猜池）。
+验收：163246 模拟返回 h0g2B + g5i4，i4 为 RuleFixed(n)，模型 i4=b 为 model-noise；162735 模拟返回 e3e4B，不产生 17 子；现有 tracker 测试通过。
+回滚：保留旧 JieqiBoardTracker 实现分支，可通过开关切回。
+批次 2：单一权威状态与原子提交（R8/R9/R3）
+文件：JieqiTakeoverSession.cs、JieqiGame.cs（仅加事务辅助，不改规则）。
+职责：
+引入 PositionState 快照/StateVersion，Commit 改为“先全部 TryMove + ValidateIdentityBookkeeping，成功才 Accept/清状态/写票据；失败 Undo 全部并保留 _unresolved”；
+删除 _inherited/_inheritedGeneration/InheritedIdentity/RememberInherited/CheckInheritedIdentity；
+TrackUnresolved 输入改为模拟器 EvidenceRequiredCells，不再用 observed.Uncertain ∩ changed 过滤；
+Unresolved 仅包含证据需求格；RuleFixed 格即使模型不确定也不进入候选。
+保留：JieqiGame 所有规则、池约束、RevealIdentityGrace=5s、JieqiFrameStability.UnsettledLimit=5s。
+验收：163246 不再把 i4 放入候选；人工确认 g2=B 后能通过模拟提交；账本失败回滚测试通过；现有身份继承测试需改为验证“从权威状态派生”的新语义。
+回滚：恢复旧 _inherited 字段（不推荐），或保留旧 TrackUnresolved 路径开关。
+批次 3：人工确认与 UI 反馈（R5）
+文件：JieqiTakeoverSession.cs（ApplyManualIdentitiesAsync/ApplyManualIdentities）、MainWindow.ExternalJieqi.cs、JieqiTakeoverView.axaml.cs。
+职责：
+ApplyManualIdentitiesAsync 用人工身份重放完整路径模拟；历史匹配失败/当前同步失败返回结构化 ManualApplyResult { Layer, Message }；失败前不提前清空 _unresolved/_identityAnswer/_pendingBaseMove；
+ApplyJieqiCandidatesAsync 走 RunJieqiCommand 单飞，禁用按钮，记录 ui-command-error；重复点击不重复提交；
+ShowCandidates 仅在 MoveStepId/候选集合变化时清空 _confirmed；StateChanged 刷新不打断确认；
+RenderStatusLine 暂停时优先显示最新操作反馈/失败层，PauseLine 包含“哪一层失败 + 下一步”；_notice 在暂停时不被静默吞掉。
+验收：163246 人工确认 g2=红相 成功、日志有 manual-history-confirmed/manual-fresh-capture/manual-sync-done；错误身份显示明确原因且保留已确认项；连点应用只执行一次。
+回滚：保留旧 ApplyManualIdentitiesAsync 分支，可切回（但需保留 UI 反馈修复）。
+批次 4：恢复语义分离（R6）
+文件：MainWindow.ExternalJieqi.cs、JieqiTakeoverSession.cs、JieqiContinuity.cs（仅增加结果分类/调用策略，不改 BFS 逻辑）、JieqiInputTicket.cs。
+职责：
+拆 RelocateVisual（A）、RecoverContinuity（B）、RebuildRoot（C）；
+A：只更新视觉基线，保留 PositionState/历史/池/票据/预算；画面与权威状态一致则继续；
+B：调用 JieqiContinuity.Check，唯一后继则把缺失着法追加提交到 PositionState，更新 VisualBaseline，若票据着法在路径中则确认票据；否则暂停，不自动重建；
+C：只有用户显式点击并确认才执行；执行前记录旧状态快照，标记 RootKind=Rebuilt，票据明确处理，UI 显示“已重建新根，原棋谱已丢弃”；
+ResumeFromContinuityAsync 检查 ConnectAsync 返回的 phase/票据状态，不得用 AdoptContinuity 覆盖 PausedVerification；
+ConnectAsync 票据恢复支持 Provenance，重建根后不得把旧票据默默保留为 Uncertain 并继续接管。
+保留：JieqiContinuity.MaximumPlies=4、MaximumNodes=4096、CanStillReach、RevealFor 从观测读取、InheritedBudget.Adopt 共享 30 秒锚点。
+验收：163246 暂停后重新定位：若唯一合法路径 h0g2B+g5i4 成立，追加提交并确认票据；若不能证明，保持旧棋谱和暂停，不自动重建；第三次定位不会把重建根当作原局 Unchanged；票据状态与 UI phase 一致。
+回滚：保留旧 continuity-rebuild 分支作为显式用户按钮实现，自动路径关闭。
+批次 5：新局控制方（R7）
+文件：MainWindow.ExternalJieqi.cs（NewJieqiGameAsync、ConnectJieqiExternalAsync freshGame 分支）、JieqiTakeoverView.axaml.cs（ShowSelection）。
+职责：
+freshGame 使用 controllerRedOverride ?? JieqiPage.SelectedControllerRed；
+标准揭棋 redFirst 固定 true（或用户选择的 firstMoveRed 若与规则冲突则明确拒绝并说明“标准揭棋红方先走”）；
+controllerRed 与 geometry.RedAtTop 解耦：显示方向不决定控制方；
+若控制方选择与可验证局面/规则真正冲突，返回明确错误，不调用 ShowSelection 覆盖用户选择；
+日志记录 controllerRed 实际值与用户选择值。
+保留：标准揭棋红先规则、普通象棋模式不变。
+验收：用户选黑方时日志 controllerRed=False，程序观察红方首手后搜索黑方；用户选择非法组合时显示拒绝原因；不再出现 controllerRed=True 静默覆盖。
+回滚：可恢复旧 openingControllerRed = !geometry.RedAtTop 仅作为显式“按方向推荐”按钮，不作为默认。
+批次 6：诊断、预算与测试收口
+文件：JieqiTakeoverSession.cs 诊断事件、JieqiDiagnosticSink 相关、测试文件。
+职责：
+诊断包增加 PositionState 摘要、StateVersion、CandidateLine 的 RuleFixed/EvidenceNeeded/Comparison、FailureLayer、InputTicket.Provenance、RootKind；
+日志区分 model-noise、evidence-missing、rule-simulation-failure、pool-failure、bookkeeping-failure、continuity-failure；
+确认 JieqiTurnBudget 30s/6s/2s/8s、JieqiEngineClient Math.Max(45,...)、RevealIdentityGrace=5s、JieqiFrameStability.UnsettledLimit=5s 全部未变；
+手工确认/重新定位/连续性恢复均不重置预算锚点。
+验收：30s 预算 16/16 通过；新回归测试全部通过；既有连续接管夹具保持基线 24/28 不恶化（若修复夹具则单独说明）；Release 构建仅由用户后续授权执行。
+F. 回归验收标准（15 个场景）
+162735 新局翻相：初始标准局面，红暗子 e3e4 翻出 B，黑方 i6i5 翻出 n。系统不得出现 一方棋子数量超过 16 枚；应识别/模拟 e3e4B i6i5n 并提交，池扣减正确（红相少 1、黑马/象按实际）。
+163246 两手路径：8 手历史后 h0g2（红暗翻 B）+ g5i4（黑马吃红马），模型误读 i4=b。系统必须模拟出唯一路径 h0g2B g5i4，i4 为 RuleFixed(n)，只把 g2 列为证据需求；不得因 i4=b 否决路径，不得把 i4 放入候选面板。
+规则固定格模型噪声：任意候选路径中 RuleFixed 格（起点、明子落点、明子被吃）与模型读数冲突时，记录 model-noise 诊断，不否决、不改写棋局；EvidenceRequired 格缺失时只暂停这些格。
+身份随棋子移动：提交 i3i4N 后，i4 的权威身份是 N；i4 上棋子再走到 i5 后，i4 为空、i5 为 N；旧格 i4 不再绑定 N，新棋子进入 i4 后按新棋子身份处理。
+吃子失效与不可复活：g5i4 吃掉 i4 的红马后，i4 变为黑马 n；红马 N 不得在旧格复活，也不得在池中重复出现；被吃暗子的身份若需屏幕证据，必须来自该次被吃观测/人工确认。
+暗子翻开→已确认身份持久化：h0g2B 提交后，g2=B 在后续帧、重新定位（A 路径）、连续性恢复（B 路径）中保持权威身份；模型再读出 k/C/K 等不得重新打开确认，除非走显式 C 重建根。
+人工确认正确身份成功：163246 候选面板只显示 g2；用户选红相 B 点击应用，系统重放 h0g2B + g5i4，历史匹配、池校验、账本校验、当前画面同步全部成功，日志有 manual-history-confirmed/manual-fresh-capture/manual-sync-done，UI 显示成功并恢复接管。
+人工确认错误身份失败可见：用户选错 g2（如红车/黑象），系统返回明确失败层（证据/规则模拟/池），不修改 PositionState，保留 PendingDecision 与用户已确认项，暂停状态行显示原因，不得“点了没反应”。
+人工确认单飞与重复提交：应用按钮在异步执行中禁用/忽略重复点击；第二次点击不产生第二个票据/第二次输入；异常记录 ui-command-error；StateChanged 刷新不清空同 MoveStepId 的用户确认。
+重新定位保留旧状态（A）：暂停状态下点击重新定位，若画面与权威状态一致或仅是视觉基线变化，保留原 PositionState、历史、池、票据、预算；不得自动丢弃棋谱或重建根；日志记录 A 操作。
+连续性恢复（B）：暂停后当前画面是上一权威局面的唯一合法后继（1 手或 2 手，如 h0g2B+g5i4），系统证明唯一路径并把缺失着法追加提交，更新基线；若票据着法在路径中则票据 Confirmed；若不唯一/不合法则暂停，不自动重建。
+连续性失败不自动重建（C 仅显式）：JieqiContinuity.Check 返回 ManualResyncRequired 时，系统保持旧棋谱/池/票据并暂停，不得自动执行 continuity-rebuild；只有用户明确点击“以当前画面重建新根”并确认后才执行 C，执行后明确显示“已丢弃原棋谱”，票据被显式处理，后续 Unchanged 标记为 RootKind=Rebuilt 而非原局恢复。
+新局控制方与红先：用户选择接管黑方 + 红方先走，日志必须 controllerRed=False redFirst=True，程序观察红方首手后搜索黑方；用户选择与标准揭棋红先冲突的组合时明确拒绝并说明原因，不得静默改写 ShowSelection；显示方向不改变控制方。
+30 秒预算不变量：TurnLimit=30s、InputReserve=6s、EngineFloor=2s、EngineCeiling=8s、JieqiEngineClient Math.Max(45,...)、RevealIdentityGrace=5s、JieqiFrameStability.UnsettledLimit=5s 均保持不变；重新定位、连续性恢复、人工确认共享同一预算锚点，不重置 30s；JieqiTurnBudgetTests 16/16 通过。
+既有安全与模式不变量：身份池数量不增加、上限不放宽、ValidateBoard 保留、JieqiGame.ValidateIdentityBookkeeping 保留；普通象棋模式、新局标准规则、既有 6bf86fb/cb8ace7/6a86e16/7d28fd2 修复语义不退化；现有揭棋测试通过（历史连续接管夹具保持 24/28 基线不恶化），无新增跳过/放宽断言。
+三、六个问题的逐项审计结论
+问题 1：163246 已确认 i4 为黑马，为什么又卡住？
+独立结论：卡住不是“重复确认 i4”，而是匹配器用模型误读的 i4=b 否决了规则本已确定的 i4=n。
+
+i3i4N 在 16:33:08 已提交，i4=N（红马）；g6g5n 已确认 g5=n（黑马）。
+真实两步为 h0g2B + g5i4：红暗子翻红相到 g2，黑马从 g5 吃 i4 的红马，落点 i4=n。
+模型读帧 readFen 把 i4 读成 b（黑象）；Reconcile 产生 i4=b 的混合棋盘；ResolvePair 模拟得到 i4=n，SameBoard 比较失败，lines.Count=0；changedCells=5 > 4 被归类 stale-anchor。
+RuleExplained=["i4"] 说明规划器已知道 i4 由规则解释；NeedsEvidence=["g2"] 说明只需要 g2 的屏幕证据；但 ResolvePair 仍把 i4 与模型读数做整盘相等比较。这是设计矛盾，不是用户需要再次确认 i4。
+TrackUnresolved 用 _inherited[i4]=N 把 i4 从候选面板过滤掉，所以软件内棋盘显示 i4 黑马是对的、候选面板只显示 g2；但匹配失败状态没有解除，人工确认 g2=B 时 ApplyManualIdentitiesAsync 仍用含 i4=b 的同一混合棋盘重跑 ResolvePair，所以仍失败。
+修正：i4 应作为 RuleFixed(n)，模型 b 记为 model-noise；候选面板只要求 g2；模拟通过后提交 h0g2B g5i4，i4=n、g5 空，票据确认。
+问题 2：_inherited 是否按格绑定？是否应删除？
+结论：是，按格绑定，且只写不删、只过滤不验证，应删除并由权威历史/模拟派生。
+
+InheritedIdentity(Square)/RememberInherited(Square, char) 以 Square 为键；Commit 只写 move.To 的落点身份（:2829），不清源格、不清被吃子、不清后续进入旧格的棋子；_inheritedGeneration 只在 _gameGeneration 变化时清空。
+TrackUnresolved 只把它当过滤器（:2428-2434），不写入棋盘、不重算合法路径；CheckInheritedIdentity 无生产调用者。
+场景推演：
+A 格棋子移动到 B：旧格 A 仍保留旧身份，直到被覆盖/代际变化；B 写入到达身份。
+吃子：被吃格保留原身份；若之后新棋子落到该格，InheritedIdentity 仍返回旧身份，错误抑制该格未决。
+新棋子进入旧格：旧身份直接套在新棋子上，可能把对方棋子当己方已确认子。
+两手流程：只记录 answer.Moves 各手的 move.To，若第一手落点被第二手吃掉，记录的是被吃子的身份（错误），且源格未清。
+暗子翻开→已确认：落点是明子，记录正确；但若之后该子离开，旧格仍错误保留。
+删除方案：删除 _inherited、_inheritedGeneration、InheritedIdentity、RememberInherited、CheckInheritedIdentity；TrackUnresolved 只接收模拟器的 EvidenceRequiredCells；需要核对画面时用 PositionState.Game.Board + CandidateLine.RuleFixed 比较并记录 model-noise，不作为过滤/豁免。
+问题 3：162735 为什么允许起终点来自不同时刻的棋盘？
+结论：Reconcile 按像素变化集合把旧棋局和本次模型读数拼接，没有“同一帧/合法走法”约束；ValidateBoard 只是事后数量兜底。
+
+Reconcile：变化格取 observed.ToBoard()，未变化格取 game.Board。changed 只由像素距离 .025 决定。
+162735 日志：changedCells=1（只有 e4），readFen 中 e4=B、e3=X；reconcileFen 取旧棋局 e3=X + 新读数 e4=B → 17 枚红子 → ValidateBoard 拒绝 → board-read-invalid。
+ResolveLines 单步 ExpectedBoard 模拟 e3e4B 得到 e3 空、e4=B，与混合棋盘 e3=X 不符，lines=0；但代码在 lines==0 分类之前先执行 ValidateBoard(board)，所以报“超过 16 枚”，而不是 single-ply-mismatch。
+即使混合棋盘通过 ValidateBoard（例如源格未被计为变化但数量恰好不超限），ResolveLines/ResolvePair 也可能把不同时刻的起终点拼成一条“合法”路径并提交；ValidateBoard 只检查每方总数/每类上限，不检查起终点是否来自同一观测时刻、是否满足走法合法性。
+修正：不得用像素差拼接棋盘；从权威 PositionState 枚举并完整模拟候选路径，只有 EvidenceRequired 格从当前观测取证据，RuleFixed 格用模拟结果。
+问题 4：人工确认正确红相仍失败，UI 无反馈；各函数审计
+结论：失败根因是 ApplyManualIdentitiesAsync 仍在含 i4=b 的旧混合棋盘上重跑 ResolvePair；UI 隐藏了返回的失败原因，并且 ApplyCandidates 未走 RunJieqiCommand。
+
+ApplyManualIdentitiesAsync（:3168）：
+用 RebuildHistoricalPosition 重建 8 手历史局面；
+candidate = read，只把 open.Cells（g2）写成 B；
+调用 _tracker.MatchRecognizedPosition(candidate, historyGame, observation, pending)：Reconcile 仍把 i4=b 写入棋盘，ResolvePair 仍因 i4 不等失败；
+返回 "历史着法 h0g2 的人工身份未通过规则核验：..."，未写 manual-history-confirmed，因此日志无 manual 事件。
+ApplyManualIdentities（同步版 :3057）同样使用 MatchRecognizedPosition/MatchLockedRoute，若在含 i4=b 的混合棋盘上也会失败。
+ProjectCandidates/TrackUnresolved：候选面板只有 g2，但匹配失败原因与候选集合不一致；i4 被 _inherited 隐藏。
+MatchRecognizedPosition：lines==0 且 changed>4 返回 StaleAnchor，Unresolved 仍是原始 observed.Uncertain ∩ changed，包含 i4；这是错误集合。
+Commit：本次未走到，但存在账本失败不回滚问题（B.8）。
+UI：
+OnJieqiCommand 的 ApplyCandidates 直接 _ = ApplyJieqiCandidatesAsync()，未走 RunJieqiCommand（无 _jieqiCommandBusy、无 ui-command-error、无按钮禁用/防重复提交）；
+JieqiNotice(reason) 设置 _notice 和 ExternalStatusText，但 RefreshJieqiPage → ShowCandidates 清空 _confirmed；RenderStatusLine 在 NeedsAttention 时只显示 PauseLine(model)，不显示 _notice，失败原因被吞；
+ApplyManualIdentitiesAsync 进入同步阶段后提前清 _unresolved/_identityAnswer/_pendingBaseMove，后续失败会丢失待确认状态。
+要求：人工确认必须重放完整路径模拟（规则固定格不参与模型相等比较）；失败返回明确层（证据/规则模拟/池/账本/连续性）；UI 保留已确认项、显示原因、按钮单飞、异常记录；不得有未观察的 fire-and-forget 异步；不得重复提交。
+问题 5：重新定位丢旧棋谱、重建中局根、票据 Uncertain；两次 ManualResyncRequired、第三次 Unchanged
+结论：ConnectJieqiExternalAsync 在连续性失败时自动 continuity-rebuild，清空 previousLine/livePool/baseline/captures，把当前画面当新根；票据因 MayHaveReachedPage 被恢复为 Uncertain，ResumeFromContinuityAsync 又用 AdoptContinuity 覆盖 PausedVerification，形成“看起来恢复成功但票据仍不确定、棋谱为空”的假恢复。
+
+日志与诊断包证据见 B.6：163500、163723、163738 均 Ply=0、MoveTokens=""、InputTicket h0g2 Status=Uncertain、MayHaveReachedPage=true；第三次 Unchanged 的 saved 是第二次重建根，不是原 8 手历史。
+ConnectJieqiExternalAsync 的 A/B/C 未区分：A 重新定位应只更新视觉基线；B 连续性恢复应证明唯一合法后继并追加缺失着法；C 重建根是有损操作，必须显式用户确认。
+ConnectAsync 票据恢复只认 BeforeFen/ExpectedFen/SubmittedMoveLanded/恢复棋谱含该着；重建根后 MoveTokens=""，旧票据无法证明，进入 Uncertain 并 PausedVerification；但 ResumeFromContinuityAsync 随后 AdoptContinuity 无条件 SetPhase(Connected)，覆盖暂停。
+修正：A 保留状态；B 追加路径并确认票据；C 仅显式触发并标记 RootKind=Rebuilt；ResumeFromContinuityAsync 检查 ConnectAsync 返回状态/票据，不得覆盖暂停；票据在重建根时显式处理（不静默保留 Uncertain）。
+问题 6：新局忽略用户选择的控制方
+结论：已证实。NewJieqiGameAsync 正确传了 controllerRedOverride/firstMoveRed，但 ConnectJieqiExternalAsync 的 freshGame 分支用 !geometry.RedAtTop 覆盖控制方、固定 redFirst=true，并调用 ShowSelection 改写页面选择器。
+
+163246 日志 16:32:51.040 new-game standard opening controllerRed=True redFirst=True，与用户选择“接管黑方 / 红方先走”矛盾；程序随后按红方控制者发送红方首手。
+修正：控制方必须使用 controllerRedOverride ?? JieqiPage.SelectedControllerRed；geometry.RedAtTop 只影响显示方向，不决定控制方；标准揭棋红先保持；若用户选择与规则/可验证局面冲突，明确拒绝并给出原因，不能静默切换或调用 ShowSelection 覆盖用户选择。
+四、状态字段审计（7 个问题 + 重复状态清单）
+4.1 七个问题
+哪些是权威状态，哪些是派生/缓存？
+权威：_game（JieqiGame：Board/Pool/History/RedToMove/StartFen/UciMoveList）、GameGeneration、InputTicket（持久化）、PositionState 快照。
+派生/缓存：_tracker._baseline/_baselineEmpty/_candidates、_lastStable、_lastFrame、_readObservation、_readResult、_identityAnswer、_unresolved、_route、_prepared、_approvedIdentities、UI _candidates/_confirmed/_notice/StatusText、JieqiLogicalBaseline（持久化快照，不是权威规则状态）。
+应删除：_inherited/_inheritedGeneration/InheritedIdentity/RememberInherited/CheckInheritedIdentity。
+每个状态的所有者和唯一写入点是谁？
+新架构：PositionState 只能由 Commit/ApplyManual/RecoverContinuity/显式 RebuildRoot 事务修改；ObservationBatch 只由采集创建；PendingDecision 只由匹配器/人工确认创建；InputTicket 只由发送/提交事务修改；UI 只读投影，不直接改会话状态。
+当前违反：_game 被 ConnectAsync、Commit、AdoptContinuity、ApplyManualIdentitiesAsync 多处直接替换；_tracker 持有一份基线；UI ShowCandidates 清空确认。
+哪些状态会跨帧/跨读/跨着法/跨代际失效？
+跨帧失效：_readFrame/_readObservation/_readResult/_identityAnswer/_route/_prepared；当前 ResetObservation 清一部分，但 _unresolved 跨帧保留到提交/暂停，_inherited 跨帧/跨代际保留。
+跨着法失效：_pendingBaseMove/_pendingFrom/_pendingFrame/_pendingSentAt/_ticketVerifyOnly 应在提交/拒绝时转换；_route 应在提交后清；_inherited 应在源格离开/吃子/重建时失效，但目前没有。
+跨代际失效：_approvedIdentities/_approvedGeneration 按 generation 清；_inheritedGeneration 只在 _gameGeneration 变化时清；_gameEpoch/_recoveryEpoch/_gameVersion 重叠。
+哪些状态应持久化，哪些只能内存？
+持久化：PositionState 摘要/JieqiLogicalBaseline（含 RootKind）、InputTicket（含 Provenance）、_jieqiLastSetup 的捕获/池（带 RootKind）。
+仅内存：当前帧/观察/OCR/融合/匹配诊断/UI 候选确认（除非用户点击应用，否则不持久化）。
+当前问题：_jieqiLastSetup 在重建根时被清空/重建，旧票据仍在磁盘；JieqiLogicalBaseline 被重建根覆盖，无法区分原局与新根。
+哪些状态会在 UI 与会话之间产生不一致？
+_candidates 由 ProjectCandidates() 投影，但 _confirmed 由 View 维护，ShowCandidates 每次清空；_notice 与 StatusText 在暂停时被 PauseLine 覆盖；ExternalStatusText 与页面 StatusText 双写；RefreshJieqiPage 在 StateChanged 上每次重绘。
+新架构：View 只渲染 SessionViewModel（包含 PendingDecision、StatusModel、LastOperationResult）；确认项按 MoveStepId 保存在 ViewModel/Session，ShowCandidates 同 id 不清空。
+哪些状态有并发/重入风险？
+ApplyJieqiCandidatesAsync 未走 RunJieqiCommand，无单飞；StartJieqiAsync 与 ApplyManualIdentitiesAsync 可能并发；ConnectJieqiExternalAsync 与旧会话 loop 可能并存（虽然注释说两阶段替换，但 StartJieqiAsync 自动恢复循环会重新调用 ConnectJieqiExternalAsync）。
+新架构：所有会改变 PositionState 的操作进入单一 SessionCommandGate（串行队列/单飞 token），UI 操作按钮按 CanExecute 禁用。
+哪些字段应合并/删除？
+删除 _inherited*、CheckInheritedIdentity、_ticketVerifyOnly（并入 InputTicket.VerificationMode）、_pendingFrom/_pendingFrame/_pendingSentAt（并入 InputTicket/PendingSubmission）、_gameEpoch/_gameVersion（合并 StateVersion）、_approvedGeneration（用 StateVersion/MoveStepId 范围）。
+合并 _unresolved + _identityAnswer + _prepared 为 MatchVerdict/PendingDecision/PreparedMove 三个明确阶段对象；_lastStable/_tracker._baseline 归入 VisualBaseline；JieqiLogicalBaseline 增加 RootKind。
+4.2 七组重复状态字段
+重复组	字段	重复事实	处理
+棋盘状态	_game.Board / _tracker._baseline / _lastStable / _unresolved.Read / _identityAnswer / UI Board	当前局面	单一 PositionState.Game.Board；VisualBaseline 仅观察；UI 只读投影
+未决集合	_unresolved / position.Unresolved / _identityAnswer / UI _candidates / _confirmed	待确认格与身份	PendingDecision 按 MoveStepId 唯一；View 只投影
+路线	_route / IdentityAnswer.Route / _routeRejection / 候选面板	锁定路线	归入 MatchVerdict.Route
+待发送/票据	_pendingBaseMove / _inputTicket / _pendingFrom/_pendingFrame/_pendingSentAt / _ticketVerifyOnly / 磁盘票据	一次输入的阶段	唯一 InputTicket + PendingSubmission
+身份记忆	_inherited / _approvedIdentities / _game.Board / _unresolved.CellEvidence / UI _confirmed	棋子身份	删除 _inherited；身份从 PositionState 派生；人工确认只存在 PendingDecision
+代际/版本	_gameGeneration / _sessionGeneration / _gameEpoch / _recoveryEpoch / _gameVersion / _approvedGeneration / _inheritedGeneration	代际与版本	GameGeneration（票据/持久化）、StateVersion（事务）、RecoveryEpoch（诊断）；删除 _inheritedGeneration
+基线与持久化	JieqiLogicalBaseline / _game / _lastStable / _tracker / _jieqiLastSetup / 持久化 captures/pool / 票据 BeforeFen	上一已确认局面与元数据	PositionState + VisualBaseline + PersistedSession（带 RootKind）
+五、测试系统审计
+5.1 已存在且有价值的测试
+JieqiTurnBudgetTests（16 项，通过）：覆盖 30 秒预算、锚点、Adopt、不重置等，是本轮必须保持的不变量。
+JieqiContinuityTests（9 项）：直接调用生产 JieqiContinuity.Check，覆盖 Unchanged/单步/可见应手/多步唯一/不可能/标记矛盾/损坏基线。不足：未覆盖多路径歧义（MultiPlyAmbiguous）、池不匹配、超过 4 手/4096 节点、重建根 Unchanged 语义、票据交互、自动重建策略。
+JieqiTicketCommitProofTests（10 项）：直接测生产 ProvenByCommit，覆盖无关提交、首手匹配、两手里首手、不同局面、代际、Prepared、Uncertain 不退役、终态、空提交、计数差异。不足：未覆盖 session 级恢复、ResumeFromContinuity 覆盖暂停、重建根后票据、MayHaveReachedPage 重放。
+JieqiInputTicketTests（6 项）：序列化、原子文件存储、ID、新会话不重发、重启确认。不足：未覆盖 UI 重复点击/单飞、并发保存、重建根票据处理。
+JieqiTwoPlyReplyEvidenceTests：真实 18:25 局面，直接调用生产 PlanUnresolved/MatchRecognizedPosition/SubmittedMoveLanded，覆盖两手证据和不可能翻开拒绝。不足：未覆盖规则固定格模型误读（如 i4=b）、混合棋盘、继承生命周期。
+JieqiLinesToTests、JieqiUnresolvedPlanTests、JieqiSubmittedMoveConfirmationTests、JieqiStartMarkerTests：较多直接调用 tracker 生产 API，质量较好。
+JieqiSideTypeSeparationTests：24 项通过，测试 JieqiSideReader、FuseType、MergeTypeProbabilities、Compose 等纯函数；TypeEvidenceIsTheSumOfBothColourClasses 调用生产 MergeTypeProbabilities，质量好。
+JieqiIdentityInheritanceTests：9 项通过，但见下“弱测试”。
+5.2 弱测试与缺口
+测试	问题
+JieqiIdentityInheritanceTests.AnUnresolvedSetNeverContainsACommittedArrival	使用测试私有 InheritedFromLine(JieqiGame, Square) 辅助函数，没有调用生产 TrackUnresolved/RememberInherited/InheritedIdentity；测试通过不代表生产过滤正确
+JieqiIdentityInheritanceTests.ANewGameInvalidatesEarlierInheritance	只比较两个 JieqiGame 的 Board，不验证 JieqiTakeoverSession._inheritedGeneration 或 session 行为
+JieqiIdentityInheritanceTests.TheVisualModelDisagreementDoesNotChangeTheCommittedIdentity	只断言 Compose 纯函数和常量，不验证提交后身份不被模型覆盖
+JieqiIdentityInheritanceTests.AKnownFaceUpPieceIsNotAskedToRevealItsSide	有 `if (known == '\0'
+JieqiIdentityInheritanceTests.EachPauseHasItsOwnDimensionAndOcrState	只测试 OcrAttempt.FromGlyph 枚举字符串，未测试三个实战暂停的真实证据链
+JieqiSideTypeSeparationTests.TheBoardHalfNeverDecidesTheSide	注释说“不依赖棋盘上下半区”，但两次 Read 调用使用同一个 patch，没有真正改变棋盘位置/半区变量；测试名与断言不匹配
+JieqiSideTypeSeparationTests 多数测试	使用合成 patch/纯函数，未覆盖 SecondOpinionNames、MeasureSide、WithPiece、完整识别链；合成木质色与红墨阈值曾出现耦合（上轮已修，但测试仍偏纯函数）
+JieqiDiagnosticCoordinateTests	使用 headless UI + LoadFixture，测试的是 View 候选/高亮，不是 JieqiTakeoverSession.UnresolvedSummary 或真实 ProjectCandidates；UciAndRowColumnAgreeInBothBoardDirections 自己用算术验证 rank+1/10-rank，没有调用 View 的生产行号换算
+JieqiUnresolvedCombinationTests.FieldLineReplaysToTheReportedPosition	只重放一条历史 FEN 并断言当前 FEN，没有测试“未决组合/联合融合”逻辑；名称大于实际覆盖
+JieqiContinuityTests	未覆盖多路径歧义、池不匹配、超限探索、票据/重建根语义；不能防止 R6 回归
+JieqiTicketCommitProofTests/JieqiInputTicketTests	未覆盖 ResumeFromContinuityAsync 覆盖暂停、重建根后票据 Uncertain 遗留、UI 单飞/重复点击
+整体缺口	缺少 162735 17 子、163246 i4 规则固定误读、_inherited 按格绑定错误、人工确认失败反馈/状态保留、重新定位保留旧棋谱、新局控制方覆盖等直接回归测试；缺少对 Commit 账本失败回滚的测试
+既有失败	连续接管夹具 4 项（AnUnreadableRevealIsNeverGuessedAndACorrectionContinuesTheLine、ABoardThatNeverSettlesBeforeTheSendIsReportedAndStoppedNotWaitedOn、SixPliesContinueWithoutInterventionThroughEveryKindOfMove、AnUnreliableArrivalGlyphIsNeverGuessedEvenWithARuleExplainedSource）为基线 24/28，本轮审计未改断言/门槛；后续修复不得用放宽断言制造通过
+5.3 测试改造方向
+把 JieqiIdentityInheritanceTests 改为调用生产 TrackUnresolved/MatchRecognizedPosition（或新 PositionState API），验证 i4 不在候选、g2 是唯一证据格。
+新增 JieqiArchitectureRegressionTests 覆盖 F.1–F.15；新增 JieqiManualConfirmTests（正确/错误/重复点击/UI notice）、JieqiRecoveryPolicyTests（A/B/C、票据、ResumeFromContinuity 不覆盖暂停）、JieqiNewGameControllerTests（控制方 override/拒绝）。
+修复 TheBoardHalfNeverDecidesTheSide 使其真正改变半区；UciAndRowColumnAgreeInBothBoardDirections 调用 View 生产换算；JieqiUnresolvedCombinationTests 改为真正测试组合逻辑或重命名。
+六、30 秒预算、诊断与 UI 边界
+6.1 30 秒预算
+必须保持：
+
+JieqiTurnBudget.TurnLimit = 30s（JieqiTurnBudget.cs:26）
+InputReserve = 6s（:30）
+EngineFloor = 2s（:36）
+EngineCeiling = 8s（:40）
+JieqiEngineClient.cs:74 Math.Max(45, settings.MoveTimeMs / 1000 + 25)
+JieqiTakeoverSession.RevealIdentityGrace = 5s（:161）
+JieqiFrameStability.UnsettledLimit = 5s（JieqiFrameStability.cs:19）
+新架构要求：
+
+重新定位 A、连续性恢复 B、人工确认、重新识别均通过 InheritedBudget/JieqiTurnBudget.Adopt 共享同一锚点，不重新开始 30s；只有真正新回合/新局才 Begin。
+人工确认的重新截图/识别/历史模拟在预算内做 deadline 检查；预算不足时暂停并明确原因，不跳过校验、不压缩稳定/身份宽限。
+连续性 BFS 保持 MaximumPlies=4、MaximumNodes=4096、CanStillReach 剪枝，不在主循环内做无界搜索。
+JieqiTurnBudgetTests 16/16 必须保持通过。
+6.2 诊断
+需要新增/强化：
+
+每次暂停的诊断包包含：PositionState（StartFen/CurrentFen/Pool/RedToMove/StateVersion/GameGeneration/RootKind）、ObservationBatch（FrameId/ReadId/ReadFen/Uncertain/ClassProbabilities 摘要/OCR/SideEvidence）、MatchVerdict（CandidateLines、RuleFixed、EvidenceRequired、Comparison、FailureLayer、Diagnostics）、InputTicket（Status/Provenance/MayHaveReachedPage/BeforeFen/ExpectedFen）、PendingDecision（MoveStepId/Cells/Confirmed）。
+日志明确区分：
+model-noise：规则固定格与模型读数冲突；
+evidence-missing：真正需要屏幕/人工证据的格；
+rule-simulation-failure：所有候选路径无法模拟；
+pool-failure/bookkeeping-failure；
+continuity-failure 与 continuity-recovery（B）；
+relocate-visual（A）、rebuild-root（C，仅用户触发）。
+保留现有 frameId/readId/moveStepId/gameGeneration/gameEpoch/recoveryEpoch 关联；修复当前 unresolved=i4 与候选面板不一致的问题（诊断中明确 evidenceRequired=[g2]、ruleFixed=[h0,i4,g5]、modelNoise=[i4=b]）。
+6.3 UI
+PauseLine/RenderStatusLine：暂停时显示“最新操作失败层 + 原因 + 下一步”，不能被 PauseLine(model.StatusText) 覆盖掉 _notice；ExternalStatusText 与页面状态文本保持一致。
+ShowCandidates：同一 MoveStepId 刷新不清空 _confirmed；只有新 MoveStepId 或候选集合变化才清空；用户切换候选格保留已确认项。
+ApplyCandidates：按钮在异步执行中禁用，单飞；异常捕获并显示；重复点击不重复提交。
+候选面板只显示 EvidenceRequired 格；RuleFixed 格（如 i4）不显示为待确认；棋盘高亮与候选格同步（现有 JieqiDiagnosticCoordinateTests 保护）。
+重建根 C 操作：必须弹窗/二次确认，明确告知“将丢弃当前已确认棋谱并以当前画面建立新根”；完成后显示 RootKind=Rebuilt。
+新局：控制方选择器不被 ShowSelection 静默覆盖；冲突时显示明确拒绝原因。
+最终交付声明
+本次仅完成独立只读审计与目标架构设计，未修改任何源代码、测试代码、模型资源、配置/阈值/规则参数，未执行格式化/重构/代码生成/批量替换，未修改普通象棋模式，未切换/合并/推送分支，未提交 Git commit，未触发发布构建或部署，未将报告写入仓库。
+
+当前 HEAD 与工作区保持不变：分支 research/jieqi-auto-takeover-reliability，HEAD 5b109bea2cefc3ce0feccaec03d467c9ae399ca7，基线 7d28fd2 为其祖先，git status  --porcelain 为空。
