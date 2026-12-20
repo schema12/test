@@ -1,0 +1,61 @@
+{
+  "RunId": "20261219-122532-736-0c413a47b78b4400909a5790aafa4176",
+  "DiagnosticId": "interruption-001",
+  "Time": "2026-12-19T12:25:39.4977339\u002B08:00",
+  "InterruptionType": "PausedVerification",
+  "Phase": "PausedVerification",
+  "Reason": "i4 \u7684\u68CB\u5B50\u8EAB\u4EFD\u4E0E\u7F51\u9875\u753B\u9762\u4E0D\u4E00\u81F4\uFF0C\u5DF2\u963B\u6B62\u53D1\u9001\u3002\n\u5185\u90E8\u5C40\u9762\uFF1AC\uFF1B\u7F51\u9875\u753B\u9762\uFF1AC\uFF1B\u72EC\u7ACB\u8BC6\u522B\uFF1A--- 5%\u3002\n\u672A\u521B\u5EFA\u8F93\u5165\u4E8B\u52A1\u3001\u672A\u70B9\u51FB\u8D77\u70B9\u6216\u7EC8\u70B9\u3002\u8D77\u70B9 i4 \u7684\u72EC\u7ACB\u8BC6\u522B\u5728 3 \u6B21\u5C1D\u8BD5\u5185\u6CA1\u6709\u7ED9\u51FA\u53EF\u7528\u5B57\u5F62\uFF0C\u65E0\u6CD5\u786E\u8BA4\u7F51\u9875\u4E0A\u7684\u8FD9\u679A\u68CB\u5B50\u5C31\u662F\u5185\u90E8\u5C40\u9762\u8BB0\u5F55\u7684\u90A3\u4E00\u679A\u3002\n\u8BF7\u6838\u5BF9\u8D77\u70B9\u8FD9\u679A\u68CB\u5B50\u540E\u6821\u6B63\u5C40\u9762\u518D\u7EE7\u7EED\u3002",
+  "AppVersion": "1.0.19.0",
+  "ModelSha256": "618277a3feaf9cbf8869878774c589374bc1b3047f818ca35e013bd8904e148a",
+  "GameEpoch": 1,
+  "RecoveryEpoch": 0,
+  "FrameId": 2,
+  "ReadId": 2,
+  "MoveStepId": 0,
+  "EvidenceChain": "session=20261219-122532-736-0c413a47b78b4400909a5790aafa4176 gameEpoch=1 recoveryEpoch=0 frame=2 read=2 moveStep=0 -\u003E OCR -\u003E Fusion -\u003E Matcher -\u003E position",
+  "Ply": 0,
+  "CurrentFen": "x1xxkxx1x/9/1xb4xr/x1x1x1x1x/9/R7C/2X1X1X2/1X5X1/9/XXXXKXXXX w R1A2C1P5N2B2r1a2c2p5n2b1 0 1",
+  "StartFen": "x1xxkxx1x/9/1xb4xr/x1x1x1x1x/9/R7C/2X1X1X2/1X5X1/9/XXXXKXXXX w R1A2C1P5N2B2r1a2c2p5n2b1 0 1",
+  "MoveTokens": "",
+  "RedToMove": true,
+  "ControllerRed": true,
+  "Calibration": {
+    "Left": 270.8327315286187,
+    "Top": 228.58862481097677,
+    "Right": 859.248284428918,
+    "Bottom": 884.4924174301419,
+    "RedAtTop": false
+  },
+  "Window": {
+    "Id": 27987226,
+    "Pid": 20156,
+    "Title": "\u5929\u5929\u8C61\u68CB \u548C\u53E6\u5916 10 \u4E2A\u9875\u9762 - \u4E2A\u4EBA - Microsoft\u200B Edge",
+    "X": 0,
+    "Y": 1,
+    "Width": 1130,
+    "Height": 1029,
+    "OnScreen": true
+  },
+  "Screenshot": "window-capture.png",
+  "ScreenshotError": null,
+  "LastOcrCell": "i4/display53",
+  "OcrTraceStatus": "executed",
+  "InputTicket": null,
+  "SendPreflight": {
+    "Allowed": false,
+    "Mover": "i4",
+    "TrustedIdentity": "C",
+    "ScreenIdentity": "C",
+    "OcrText": "---",
+    "OcrConfidence": 0.04804400801658631,
+    "Verdict": "ocr-unavailable",
+    "Conflict": "\u8D77\u70B9 i4 \u7684\u72EC\u7ACB\u8BC6\u522B\u5728 3 \u6B21\u5C1D\u8BD5\u5185\u6CA1\u6709\u7ED9\u51FA\u53EF\u7528\u5B57\u5F62\uFF0C\u65E0\u6CD5\u786E\u8BA4\u7F51\u9875\u4E0A\u7684\u8FD9\u679A\u68CB\u5B50\u5C31\u662F\u5185\u90E8\u5C40\u9762\u8BB0\u5F55\u7684\u90A3\u4E00\u679A\u3002",
+    "Describe": "mover=i4 trusted=C screen=C ocr=--- 5% verdict=ocr-unavailable conflict=\u8D77\u70B9 i4 \u7684\u72EC\u7ACB\u8BC6\u522B\u5728 3 \u6B21\u5C1D\u8BD5\u5185\u6CA1\u6709\u7ED9\u51FA\u53EF\u7528\u5B57\u5F62\uFF0C\u65E0\u6CD5\u786E\u8BA4\u7F51\u9875\u4E0A\u7684\u8FD9\u679A\u68CB\u5B50\u5C31\u662F\u5185\u90E8\u5C40\u9762\u8BB0\u5F55\u7684\u90A3\u4E00\u679A\u3002"
+  },
+  "Files": [
+    "manifest.json",
+    "model-output.json",
+    "window-capture.png",
+    "ocr-raw-trace.json"
+  ]
+}

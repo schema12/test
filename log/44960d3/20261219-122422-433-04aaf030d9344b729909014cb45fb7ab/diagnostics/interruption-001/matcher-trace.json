@@ -1,0 +1,23 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "i4i7",
+      "From": "i4",
+      "To": "i7",
+      "RuleExplained": [
+        "a4"
+      ],
+      "NeedsEvidence": [
+        "i7"
+      ],
+      "Candidates": "r",
+      "CombinedBoardFen": "x1xxkx2x/9/1xb4xr/x1x1x1x1x/9/R8/2X1X1X2/1X5X1/9/XXXXKXXXX",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=x1xxkxx1x/9/1xb4xc/x1x1x1x1x/9/R7C/2X1X1X2/1X5X1/9/XXXXKXXXX w R1A2C1P5N2B2r2a2c1p5n2b1 4 3 | readFen=x1xxkx2x/9/1xb4xr/x1x1x1x1x/9/R8/2X1X1X2/1X5X1/9/XXXXKXXXX | simulatedFen=- | changedCells=4 | unresolved=i7 | ruleFixed=x,.,x,x,k,x,.,.,x,.,.,.,.,.,.,.,.,.,.,x,b,.,.,.,.,x,x,.,x,.,x,.,x,.,x,.,.,.,.,.,.,.,.,.,R,.,.,.,.,.,.,.,.,.,.,X,.,X,.,X,.,.,.,X,.,.,.,.,.,X,.,.,.,.,.,.,.,.,.,.,X,X,X,X,K,X,X,X,X | noise= | candidates=2 | pending=i4i7 | outcome=reveal-unapproved",
+      "Accepted": false,
+      "RejectReason": "\u53D1\u751F\u53D8\u5316\u683C\u7684\u8EAB\u4EFD\u5C1A\u4E0D\u80FD\u786E\u5B9A\uFF1Ai7\uFF08\u7B2C3\u884C\u7B2C9\u5217\uFF09"
+    }
+  ]
+}

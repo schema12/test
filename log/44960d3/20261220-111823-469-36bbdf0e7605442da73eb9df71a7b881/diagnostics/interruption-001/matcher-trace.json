@@ -1,0 +1,21 @@
+{
+  "Plans": [
+    {
+      "PlanIndex": 0,
+      "Move": "a5a2",
+      "From": "a5",
+      "To": "a2",
+      "RuleExplained": [],
+      "NeedsEvidence": [
+        "a2"
+      ],
+      "Candidates": "A",
+      "CombinedBoardFen": "xxxxkxxxx/9/1x5x1/2x1x1x1x/9/2A6/X3X1X1X/AX5X1/9/X2XKXXXX",
+      "Recognized": false,
+      "Moves": "",
+      "Diagnostics": "confirmedFen=xxxxkxxxx/9/1x5x1/2x1x1x1x/c8/2A6/X3X1X1X/CX5X1/9/X1XXKXXXX b R2A1C1P5N2B2r2a2c1p5n2b2 3 2 | readFen=xxxxkxxxx/9/1x5x1/2x1x1x1x/9/2A6/X3X1X1X/AX5X1/9/X2XKXXXX | simulatedFen=- | changedCells=4 | unresolved=a2 | ruleFixed=x,x,x,x,k,x,x,x,x,.,.,.,.,.,.,.,.,.,.,x,.,.,.,.,.,x,.,.,.,x,.,x,.,x,.,x,.,.,.,.,.,.,.,.,.,.,.,A,.,.,.,.,.,.,X,.,.,.,X,.,X,.,X,X,.,.,.,.,.,X,.,.,.,.,.,.,.,.,.,.,X,.,.,X,K,X,X,X,X | noise= | candidates=2 | pending=a5a2 | outcome=reveal-unapproved",
+      "Accepted": false,
+      "RejectReason": "\u53D1\u751F\u53D8\u5316\u683C\u7684\u8EAB\u4EFD\u5C1A\u4E0D\u80FD\u786E\u5B9A\uFF1Aa2\uFF08\u7B2C8\u884C\u7B2C1\u5217\uFF09"
+    }
+  ]
+}
