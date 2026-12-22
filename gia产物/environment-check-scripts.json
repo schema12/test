@@ -1,0 +1,22 @@
+{
+  "format": "qxqy-simulator-scripts",
+  "version": 1,
+  "scripts": [
+    {
+      "id": "1073742113",
+      "guid": 1073742113,
+      "path": "environment_check_template.lua",
+      "source": "local clicks = 0\nfunction OnStart()\n  print(\"template-started\", script.object.name)\n  local button = script.object:FindChild(\"确认按钮\")\n  button:AddCursorEventListener(Enum.CursorEventType.CursorClick, function()\n    clicks = clicks + 1\n    print(\"confirm-clicked\", clicks)\n    local title = script.object:FindChild(\"模板标题\")\n    if title then title.text = \"已点击：\" .. clicks end\n  end)\nend\n",
+      "controlId": "n1",
+      "controlAsset": "client-control-template"
+    },
+    {
+      "id": "1073742114",
+      "guid": 1073742114,
+      "path": "environment_check_main.lua",
+      "source": "function OnStart()\n  print(\"main-started\", script.object.name)\n  game.InstantiateClientUIControl(1073742100, script.object)\nend\n",
+      "controlId": "n1",
+      "controlAsset": "server-control-template"
+    }
+  ]
+}
