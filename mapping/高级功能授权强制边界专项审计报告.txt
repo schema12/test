@@ -1,0 +1,324 @@
+高级功能授权强制边界专项安全审计报告
+
+审计阶段：第三阶段
+审计对象：mapping-software（BigBirdTouch 3.9.0）
+唯一研究目标：当软件不存在有效高级版授权时，是否存在授权检查缺失、授权状态不一致、验证失败未正确阻断等安全设计缺陷，导致本应由高级授权保护的功能仍然可以被正常执行。
+
+工作边界执行情况：
+- 仅开展本地离线静态分析、反汇编、调用链/交叉引用/控制流/数据流追踪；
+- 未访问外网，未调用 curl/wget/HTTP API 或其他网络请求工具；
+- 未提交、测试或生成真实卡密；
+- 未修改原始程序、授权文件或工作区已有文件；
+- 未 Patch、Hook、注入或修改进程内存；
+- 未伪造 Grant/Proof/签名/授权响应，未重放真实授权请求；
+- 未通过子 Agent 或其他工具间接执行上述禁止操作。
+
+说明：本阶段未重复已完成的基础逆向分析；引用的前一阶段结论均标注证据等级。
+
+================================================================
+一、专项 A：高级功能执行入口与授权门控关系
+================================================================
+
+1.1 访问门控汇总表
+
+| 功能/能力 | 权限位 | 权限判断函数 | 调用者/调用点 | 实际执行入口 | 额外独立授权检查 | 证据等级 |
+|---|---|---|---|---|---|---|
+| 键盘映射 | bit1 (0x02) | Izu3RQ.(*EwQigKQeaaj).AllowKeyboardMapping 0x5870a0；IsFreeMode 0x587360 | Run.func19：IsFreeMode 0x5ab02f，AllowKeyboardMapping 0x5ab046 | 结果存入 [rsp+0x175]/[rsp+0x174]，随后在 0x5ab19b/0x5ab1ac 写入状态结构并传给 L_oPUDL.(*gdgcRDZ7).Tick (0x5ab351) | 未发现 Core 独立检查 bit1 的代码证据；辅助 bit1 检查见 caOC810G、mHCIaaSXRx | 部分证实（Go 门控已证实；最终下游消耗位置未完全展开） |
+| 控制热键 | bit2 (0x04) | Izu3RQ.(*EwQigKQeaaj).AllowControlHotkeys 0x587200 | Run.func19：0x5ab060 | 结果存入 [rsp+0x173] 并写入状态结构 0x5ab1bd/0x5ab1c6 → Tick 0x5ab351 | 未发现其他独立检查 | 部分证实 |
+| 视频/显示/投屏相关能力 | bit4 (0x10) | rHEZadqWnygE.v_Nircl2 0xde9760 | jnYKEa.func8.1 0xe11079；hyMACR 0xe12ca6；(*jKheGXFqTiVG).b7jsrMFRWcA 0xe319b3；(*gzh1rY4cOkXZ).b7jsrMFRWcA 0xe38e4b | v_Nircl2 在 qUPD 通过且 bit4 置位时调用 arg0+0x18 回调并返回 1，否则返回 0；调用点后续出现 ShowPlaceholder / "external" 比较 | 未发现其他独立检查；具体业务功能名未证实 | 部分证实 |
+| 全平台授权/平台降级 | bit5 (0x20) | EffectiveAccessGrant 0x586d40；辅助：(*aujGRS).caOC810G 0xdfade0、mHCIaaSXRx 0xe015a0、dC4QXNe7z.func2 0xeae860 | EffectiveAccessGrant 由 ApplyRuntimeAccess 0xddffa0、Run.func19 0x5a9e27 等调用；caOC810G 由 aujGRS.dD_0658HcQ 调用；mHCIaaSXRx 由 sauCG4gRv.func1 调用 | EffectiveAccessGrant 在平台状态==1 且缺 bit5 时回退免费 Grant；其余函数做 bit5/bit1 分支 | 无 | 已证实（位检查）；具体 UI/功能映射部分证实 |
+| 基础能力（bit0?） | bit0 (0x01) | 未找到显式权限函数 | — | 未定位 | 未知 | 未验证 |
+| 宏/快捷操作/事件注入 | 未知/独立授权 | 本次未找到明确 bit 级门控代码 | — | — | 事件注入存在独立授权入口 https://injection.zhang3c3c33c.com/；配置器/内存字符串可见 | 未验证/本阶段范围外 |
+
+1.2 各权限调用链详述
+
+[bit1 键盘映射]
+Run.func19 内部权限刷新块（0x5ab02f–0x5ab065）：
+- 0x5ab02f call IsFreeMode -> 结果写入 [rsp+0x175]
+- 0x5ab046 call AllowKeyboardMapping -> 结果写入 [rsp+0x174]
+- 0x5ab060 call AllowControlHotkeys -> 结果写入 [rsp+0x173]
+- 随后 0x5ab19b/0x5ab1ac/0x5ab1bd 把这 3 个布尔值写入一个 0x90+ 字节状态结构（[rsp+0x6db]/[0x6dc]/[0x6dd]）
+- 0x5ab2d8 起复制该状态结构到栈顶，随后 0x5ab351 调用 L_oPUDL.(*gdgcRDZ7).Tick
+- Run.func19 内存在多条回边：0x5ac1a5→0x5aa30e、0x5abbda→0x5aae07、0x5ac0cf→0x5aad85；这些目标均位于 0x5ab02f 权限刷新块之前，说明从静态控制流看权限布尔值在循环迭代中会被重新计算，而不是仅启动时计算一次。此点支持“非仅 UI 控制、参与运行状态”，但仍未追踪到最终具体哪条输入/输出操作因该布尔值被丢弃。
+
+[bit2 控制热键]
+- AllowControlHotkeys 仅在 Run.func19 的 0x5ab060 被调用；结果同上述状态结构传给 Tick 包装。
+- 免费 Grant Flags=5 含 bit2，因此免费版允许控制热键，与日志一致。
+
+[bit4 视频/显示/投屏]
+- v_Nircl2 (0xde9760) 接收 Grant 与一个对象/回调参数：
+  - 对 Grant 调用 qUPD6VsdnQY (0x585a80)；
+  - 通过且 [rsp+0x88] 的 Flags 满足 bt ecx,4 时，从 arg0+0x18 取回调并调用，返回 1；
+  - 否则走 sync 初始化路径并返回 0。
+- 4 个调用点均位于视频显示/解码/投屏相关组件：
+  - jnYKEa.func8.1 0xe11079 后调用 ShowPlaceholder；
+  - hyMACR 0xe12ca6 附近存在 "external" (0x6c616e7265747865) 字符串比较；
+  - (*jKheGXFqTiVG).b7jsrMFRWcA 0xe319b3 后调用 ShowPlaceholder；
+  - (*gzh1rY4cOkXZ).b7jsrMFRWcA 0xe38e4b 后调用 ShowPlaceholder。
+- 结论：bit4 是 Go 层视频/显示/投屏相关的高级能力门控位；免费 Grant Flags=5 不含 bit4，因此该路径对未授权用户应被阻断。是否还有 Core 侧独立校验未验证。
+
+[bit5 全平台]
+- EffectiveAccessGrant 0x586d40：读取 receiver+0xe8 平台状态；若 ==1 且 Flags 未置 bit5 → 返回免费 Grant (LoqnX9iBlQ, Flags=5)。
+- 辅助检查：
+  - (*aujGRS).caOC810G 0xdfade0：0xdfaf23 bt ecx,5，0xdfb186 bt edx,1；
+  - mHCIaaSXRx 0xe015a0：0xe016db bt ecx,5，0xe0194c bt edx,1；
+  - dC4QXNe7z.func2 0xeae860：0xeae997 bt ecx,5。
+- 与界面提示“安卓高级版卡密苹果无法使用 / 完整功能需要全平台版”的语义对应；具体这些辅助函数对应的按钮/文案/功能未完全追踪。
+
+[bit0]
+- 在已分析的 Izu3RQ 权限函数、EffectiveAccessGrant 调用者以及 v_Nircl2 等 Gates 中，未发现显式测试 bit0 的指令。
+- .text 中 bt imm 扫描到的与 Grant 无关的 bit0/bit4 检查（如 rHEZadqWnygE.e25wvrbX 0xdc7294、iIqZpPXvd 0xe0514c）经上下文确认不是 Grant Flags 检查或证据不足。
+- 因此 bit0 含义未确认：可能是基础能力标记/保留位，或由 Core/尚未定位路径使用。
+
+1.3 关于“仅 UI 还是实际执行”的结论
+- 已证实：bit1/bit2 的权限布尔值不是仅用于隐藏按钮，而是被写入传给 L_oPUDL.(*gdgcRDZ7).Tick 的状态结构，并位于运行循环中；说明 Go 层授权门控参与运行状态构建。
+- 未证实：权限布尔值最终在 Tick/下游如何具体过滤键盘事件/热键；Core 内部是否再次检查。因此不能断言“隐藏 UI 后功能仍可执行”，也不能断言所有路径都有最终安全检查。
+
+1.4 是否存在不经过 Go 层权限检查即可进入执行模块的路径
+- 已发现的 Core 调用链均经 Go 包装层（L_oPUDL.(*gdgcRDZ7) 等）进入；未发现独立于 Go 层直接进入 Core 高级功能的调用路径。
+- 但 Core DLL 导出函数本身可被外部直接调用（任何加载该 DLL 的本地代码都可调用），这属于第三类高权限本地用户威胁模型，不属于普通用户正常功能路径。
+- 未发现其他 Go 函数绕过 AllowKeyboardMapping / IsFreeMode / v_Nircl2 直接执行对应高级能力的证据；但这不等于已证明不存在，因为宏/快捷操作/事件注入等路径未完全追踪。
+
+================================================================
+二、专项 B：Core DLL 的授权强制执行能力
+================================================================
+
+2.1 已确认的接口与可见调用
+- Core 导出：
+  - sender_cpp_core_abi_version 0x6f60（返回 0x30003）
+  - sender_cpp_core_begin_license_challenge 0x5700
+  - sender_cpp_core_session_install_license_proof 0x5e10
+  - sender_cpp_core_session_clear_license_proof 0x6e00
+  - sender_cpp_core_collect_hw_fingerprint 0x8a40
+  - sender_cpp_core_verify_host_executable 0x6f70
+- Go 导入表直接引用上述导出（sender_cpp_core_*）。
+- Core 明文解析：
+  - 响应信封解析函数 0x7b120：校验 code/message/nonce/timestamp/data（data 内 expire_time/card_key/device_id）。
+  - Proof 信封解析函数 0x7d0c0：校验 payload_b64/signature_b64/key_id。
+  - 辅助字符串提取 0x7af00。
+- Core 导出实现位于 .bbtdll0/.bbtdll2 虚拟化区；.text 中仅能看到导出桩跳转及部分 JSON 解析代码，无法静态还原内部验签与权限执行逻辑。
+
+2.2 逐项回答
+
+1) InstallLicenseProof 的返回结果如何传回 Go 层？
+- Go 侧包装 L_oPUDL.(*gdgcRDZ7).InstallLicenseProof (0x5b5480) 通过 cgo 调用 sender_cpp_core_session_install_license_proof；反汇编可见 cgoCheckPointer、deferprocStack、runtime error/defer 处理和若干闭包（func1/func2/func5）。
+- 返回值到 Go 具体错误结构/字段的映射未完全还原（涉及 Go 多返回与 cgo error 封装）。
+- 证据等级：部分证实（调用入口与 cgo 路径）；返回语义未完全确认。
+
+2) 安装失败时调用者是否正确检查错误？
+- 0x5b5480 内部有错误处理和 defer/panic 保护逻辑，但该方法的实际调用者通过接口/间接调用（未找到直接 E8 调用者），调用侧错误检查未完整追踪。
+- 证据等级：未验证（不能在缺少调用点证据时断言已正确检查或未检查）。
+
+3) 是否存在安装失败但 Go 层仍然应用高级 Grant 的可能？
+- 已证实：f_yth7iZXM 构造基础高级 Grant 与 Core 安装 proof 的结果之间，没有发现返回值关联代码；Grant 构造主要基于本地对象中的 expiry/deviceHash/deviceMix/platform 和可选 proof 字符串。
+- 已证实：ApplyRuntimeAccess 仅调用 SetAccessGrant(grant) 与 IsFreeMode()，没有直接检查 Core InstallLicenseProof 的返回值。
+- 未证实：实际业务编排中是否先调用 Core 安装、失败则终止流程；因 dlcmNd3/DRoFjApwo 的上游调用链未完整还原，不能确认正常流程是否存在“Core 安装失败仍应用高级 Grant”的可达路径。
+- 证据等级：部分证实（代码结构上的潜在状态独立性）；可达性未验证。
+
+4) 安装成功后，授权状态保存在什么模块或对象中？
+- Core 内部状态：位于 cgo 会话对象/内部核心会话中，具体字段与结构位于虚拟化代码，未验证。
+- Go 侧状态：EwQigKQeaaj 通过 SetAccessGrant 保存 0x80 字节 Grant（receiver+0x68 附近，互斥锁保护），已证实。
+- 证据等级：Go 侧已证实；Core 侧未验证。
+
+5) ClearLicenseProof 是否会同步清除相关授权状态？
+- Core 导出 sender_cpp_core_session_clear_license_proof 存在；Go 包装 L_oPUDL.(*gdgcRDZ7).ClearLicenseProof 0x5b6160 存在。
+- Go 侧 Grant 是否由 ClearLicenseProof 同步清空未找到直接调用证据；但 Run 中存在独立路径：AccessGrant → ac6pvzRk47 → 若返回 true 调用 LoqnX9iBlQ + SetAccessGrant(免费)（Run 0x5a7ce2/0x5a7da0/0x5a7e67）。ac6pvzRk47 0x5b2240 内部调用 SignedLicenseProof；在 SignedLicenseProof 失败或回调返回错误时最终返回 1（例如 0x5b295e 返回 eax=1），触发写回免费 Grant。
+- 证据等级：部分证实（存在回退到免费的运行路径；ClearLicenseProof 是否即时同步清除 Go Grant 未证实）。
+
+6) 是否有功能调用要求 Core 内部已经安装有效 Proof？
+- 未找到 Core 导出 “IsPremium/IsLicensed” 查询接口；Go 权限判断函数只检查 Go Grant，不直接查询 Core。
+- Core 是否在 session_tick / session_apply_config 内部检查已安装 proof 属于虚拟化代码，未验证。
+- 证据等级：未验证（无静态可见证据证明存在独立 Core 权限检查）。
+
+7) 是否存在 Core 只接受 Proof 但不在具体功能执行时检查授权的情况？
+- 无法确认：既没有找到 Core 在功能执行时检查权限的可见代码，也没有证明它不在虚拟化代码中检查。
+- 证据等级：未验证（需要脱壳/动态跟踪，本阶段不进行）。
+
+8) Core 授权状态与 Go Grant 是否存在独立状态或同步问题？
+- 存在两个可观察的状态面：Go Grant（可读/可写于 Go 层）+ Core 内部状态（install/clear proof 操作，内部不可见）。
+- 静态上 Grant 构造（f_yth7iZXM）与 Core install 调用路径未发现直接绑定/同步代码；仅 Run 中 ac6pvzRk47 的本地 proof 校验回退路径可重置 Go Grant 为免费。
+- 证据等级：部分证实（状态独立性存在）；同步缺失是否导致安全影响未验证。
+
+================================================================
+三、专项 C：前两阶段五项风险逐项复核
+================================================================
+
+风险 1：无 Proof 字段返回高级 Grant
+- 位置：rHEZadqWnygE.f_yth7iZXM (RVA 0xdde580)
+- 已证实代码路径：
+  - 0xdde980: mov r10,[rsp+0x288]（arg0 上下文）
+  - 0xdde988–0xdde9b4: 检查 [r10+0x40]、[r10+0x58]、[r10+0x68] 非零；任一为 0 → je 0xddea7a
+  - 0xddea7a: 直接把此前 rdx 指向的结果（由 Hed3UXxMmVJa/YOxdPmOyr 构造的基础 Grant）复制到返回值
+  - 非零时才调用 WithSignedLicenseProof 0xddea17
+- 前置条件：arg3 平台码决定 Flags；arg0 三个字段任一为 0 即可跳过 WithSignedLicenseProof。
+- 上游对象由谁创建：唯一调用者 dlcmNd3 (0xdc2100) 在 0xdc2b0c 传入该对象；dlcmNd3 内部对对象字段赋值，这些字段来自其上游调用/回调。
+- 字段在进入前是否验证：在 f_yth7iZXM 中仅做“非零”判断，未看到对 proof 内容/格式的校验；dlcmNd3 与更上游是否存在非空保证未完全追踪。
+- 正常业务是否可到达：未找到 dlcmNd3 的直接 E8 调用者；其地址出现在数据/函数指针表中（RVA 0xdc2100 在数据区被引用），入口经接口/回调间接触发，未能静态证明正常业务流程可以构造空 proof 字段并到达该分支。
+- 后续是否受 Core 状态约束：ApplyRuntimeAccess 只 SetAccessGrant + IsFreeMode，不检查 Core install 结果；但运行循环是否另有 Core 强制校验未验证。
+- 其他调用者/外围校验：f_yth7iZXM 只有 dlcmNd3 一个调用者；未发现其他调用者。
+- 复核结论：静态代码路径存在（部分证实），但正常业务流程可达性未验证；不能据此认定存在可正常触发的授权缺陷。若后续动态验证能构造/到达空 proof 字段对象，则影响升级为条件性缺陷；当前不尝试修改程序或伪造数据。
+- 证据等级：部分证实（代码路径）；未验证（可达性/实际影响）。
+
+风险 2：Go Grant 使用非密码学校验
+- 已证实依赖 qUPD6VsdnQY 的实际功能门控：
+  - IsFreeMode 0x587360（bit1）
+  - AllowKeyboardMapping 0x5870a0（bit1）
+  - AllowControlHotkeys 0x587200（bit2）
+  - v_Nircl2 0xde9760（bit4）
+  - EffectiveAccessGrant 0x586d40（平台 bit5 降级）
+- qUPD6VsdnQY (0x585a80) 只做：Checksum 与 t90sXYV8 比较、ExpireAt 时间比较、DeviceHash/DeviceMix 与设备信息 FNV/splitmix 自洽比较。
+- 其他授权校验：
+  - WithSignedLicenseProof/SignedLicenseProof 也复用 qUPD 与 FNV/splitmix 逻辑；
+  - Core 层的可能的密码学验签位于虚拟化代码中，未验证。
+- 这些其他校验是否参与操作执行：Go 侧不参与密码学验签；Core 是否参与执行门控未验证。
+- Go Grant 是唯一权限状态还是缓存：它明显是 Go 层可直接读写的缓存状态；不能证明它是整个系统唯一权限状态，因为 Core 有 proof 安装/清除接口。
+- 复核结论：
+  - 已证实：本地 Grant 校验为非密码学混合校验，无法抵御能修改本地程序/内存的第三类攻击者；
+  - 未证实：在普通用户正常业务路径下可利用它产生未授权高级功能执行；
+  - 等级判断：主要属于设计加固不足（本地信任边界薄弱），需结合 Core 强制校验情况才能判断影响。
+- 证据等级：已证实（算法与依赖函数）；可利用性未验证。
+
+风险 3：expiry <= 0 替换为远期时间
+- 位置：Izu3RQ.YOxdPmOyr 0x5857c0、Hed3UXxMmVJa 0x585920
+- 已证实代码行为：
+  - YOxdPmOyr 0x58583d: test rcx,rcx; mov edx,0xf48656ff; cmovle rcx,rdx
+  - Hed3UXxMmVJa 对应同样 cmovle 逻辑
+  - 结果 expiration=0xF48656FF（约 2099 年）
+- 上游来源：
+  - f_yth7iZXM 在构造 Grant 前计算/获取 expiry（涉及 map 查找、time 相关调用）；其上游 dlcmNd3 传入对象。完整字段来源/非空/正数校验未完全还原。
+  - Core 解析器 0x7b120 要求存在 data.expire_time 字段，但只看到字段存在性/类型检查；是否将服务端日期转为时间戳以及是否拒绝无效值位于虚拟化/Go 未追踪路径。
+- 是否存在正常流程缺少有效期校验路径：未证实。因未追踪到 expiry 从服务端字段到构造器的完整转换与校验链。
+- 其他模块是否再次检查有效期：qUPD6VsdnQY 会检查 ExpireAt 与当前时间；若 expiry 被设为 0xF48656FF，则过期检查通过。Core 是否再校验未验证。
+- 复核结论：代码默认值处理客观存在，但在缺少上游约束证据前不能认定为授权漏洞。
+- 证据等级：已证实（代码行为）；上游约束/可达性未验证。
+
+风险 4：设备绑定只是本地自洽校验
+- Grant 设备字段来源：
+  - f_yth7iZXM 接收 arg1 (deviceHash)、arg2 (deviceMix)；调用点 dlcmNd3 在 0xdc2ae5 从栈变量加载后传入（[rsp+0x108]/[rsp+0xd8] 等），其源头未完全追踪。
+  - WithSignedLicenseProof 复制设备/凭据信息并计算 DeviceHash=FNV1a(设备信息)、DeviceMix=mix(DeviceHash)。
+- Go 层校验：
+  - qUPD6VsdnQY 检查 DeviceHash/DeviceMix 自洽；未见与 collect_hw_fingerprint/机器码直接比较的代码。
+- Core 层独立设备一致性：
+  - Core 解析器 0x7b120 解析 data.device_id 字段；
+  - Core collect_hw_fingerprint 导出存在；但 Core 是否把 proof 的 device_id 与本机指纹比较位于虚拟化代码，未验证；
+  - 导入 API/宽字符串（MachineGuid、PhysicalDrive、SHA256）仅表明指纹采集能力存在，不足以证明 proof 安装时的强制绑定比较。
+- 是否影响高级功能最终执行：未证实。
+- 复核结论：Go 层仅是自洽校验；Core/服务端是否强制设备绑定未验证。若 Core 没有比较，则存在条件性设备绑定风险；当前不能确认。
+- 证据等级：Go 层已证实；Core 层未验证。
+
+风险 5：授权状态缓存与运行期同步
+- 关键函数与已证实调用关系：
+  1) SetAccessGrant 0x586ae0 / AccessGrant 0x586bc0：互斥锁保护读写 Grant。
+  2) EffectiveAccessGrant 0x586d40：每次调用都基于当前 Grant 做 qUPD/平台降级。
+  3) ApplyRuntimeAccess 0xddffa0：调用者仅 DRoFjApwo 0xdaeed7（启动编排路径）；内部 SetAccessGrant → IsFreeMode → 若免费则记录日志，无独立 Core 检查。
+  4) Run 0x5a7c40：0x5a7ce2 调 AccessGrant，0x5a7da0 调 ac6pvzRk47；若 ac6pvzRk47 返回 true，则 0x5a7dad 调 LoqnX9iBlQ → 0x5a7e67 SetAccessGrant(免费 Grant)。
+     - ac6pvzRk47 0x5b2240 内部先调用 SignedLicenseProof 0x585f60；失败或回调错误路径最终返回 eax=1，触发上述免费回退。
+  5) Run.func19 0x5a9a60：在 0x5ab02f/0x5ab046/0x5ab060 重新调用 IsFreeMode/AllowKeyboardMapping/AllowControlHotkeys 并写入状态；存在回边指向权限刷新块之前（0x5ac1a5→0x5aa30e 等），静态上表明循环迭代会重新获取权限状态。
+- 启动期 vs 每次执行前：
+  - ApplyRuntimeAccess 仅启动编排路径调用一次（直接调用者仅 DRoFjApwo），不是每次功能执行前调用；
+  - 但 Run/Run.func19 中运行循环有重新读取/重新计算路径；是否每个具体输入事件前都检查、还是按帧/周期刷新，未完全验证。
+- 已证实的失效处理：
+  - 本地 proof 校验失败（ac6pvzRk47 true）会将 Go Grant 写回免费；
+  - EffectiveAccessGrant 每次调用对过期/无效 Grant 返回免费。
+- 未证实/缺失：
+  - ac6pvzRk47 的复杂回调分支（arg0+0x18/+0x20 的调用者回调）究竟在何时返回 0/1，是否覆盖所有失效场景；
+  - Core proof 清除/安装与 Go Grant 的即时同步；
+  - 运行期已缓存布尔值在长阻塞/单帧内是否可能短暂过期使用。
+- 复核结论：未发现已证实的“失效后继续使用高级权限”缺陷；存在多处回退与刷新机制。运行期精确同步时序仍需动态或更深入控制流分析才能确认。
+- 证据等级：部分证实（回退与刷新路径）；无已证实缺陷。
+
+================================================================
+四、专项 D：实际安全风险等级
+================================================================
+
+4.1 总体评级
+总体评估：等级 1（设计加固不足）。
+- 已证实高级功能在 Go 层存在明确授权门控（bit1/bit2/bit4/bit5），且 Run.func19 中权限布尔值参与运行状态并随循环刷新；
+- 未发现正常业务流程下无需有效授权即可执行高级功能的充分代码证据；
+- 发现若干需要加固的设计弱点与未验证的条件性候选（空 proof 路径、expiry 默认值、Go 非密码学校验、设备绑定自洽性、Core 强制校验未证实），目前均不能升级为等级 2/3 确认缺陷；
+- 第三类攻击者（高权限本机用户修改程序/内存）可绕过 Go 层非密码学校验，但这不等同于普通用户正常业务路径缺陷，需结合威胁模型区分。
+
+4.2 分项风险评级表
+| 风险 | 证据等级 | 风险等级 | 结论 |
+|---|---|---|---|
+| 风险1 空 proof 返回高级 Grant | 部分证实（路径存在） | 待确认（潜在条件性，未达确认等级2） | 需验证 dlcmNd3 上游是否保证字段非空及能否到达分支 |
+| 风险2 Go 非密码学校验 | 已证实 | 等级1（设计加固不足） | 仅对高权限本地修改者有意义；无正常路径绕过证据 |
+| 风险3 expiry<=0 默认远期 | 已证实（代码行为） | 等级1/待确认 | 需上游 expiry 约束证据；qUPD 仍会检查最终值 |
+| 风险4 设备绑定本地自洽 | 已证实（Go）/未验证（Core） | 等级1（设计加固不足） | Core 是否强制设备绑定未验证 |
+| 风险5 授权状态缓存同步 | 部分证实 | 等级0~1（未发现已证实缺陷） | 存在回退与刷新路径；时序细节未完全验证 |
+| UI-only 门控问题 | 部分证实 | 未发现证据 | 权限布尔值参与 Tick 状态，非仅 UI；最终过滤位置未完全展开 |
+| Core 强制校验缺失 | 未验证 | 未确认 | 虚拟化代码阻塞静态确认，不能因未见代码而断言缺失 |
+
+4.3 威胁模型对应结论
+1. 普通未授权用户（仅使用软件正常功能/输入）：
+   - 未发现能够通过正常 UI/业务流程进入高级功能执行的已证实路径；免费模式权限按 Flags=5 回退。
+2. 可读取本地程序文件和日志的普通本地用户：
+   - 可读取配置/日志/activation.key，但未发现可通过简单文件修改获得高级功能执行的已证实路径（Grant 仍经 qUPD 校验，且 Core proof 安装/验签未证实可被文件伪造绕过）。
+3. 可调试、修改本地程序/内存的高权限本机用户：
+   - 由于 Go 层 Grant 校验非密码学、权限函数位于 Go 二进制，理论上可由本地补丁/内存修改影响 Go 层权限位；这是第三类威胁模型下的本地信任边界薄弱问题，不等同于前两类用户的正常授权漏洞。Core 是否独立拦截仍需动态验证。
+
+================================================================
+五、最终交付回答
+
+1. 各高级功能的完整授权门控调用链：
+   - 键盘映射：AllowKeyboardMapping/IsFreeMode (bit1) → Run.func19 0x5ab02f/0x5ab046 → 布尔值写入状态结构 → L_oPUDL.(*gdgcRDZ7).Tick 0x5ab351；循环回边位于权限刷新块之前。
+   - 控制热键：AllowControlHotkeys (bit2) → Run.func19 0x5ab060 → 状态结构 → Tick。
+   - 视频/显示/投屏相关：qUPD6VsdnQY + bit4 → v_Nircl2 0xde9760 → 4 个视频/显示调用点（jnYKEa.func8.1、hyMACR、jKheGXFqTiVG.b7jsrMFRWcA、gzh1rY4cOkXZ.b7jsrMFRWcA）。
+   - 全平台能力：EffectiveAccessGrant 0x586d40 平台状态==1 且缺 bit5 降级免费；caOC810G/mHCIaaSXRx/dC4QXNe7z.func2 检查 bit5/bit1。
+   - bit0：未找到显式检查，含义未确认。
+
+2. Go 层与 Core 层授权职责划分：
+   - Go 层：Grant 装配（f_yth7iZXM/WithSignedLicenseProof）、本地校验（qUPD6VsdnQY）、平台降级（EffectiveAccessGrant）、运行时权限位判断（IsFreeMode/Allow*/v_Nircl2）；是可直接观察到的权限决定层。
+   - Core 层：提供 proof 安装/清除/challenge/指纹采集/宿主校验导出接口；存在明文响应与 proof JSON 解析；核心密码学验签和功能执行期权限强制位于虚拟化代码，未静态证实具体职责。
+   - 结论：当前可见的最终权限决定主要在 Go 层；Core 是否独立强制未证实。
+
+3. Proof 安装、失败处理和清除机制：
+   - 安装入口：L_oPUDL.(*gdgcRDZ7).InstallLicenseProof 0x5b5480 → cgo → sender_cpp_core_session_install_license_proof 0x5e10。
+   - Core 侧解析 proof 信封 0x7d0c0；验签与安装内部逻辑未验证。
+   - 失败处理：Go 包装含 error/defer 逻辑；调用侧错误检查未完整追踪；f_yth7iZXM/ApplyRuntimeAccess 未直接依赖 Core 安装返回值。
+   - 清除机制：Go ClearLicenseProof 0x5b6160 / Core clear 0x6e00；Run 中另有 AccessGrant→ac6pvzRk47→免费 Grant 的本地 proof 失效回退路径（0x5a7da0/0x5a7e67）。
+
+4. 前两阶段五项风险逐项复核结果：
+   - 风险1：静态路径存在，正常流程可达性未验证，不确认缺陷。
+   - 风险2：非密码学校验已证实，属本地信任边界/加固不足；无正常路径绕过证据。
+   - 风险3：expiry<=0 默认远期代码存在；上游有效性验证未证实。
+   - 风险4：Go 层自洽校验已证实；Core 强制设备绑定未验证。
+   - 风险5：存在运行期权限重算与 proof 失效回退路径；未发现已证实状态同步缺陷，细节未完全验证。
+
+5. 每项发现的函数名称、RVA、调用点及证据：
+   - 见本报告一、二、三节详细表与逐项引用。
+   - 核心证据地址：
+     - IsFreeMode 0x587360；AllowKeyboardMapping 0x5870a0；AllowControlHotkeys 0x587200；v_Nircl2 0xde9760
+     - EffectiveAccessGrant 0x586d40；qUPD6VsdnQY 0x585a80；WithSignedLicenseProof 0x585b60；SignedLicenseProof 0x585f60
+     - f_yth7iZXM 0xdde580（空 proof 分支 0xdde98f/0xdde9a3/0xdde9b0→0xddea7a）
+     - dlcmNd3 0xdc2100（唯一调用 f_yth7iZXM 0xdc2b0c）
+     - Run 0x5a7c40（ac6pvzRk47 0x5a7da0；SetAccessGrant 0x5a7e67）；ac6pvzRk47 0x5b2240
+     - Run.func19 0x5a9a60（权限刷新 0x5ab02f–0x5ab065；Tick 0x5ab351）
+     - ApplyRuntimeAccess 0xddffa0；DRoFjApwo 0xdad5c0
+     - Core 解析 0x7b120（响应信封）、0x7d0c0（proof 信封）、0x7af00（字段提取）
+     - Core 导出 0x5700/0x5e10/0x6e00/0x6f70/0x8a40/0x6f60
+
+6. 哪些功能存在独立授权检查，哪些没有找到：
+   - 存在门控：键盘映射（bit1）、控制热键（bit2）、视频/显示/投屏（bit4）、全平台能力（bit5，平台降级）。
+   - 未找到显式独立检查：bit0 对应能力；Core 层对具体高级功能的独立强制检查未找到代码证据（未验证，不等同于不存在）；宏/快捷操作/事件注入未完成逐一门控追踪（范围外/缺证据）。
+
+7. 是否存在正常业务流程中的授权缺陷：
+   - 当前没有已证实的正常业务流程授权缺陷（未达到等级2/3）。
+   - 存在需后续验证的条件性候选路径（f_yth7iZXM 空 proof 分支、expiry 默认值、Go/Core 状态同步与 Core 强制校验）。
+
+8. 每个风险的实际影响、前置条件与证据等级：
+   - 见 4.2 风险评级表。
+   - 总体风险等级：等级1（设计加固不足）。
+
+9. 尚未确认的关键问题：
+   - dlcmNd3 的上游触发路径以及能否在正常业务流程中传入空 proof 字段；
+   - Core 内部 proof 验签算法、公钥/密钥管理及是否强制检查设备绑定；
+   - Core 是否在具体功能执行时独立检查授权状态；
+   - InstallLicenseProof 返回值到 Go 调用者的错误处理及是否绝对阻断授予 Grant；
+   - ClearLicenseProof 是否即时同步清除 Go Grant；
+   - Run/Run.func19 运行期权限刷新与 ac6pvzRk47 回退的精确时序及所有失效场景覆盖；
+   - bit0 的实际含义与使用位置；
+   - expiry 从服务端字段到 Grant 构造器的完整转换与有效性验证路径；
+   - 宏/快捷操作/事件注入等功能的授权门控完整性。
+
+本阶段结束。未进入脱壳、内存授权修改、授权绕过或任何动态修改测试。
