@@ -1,0 +1,413 @@
+
+审计对象：mapping-software 发布包
+审计阶段：第二阶段（授权信任链、设备指纹、权限决策）
+工作边界执行情况：本阶段仅进行本地离线静态读取与反汇编分析；未访问外部服务器，未调用任何网络请求工具，未提交/生成真实卡密，未修改原始程序、授权文件或工作区已有文件，未尝试伪造授权或绕过检查。
+
+一、专项一：授权信任链
+1.1 总体数据流图
+
+[服务端授权响应 / 验卡响应]
+        │
+        │  JSON
+        ▼
+┌─────────────────────────────────────────────────────────────┐
+│ Go 层：JSON 解析与数据对象                                   │
+│                                                             │
+│ 1) 卡密校验响应结构（Go 类型元数据确认）                      │
+│    {                                                         │
+│      "code": ... ,                                           │
+│      "data": {                                               │
+│        "status": int,                                        │
+│        "card_type": string,                                  │
+│        "duration": *int,                                     │
+│        "expire_time": string,                                │
+│        "device_id": string,                                  │
+│        "card_key": string                                    │
+│      }                                                       │
+│    }                                                         │
+│                                                             │
+│ 2) 签名凭据字段（类型标签/字符串确认）                        │
+│    payload_b64 / signature_b64 / key_id                      │
+│                                                             │
+│ 3) 响应信封字段（Go 类型元数据 + Core 字符串确认）            │
+│    code / message / nonce / timestamp / data                 │
+└───────────────────────────┬─────────────────────────────────┘
+                            │
+                            ▼
+              ┌──────────────────────────┐
+              │ f_yth7iZXM  (0xdde580)   │   ← 唯一调用者：dlcmNd3 (0xdc2100)
+              │ 授权 Grant 装配入口      │
+              └─────────────┬────────────┘
+                            │
+             ┌──────────────┴───────────────┐
+             ▼                              ▼
+┌────────────────────────────┐   ┌──────────────────────────────────┐
+│ 构造基础 Grant             │   │ proof 绑定                        │
+│ Hed3UXxMmVJa (0x585920)     │   │ WithSignedLicenseProof (0x585b60) │
+│   Flags=0x37 (全平台)       │   │   ├─ qUPD6VsdnQY(基础 Grant)      │
+│ YOxdPmOyr (0x5857c0)        │   │   ├─ 校验设备信息字段              │
+│   Flags=0x17 (平台限定)     │   │   └─ 失败返回零 Grant             │
+│ LoqnX9iBlQ (0x5856a0)       │   └──────────────────────────────────┘
+│   Flags=0x05 (免费)         │
+└─────────────┬──────────────┘
+              │
+              ▼
+        ┌──────────────────────────────┐
+        │ 最终 AccessGrant (0x80 字节)  │
+        │ 存入 EwQigKQeaaj (SetAccessGrant) │
+        └─────────────┬────────────────┘
+                      │
+        ┌─────────────┴──────────────────────────────┐
+        ▼                                            ▼
+┌──────────────────────────────┐      ┌──────────────────────────────────┐
+│ Core proof 安装路径           │      │ Go 权限判定路径                    │
+│ L_oPUDL.(*gdgcRDZ7).         │      │ EffectiveAccessGrant (0x586d40)   │
+│   InstallLicenseProof        │      │   ├─ qUPD6VsdnQY                 │
+│   (0x5b5480)                 │      │   ├─ 平台 bit5 降级                │
+│   → cgo                      │      │   └─ 返回生效 Grant               │
+│   → sender_cpp_core_session_ │      │        ├─ IsFreeMode (bit1)       │
+│     install_license_proof    │      │        ├─ AllowKeyboardMapping    │
+│   → Core JSON 解析 + [虚拟化] │      │        │   (bit1)                 │
+│     验签/安装逻辑（未证实）   │      │        ├─ AllowControlHotkeys     │
+└──────────────────────────────┘      │        │   (bit2)                 │
+                                      │        ├─ v_Nircl2 (bit4)         │
+                                      │        └─ bit5 / bit1 辅助检查    │
+                                      └──────────────────────────────────┘
+1.2 函数级输入/输出记录
+（1）rHEZadqWnygE.dlcmNd3（RVA 0xdc2100）
+调用关系：唯一直接调用 f_yth7iZXM 的位置（0xdc2b0c）。
+证据：调用点反汇编；f_yth7iZXM 的调用者扫描中仅此一处。
+输入：包含授权相关字段的对象及字符串/切片。
+输出：构造完成后写入全局授权状态 / 后续回调。
+未确认部分：dlcmNd3 的上游消息类型、HTTP 触发点和完整参数布局未完全还原；其内部还调用了 e5CH4b_、qpNPZypVisfW、e5CH4b_ 相关辅助函数，其中 e5CH4b_ 内部有 JSON 解析和字符串 "transport" 比较（RVA 0xe02120），但不能据此确认整条消息即为授权响应，标记为部分证实。
+（2）rHEZadqWnygE.f_yth7iZXM（RVA 0xdde580）
+输入（寄存器参数）：
+arg0：上下文对象指针，偏移 +0x18 为 map，偏移 +0x38/+0x40、+0x48/+0x50、+0x58/+0x60 等存放 proof/设备相关字符串或切片。
+arg1：deviceHash，传给 Grant 构造器。
+arg2：deviceMix，传给 Grant 构造器。
+arg3：平台/类型码；值为 1 或 2 时走全平台 Grant，其他值走平台限定 Grant。
+输出：AccessGrant 结构（0x80 字节），由调用方写入授权状态。
+已证实行为：
+arg3 == 1 || arg3 == 2 → 调用 Hed3UXxMmVJa（0xdde8af，Flags=0x37）。
+否则 → 调用 YOxdPmOyr（0xdde922，Flags=0x17）。
+检查上下文对象中的三个 proof 相关字段是否非空：
+[arg0+0x40] 非零
+[arg0+0x58] 非零
+[arg0+0x68] 非零 任一为空则跳过 proof 绑定，直接返回基础 Grant。
+三个字段均非空 → 调用 WithSignedLicenseProof（0xddea17），用其返回结果替换 Grant。
+重要安全发现：存在“无 proof 返回基础 premium Grant”的代码路径（0xdde98f / 0xdde9a3 / 0xdde9b0 跳转到 0xddea7a 直接返回已构造的 Flags=0x37/0x17 Grant）。该路径是否可达取决于上游对象能否提供空 proof 字段，可达性未验证，但静态路径本身已证实存在。
+（3）Izu3RQ.LoqnX9iBlQ（RVA 0x5856a0）
+作用：构造免费 Grant。
+已证实数据：
+ExpireAt = 0xF48656FF
+Flags = 5（bit0 + bit2）
+DeviceHash = 0，DeviceMix = 0
+Checksum = t90sXYV8(ExpireAt, Flags, 0, 0)
+（4）Izu3RQ.YOxdPmOyr（RVA 0x5857c0）
+作用：构造平台限定高级 Grant。
+已证实数据：
+输入 deviceHash、deviceMix、expiry
+expiry <= 0 时替换为 0xF48656FF（不会报错/拒绝）
+Flags = 0x17（bit0 + bit1 + bit2 + bit4）
+Checksum = t90sXYV8(expiry, 0x17, deviceHash, deviceMix)
+（5）Izu3RQ.Hed3UXxMmVJa（RVA 0x585920）
+作用：构造全平台高级 Grant。
+已证实数据：
+expiry <= 0 时替换为 0xF48656FF
+Flags = 0x37（bit0 + bit1 + bit2 + bit4 + bit5）
+Checksum = t90sXYV8(expiry, 0x37, deviceHash, deviceMix)
+（6）Izu3RQ.I9Xhsg.WithSignedLicenseProof（RVA 0x585b60）
+输入：基础 Grant + 至少三组非空字符串/切片字段（结合 Core 侧字段名及调用参数，对应 payload_b64、signature_b64、key_id 及设备/凭据字段；具体形参顺序未完全确认）。
+已证实行为：
+对基础 Grant 调用 qUPD6VsdnQY，失败进入零 Grant 返回路径（0x585e94 起清零 0x80 字节）。
+检查多个字段非空（0x585c3f–0x585c83）。
+分配新内存复制字段内容（mallocgc + memmove）。
+调用 yWnFUDlX7R（FNV-1a）与 xjgVF1B73YO（splitmix64 风格混合）计算派生值。
+调用 t90sXYV8 重算新 Grant 的 Checksum。
+返回新的 Grant 结构。
+未确认部分：没有在此函数中看到对 payload_b64/signature_b64 的密码学验签；它执行的是 Grant 本地完整性校验与字段绑定。
+（7）Izu3RQ.I9Xhsg.SignedLicenseProof（RVA 0x585f60）与 L_oPUDL.ac6pvzRk47（RVA 0x5b2240）
+调用关系：ac6pvzRk47 在 0x5b22c6 调用 SignedLicenseProof。
+已证实行为：
+SignedLicenseProof 先调用 qUPD6VsdnQY；
+检查设备信息字段非空；
+用 yWnFUDlX7R 计算设备信息哈希，与 Grant 中 DeviceHash 比较；
+再用 xjgVF1B73YO 校验 DeviceMix；
+成功后复制设备字节及若干字段返回；失败返回零值。
+定位：该路径看起来是读取已保存凭据时的本地校验/解析路径；不包含已证实的服务器签名验证。
+（8）Izu3RQ.I9Xhsg.qUPD6VsdnQY（RVA 0x585a80）
+输入：AccessGrant（0x80 字节，按值传入栈）。
+已证实校验内容：
+Checksum == t90sXYV8(ExpireAt, Flags, DeviceHash, DeviceMix)
+ExpireAt > 当前时间（带时间换算常量）
+设备字段一致性：
+若 DeviceHash != 0：要求设备信息字段非空、DeviceHash == FNV-1a(设备信息)、DeviceMix == xjgVF1B73YO(DeviceHash)；
+若 DeviceHash == 0：要求设备信息字段为空。
+结论：这是本地完整性/自洽性校验，不是密码学签名验证；t90sXYV8 是常量乘法/异或混合，xjgVF1B73YO 是 splitmix64 风格混合，均不具备密码学抗伪造性。
+（9）Izu3RQ.(*EwQigKQeaaj).EffectiveAccessGrant（RVA 0x586d40）
+输入：AccessGrant。
+已证实行为：
+调用 qUPD6VsdnQY，失败则返回 LoqnX9iBlQ()（免费 Grant）。
+读取平台状态字段 receiver+0xe8；若值为 1 且原 Grant 的 Flags 未置 bit5，返回 LoqnX9iBlQ() 免费 Grant。
+否则原样返回 Grant。
+作用：平台降级与失效降级入口。
+（10）SetAccessGrant / AccessGrant（RVA 0x586ae0 / 0x586bc0）
+已证实行为：通过互斥锁保护读写 0x80 字节 Grant；读写位置为 receiver +0x68 附近。
+无密码学校验：只是内存状态读写。
+（11）Core proof 安装入口
+Go 侧包装：L_oPUDL.(*gdgcRDZ7).InstallLicenseProof（RVA 0x5b5480）、ClearLicenseProof（RVA 0x5b6160）。
+Core 导出（按导入表确认）：
+sender_cpp_core_begin_license_challenge（RVA 0x5700）
+sender_cpp_core_session_install_license_proof（RVA 0x5e10）
+sender_cpp_core_session_clear_license_proof（RVA 0x6e00）
+sender_cpp_core_verify_host_executable（RVA 0x6f70）
+sender_cpp_core_collect_hw_fingerprint（RVA 0x8a40）
+Core 明文 JSON 解析（已证实，RVA 与字段引用对应）：
+0x7b120：解析/校验响应信封：
+
+{ code, message, nonce, timestamp,
+  data: { expire_time, card_key, device_id } }
+0x7d0c0：解析/校验 proof 信封：
+
+{ payload_b64, signature_b64, key_id }
+0x7af00：JSON 字符串字段提取 helper。
+严格区分：
+JSON 解析：已证实存在（0x7b120、0x7d0c0）。
+proof 安装入口：已证实导出函数存在、Go 导入表引用存在；此前本地动态观察也确认启动时调用了 abi_version 与 verify_host_executable，但 session_install_license_proof 的具体调用时机未在本阶段动态验证。
+密码学验证：未证实。Core 导出桩跳转到 .bbtdll0，核心逻辑位于虚拟化/变形代码（.bbtdll0、.bbtdll2）；静态无法确认 payload_b64/signature_b64 是否被真实验签、使用何种算法/公钥。导入表仅有 BCryptGenRandom / BCryptHash / BCryptOpenAlgorithmProvider，没有 BCryptVerifySignature，但这不能证明没有其他验签实现。
+1.3 字段流转汇总
+字段	出现位置	用途	状态
+code / message	Go 响应结构与 Core 0x7b120	响应状态/消息	已证实字段存在
+nonce / timestamp	Core 0x7b120、Go 类型元数据	挑战/防重放字段（用途推断）	字段已证实，具体校验逻辑在虚拟化代码中未验证
+data.expire_time	Core 0x7b120、Go 类型元数据	授权到期时间来源，传入 Grant ExpireAt	部分证实（字段解析已证实，值校验/换算未完全证实）
+data.device_id	Core 0x7b120、Go 类型元数据	设备绑定字段	字段已证实；与硬件指纹的比较未证实
+data.card_key	Core 0x7b120、Go 类型元数据	卡密标识/展示/记录	字段已证实；是否参与验签未证实
+data.card_type / status / duration	Go 类型元数据	卡类型、状态、时长	字段已证实；如何影响 Grant 未完全追踪
+payload_b64	Core 0x7d0c0、Go 类型元数据、WithSignedLicenseProof 字段	签名载荷	解析已证实；密码学验证未证实
+signature_b64	Core 0x7d0c0、Go 类型元数据、WithSignedLicenseProof	签名	解析已证实；验签未证实
+key_id	Core 0x7d0c0、Go 类型元数据、WithSignedLicenseProof	密钥标识	解析已证实；如何使用未证实
+deviceHash / deviceMix	f_yth7iZXM 参数 → Grant +0x70/+0x78	Grant 设备绑定字段	已证实参与 Grant 构造；是否源自本机硬件指纹未验证
+1.4 验证点、失败处理与最终权限决定
+已证实的实际校验点：
+
+Go qUPD6VsdnQY：
+Checksum 自洽性；
+过期时间；
+设备字段 FNV/splitmix 自洽性。
+Go WithSignedLicenseProof / SignedLicenseProof：
+再次调用 qUPD6VsdnQY；
+证据字段非空检查；
+设备信息 FNV/splitmix 校验；
+失败返回零 Grant。
+Core verify_host_executable：
+导入表确认使用 WinVerifyTrust（WINTRUST.dll），上一阶段本地运行观察其返回 1；
+静态出口桩为虚拟化跳转，具体校验参数未展开。
+Core JSON 解析器：
+字段存在性/类型检查；这属于结构校验，不是密码学验签。
+验证失败处理：
+
+qUPD6VsdnQY 失败 → EffectiveAccessGrant 回退 LoqnX9iBlQ() 免费 Grant。
+WithSignedLicenseProof 失败 → 返回全零 Grant；若写入状态，后续 qUPD 失败 → 同样回退免费 Grant。
+EffectiveAccessGrant 平台不满足 bit5 → 回退免费 Grant。
+激活/解绑失败路径存在 UI 错误文案（卡密无效、卡密已过期、解绑失败等），但具体分支到 Grant 回退的完整映射未全部动态验证。
+最终权限决定模块：
+
+当前可证实的实际功能权限决定位于 Go 层：
+L_oPUDL.(*amWd8eGeaJbV).Run.func19 调用 IsFreeMode、AllowKeyboardMapping、AllowControlHotkeys 并保存结果用于运行时控制；
+ApplyRuntimeAccess 应用 Grant 并判断是否免费模式；
+v_Nircl2、caOC810G、mHCIaaSXRx、dC4QXNe7z.func2 等消费 Grant Flags 做额外能力检查。
+Core 层是否独立决定权限：未证实。Core 没有导出 IsPremium 之类的查询函数；session_install_license_proof 可能修改内部状态，但内部如何使用、是否独立拦截功能位于虚拟化代码中，当前无法确认。
+因此表述应为：授权数据装配与可见权限判定在 Go 层；Core 承担 proof 安装入口和可能的内部校验；服务端承担卡密签发/业务验证（离线无法验证服务端行为）。
+二、专项二：设备指纹
+2.1 已确认的静态证据
+在 sender_cpp_core.dll 的 .rdata 中发现以下 UTF-16LE 字符串：
+
+原始文件偏移	RVA	字符串
+0x134d20	0x136320	SOFTWARE\Microsoft\Cryptography
+0x134d60	0x136360	MachineGuid
+0x134d78	0x136378	\\.\PhysicalDrive
+0x134df0	0x1363f0	SHA256
+Core DLL 导入表中确认存在：
+
+ADVAPI32.dll!RegOpenKeyExW / RegQueryValueExW
+KERNEL32.dll!DeviceIoControl / CreateFileW
+KERNEL32.dll!GetSystemFirmwareTable
+bcrypt.dll!BCryptOpenAlgorithmProvider / BCryptHash / BCryptGenRandom
+2.2 MachineGuid
+已证实：存在 SOFTWARE\Microsoft\Cryptography + MachineGuid 字符串，且导入注册表读取 API。
+未验证：
+具体读取代码位于何处（字符串 xref 未在 .text 找到直接 RIP 相对引用；可能位于 .bbtdll0 虚拟化代码或通过间接地址访问）；
+是否在 sender_cpp_core_collect_hw_fingerprint 中实际读取；
+读取后如何处理/拼接。
+2.3 PhysicalDrive
+已证实：存在 \\.\PhysicalDrive 字符串及 DeviceIoControl 导入，符合读取物理磁盘标识的用途。
+未验证：
+具体使用的 IOCTL 类型（如 IOCTL_STORAGE_QUERY_PROPERTY、IOCTL_DISK_GET_DRIVE_GEOMETRY、SMART_RCV_DRIVE_DATA 等）；
+读取的数据字段（序列号、产品 ID 等）；
+是否必然参与最终指纹。
+2.4 SMBIOS
+仅确认：导入了 GetSystemFirmwareTable。
+未验证：
+是否调用该 API 读取 SMBIOS；
+读取的是 RawSMBIOSData 还是 FirmwareTable provider（如 RSMB/ACPI）；
+提取的字段（BIOS 序列号、主板序列号、UUID 等）。
+结论：目前不能将“SMBIOS 参与指纹”从“API 导入存在”升级为已证实事实，只能标记为推测/待验证。
+2.5 SHA-256 输入来源与最终指纹格式
+已证实：
+Core DLL 存在 SHA256 宽字符串，并导入 BCryptOpenAlgorithmProvider / BCryptHash；
+Go 日志（上一阶段本地运行观察）输出：
+
+[启动] 本机机器码: eba140adb1835d7d8c5d96dcd3d89259
+为 32 个小写十六进制字符（16 字节信息）。
+未验证：
+SHA-256 输入数据的精确拼接顺序、分隔符、编码（UTF-8/UTF-16/ANSI）；
+32 位十六进制是 SHA-256 结果的截断（前 16 字节）还是其他处理后的结果；
+是否存在多次哈希、加盐或机器码格式化步骤。
+标记：输入来源包含 MachineGuid / PhysicalDrive / 可能的 SMBIOS 为部分证实（字符串与 API 导入层面）；最终哈希输入构造为未验证。
+2.6 指纹与授权数据的绑定关系
+可证实的 Go 层绑定：
+f_yth7iZXM 接收 deviceHash / deviceMix 并写入 Grant 的 +0x70 / +0x78。
+WithSignedLicenseProof 与 SignedLicenseProof：
+调用 qUPD6VsdnQY；
+对设备信息字节计算 FNV-1a 得到 DeviceHash；
+对 DeviceHash 计算混合值得到 DeviceMix；
+与 Grant 中字段比较。
+qUPD6VsdnQY：
+DeviceHash == 0 时要求设备信息为空；
+DeviceHash != 0 时要求设备信息非空且哈希/混合值一致。
+关键限制：
+Go 层校验的是“Grant 内的设备哈希与 Grant 内的设备信息字符串自洽”，并未发现 Go 层将设备字符串与 collect_hw_fingerprint() / 机器码进行直接比较的代码。
+Core 的 install_license_proof 是否将签名载荷中的 device_id 与本地硬件指纹比较，位于虚拟化代码中，未验证。
+因此可证实的绑定关系仅限于：Core 提供机器指纹采集能力（字符串/API 存在）；Go Grant 保存并校验设备哈希一致性；服务器/ Core 是否把 proof 中的 device_id 强制绑定到本机硬件指纹，当前不能确认。
+三、专项三：权限决策安全审计
+3.1 Flags 位使用情况汇总
+位	值	免费 Grant (0x05)	平台高级 (0x17)	全平台高级 (0x37)	已证实使用位置
+bit0	0x01	1	1	1	未在任何已分析 Go 权限函数中找到显式 bit0 测试
+bit1	0x02	0	1	1	IsFreeMode（0x587360）、AllowKeyboardMapping（0x5870a0）；caOC810G、mHCIaaSXRx
+bit2	0x04	1	1	1	AllowControlHotkeys（0x587200）
+bit3	0x08	0	0	0	构造器从不设置，未见使用
+bit4	0x10	0	1	1	v_Nircl2（0xde9760）中 bt ecx,4
+bit5	0x20	0	0	1	EffectiveAccessGrant 平台降级条件；caOC810G、mHCIaaSXRx、dC4QXNe7z.func2
+3.2 bit0
+免费、平台高级、全平台高级 Grant 都包含 bit0。
+在所有已分析的 Izu3RQ 权限函数及 EffectiveAccessGrant 调用者中，未发现显式测试 bit0 的 bt/掩码指令（对 .text 的 bt imm 扫描中，相关包函数内未出现与 Grant 关联的 bit0 检查）。
+结论：bit0 可能是基础能力标记/保留位，或者由 Core 内部或尚未定位的路径使用；未验证，不能直接称其为“鼠标映射权限”。
+3.3 bit1（键盘映射 / 高级版）
+IsFreeMode（0x587360）：qUPD 通过且 Flags & 2 != 0 时返回非免费（premium）。
+AllowKeyboardMapping（0x5870a0）：qUPD 通过且 Flags & 2 != 0 时返回 true。
+caOC810G（0xdfade0，bt edx,1）、mHCIaaSXRx（0xe015a0，bt edx,1）也在特定分支检查 bit1。
+用途：与界面/日志“键盘映射需要高级版授权”对应，已证实。
+3.4 bit2（控制热键）
+AllowControlHotkeys（0x587200）：qUPD 通过且 Flags & 4 != 0 时返回 true。
+免费 Grant Flags=5 含 bit2，符合日志“免费版鼠标映射和控制热键可用”。
+3.5 bit4
+rHEZadqWnygE.v_Nircl2（0xde9760）：
+对传入 Grant 调用 qUPD6VsdnQY；
+成功且 Flags & 0x10 != 0 时调用回调并返回 1；
+否则不调用回调，直接返回 0。
+调用者（均位于视频/显示/投屏相关组件路径）：
+jnYKEa.func8.1（调用点 0xe11079）→ 后续 ShowPlaceholder
+hyMACR（调用点 0xe12ca6）→ 附近有 "external" 字符串比较
+(*jKheGXFqTiVG).b7jsrMFRWcA（0xe319b3）→ ShowPlaceholder
+(*gzh1rY4cOkXZ).b7jsrMFRWcA（0xe38e4b）→ ShowPlaceholder
+结论：bit4 是高级版专属的运行时能力位，用于视频/投屏/画面显示相关受控路径；具体功能名称（如是否“投屏画质/外部显示”）属于部分证实。
+3.6 bit5
+EffectiveAccessGrant：平台状态为 1 且 Flags & 0x20 == 0 时降级为免费 Grant（与“全平台授权/安卓高级版卡密苹果无法使用”语义对应）。
+caOC810G（0xdfade0）、mHCIaaSXRx（0xe015a0）、dC4QXNe7z.func2（0xeae860）也检查 bit5（有的同时检查 bit1）。
+全平台 Grant 0x37 含 bit5，平台限定 Grant 0x17 不含 bit5，已证实。
+3.7 Go 层与 Core 层权限判断
+Go 层：
+Run.func19 周期性调用 IsFreeMode / AllowKeyboardMapping / AllowControlHotkeys 并缓存结果；
+ApplyRuntimeAccess 应用 Grant；
+v_Nircl2 等函数按位检查；
+可证实的实际功能门控主要在 Go 层。
+Core 层：
+未见导出 license 状态查询函数；
+Core 导入并可能内部使用 proof；
+是否独立执行权限判断、哪些功能依赖 Core 内部状态，因虚拟化未验证。
+3.8 可证实的授权安全缺陷 / 风险
+风险 1：Go 侧本地 Grant 校验为非密码学校验和
+证据：
+t90sXYV8（0x5854c0）公式为常量乘法和异或混合；
+xjgVF1B73YO（0x585640）为 splitmix64 风格混合；
+yWnFUDlX7R（0x585520）为 FNV-1a；
+qUPD6VsdnQY（0x585a80）仅验证这些值之间的关系，没有使用数字签名/公钥校验。
+影响：如果仅依赖 Go 层 IsFreeMode/AllowKeyboardMapping 等判断，本地内存/二进制补丁理论上可在不接触 Core 签名验证的情况下构造自洽 Grant。是否为可利用缺陷取决于 Core 侧是否独立强制验证。
+证据等级：已证实（校验算法与分支结构）；可利用性未验证。
+风险 2：f_yth7iZXM 存在缺少 proof 字段时返回高级基础 Grant 的静态路径
+证据：
+0xdde980–0xdde9b4 检查三个字段非空；
+任一为空跳转 0xddea7a，直接返回此前由 Hed3UXxMmVJa / YOxdPmOyr 构造的 Grant（Flags 分别为 0x37/0x17），不调用 WithSignedLicenseProof。
+影响：若上游可构造空 proof 字段的 ActivationResult 对象并到达该路径，则可能生成无 proof 绑定的高级 Grant。
+证据等级：部分证实（静态路径存在；上游可达性、是否存在其他校验未验证）。
+风险 3：无效/缺失过期时间会被替换为远期时间，而非直接拒绝
+证据：
+Hed3UXxMmVJa / YOxdPmOyr 中 if expiry <= 0 { expiry = 0xF48656FF }。
+影响：如果上游解析/转换后 expiry 为 0 或负数，Grant 会获得极远未来的过期时间而不是失败；上游是否已保证 expiry 来自合法解析且为正数未完全验证。
+证据等级：已证实代码逻辑；上游输入约束未验证。
+风险 4：Grant 设备绑定在 Go 层只是自洽校验，不直接绑定硬件指纹
+证据：
+qUPD6VsdnQY 只比较 DeviceHash == FNV(DeviceInfo) 与 DeviceMix == mix(DeviceHash)；
+未发现 Go 层把 DeviceInfo 与 collect_hw_fingerprint 结果比较的代码。
+影响：如果 Core 侧没有独立强制比较 proof 的 device_id 与本地硬件指纹，则 Go 层设备绑定可被本地替换设备字符串/哈希绕过。
+证据等级：Go 层行为已证实；Core/服务端是否补齐强绑定未验证。
+风险 5：授权过期与平台降级路径存在多处，可能存在状态不一致
+已发现至少三条降级/恢复路径：
+qUPD 失败 → EffectiveAccessGrant 返回免费 Grant；
+平台状态 1 且无 bit5 → 返回免费 Grant；
+WithSignedLicenseProof 失败 → 零 Grant（后续 qUPD 失败回退免费）。
+这些路径当前均表现为安全降级到免费 Grant，未发现“验证失败仍保留高级权限”的已证实路径；但 ApplyRuntimeAccess 与 Run.func19 缓存的权限布尔值是否能在运行中同步刷新（例如授权过期后无需重启即降级）未验证。
+证据等级：部分证实。
+四、专项四：证据与结论
+4.1 证据汇总表
+编号	发现	模块 / 函数 / RVA	证据	证据等级	缺失证据
+1	三档 Grant Flags	Izu3RQ.LoqnX9iBlQ 0x5856a0；YOxdPmOyr 0x5857c0；Hed3UXxMmVJa 0x585920	反汇编常量 5 / 0x17 / 0x37	已证实	—
+2	bit1 gating 键盘映射；bit2 gating 控制热键	IsFreeMode 0x587360；AllowKeyboardMapping 0x5870a0；AllowControlHotkeys 0x587200	bt ecx,1 / bt ecx,2	已证实	—
+3	bit4 gating 视频/投屏相关路径	v_Nircl2 0xde9760 及 4 个调用点	bt ecx,4 + 调用点 ShowPlaceholder / "external" 字符串	已证实（bit4 检查）；功能具体命名部分证实	具体业务功能名称
+4	bit5 平台降级	EffectiveAccessGrant 0x586d40	receiver+0xe8 == 1 且 Flags & 0x20 == 0 回退免费	已证实	平台状态字段含义的独立证据（与 UI 文案对应）
+5	bit0 未见 Go 权限检查	Go .text 扫描 + 权限函数反汇编	未在任何 Grant 权限函数中找到 bit0 测试	部分证实	Core 是否使用 bit0 未验证
+6	本地 Grant 校验为非密码学校验和	t90sXYV8 0x5854c0、qUPD6VsdnQY 0x585a80	反汇编显示常量乘/异或、FNV、splitmix64	已证实	利用条件需动态验证
+7	f_yth7iZXM 空 proof 返回高级 Grant 路径	f_yth7iZXM 0xdde580	0xdde98f/0xdde9a3/0xdde9b0 → 0xddea7a	部分证实（路径存在）	上游是否可达、是否还有其他前置校验
+8	expiry <=0 被替换为 0xF48656FF	Hed3UXxMmVJa、YOxdPmOyr	cmovle rcx, 0xf48656ff / 比较分支	已证实（代码行为）	上游 expiry 校验逻辑
+9	设备绑定在 Go 层为自洽校验	qUPD6VsdnQY、WithSignedLicenseProof、SignedLicenseProof	FNV(deviceBytes) 与 DeviceHash 比较、mix 比较	已证实	Core/服务端是否绑定硬件指纹未验证
+10	Core proof 信封解析	Core 0x7d0c0	字符串引用 payload_b64/signature_b64/key_id + 非空/类型检查	已证实（解析）	密码学验签未验证
+11	Core 响应信封解析	Core 0x7b120	字符串引用 code/message/nonce/timestamp/data、data.expire_time/card_key/device_id	已证实（解析/字段检查）	与本地指纹/业务逻辑的关联未验证
+12	硬件指纹来源相关字符串	Core .rdata 0x134d20/0x134d60/0x134d78/0x134df0	SOFTWARE\Microsoft\Cryptography、MachineGuid、\\.\PhysicalDrive、SHA256 宽字符串	部分证实（字符串与 API 导入存在）	未被 .text xref 证实执行路径
+13	SMBIOS 参与指纹	Core 导入 GetSystemFirmwareTable	仅导入表存在	未验证	调用点与数据字段
+14	最终机器码格式	日志输出	eba140adb1835d7d8c5d96dcd3d89259（32 hex）	已观察	生成/截断算法未证实
+15	Core 密码学验签	.bbtdll0/.bbtdll2	导出桩跳转虚拟化代码；导入仅 BCryptHash 等	未验证	需脱壳/动态跟踪（本阶段未进行）
+4.2 报告必须回答的问题
+授权从服务端数据结构进入客户端后，经过哪些模块？
+服务端 JSON → Go 层解析（卡密响应结构 + proof 字段 payload_b64/signature_b64/key_id）→ dlcmNd3 唯一调用 f_yth7iZXM → 构造基础 Grant（Hed3UXxMmVJa/YOxdPmOyr）→ WithSignedLicenseProof 绑定 proof → 写入 AccessGrant 状态 → Core session_install_license_proof 安装入口 → ApplyRuntimeAccess / 运行循环消费 Grant。
+哪个模块承担授权真实性验证？
+已证实：Go 层只做本地完整性/自洽性校验与过期检查（qUPD6VsdnQY、WithSignedLicenseProof），不是密码学真实性验证；Core 负责解析 proof 信封并提供 install_license_proof 入口，且宿主可执行文件签名通过 WinVerifyTrust 校验。
+未证实：Core 虚拟化代码内部是否以及如何进行 payload_b64/signature_b64 的密码学验签。服务端签发真实性只能在服务端验证，离线不可证实。
+哪个模块负责设备绑定？
+已证实：Core 提供 collect_hw_fingerprint 入口，并存在 MachineGuid/PhysicalDrive/SHA256 相关字符串/API；Go Grant 保存并校验 DeviceHash/DeviceMix 自洽性。
+未证实：Go 未直接证明设备字段等于本机硬件指纹；Core 是否在安装 proof 时强制比较 proof device_id 与本机指纹，因虚拟化未验证。
+哪个模块最终决定权限？
+已证实的可见权限决定：Go 层 Izu3RQ.(*EwQigKQeaaj) 的 EffectiveAccessGrant 和 IsFreeMode / AllowKeyboardMapping / AllowControlHotkeys / v_Nircl2 等，由 Run.func19 等输入管线消费。
+未证实：Core 是否独立做功能权限判定。
+本地 Grant 与 signed proof 分别承担什么职责？
+Grant：进程内可读的授权状态缓存（过期时间、Flags、设备哈希/混合值、Checksum），用于 Go 层快速门控；易受本地补丁影响（非密码学校验和）。
+Signed proof：服务端/授权方签发的凭证材料及其 envelope（payload_b64/signature_b64/key_id）；Go 将其绑定到 Grant，Core 是 proof 安装/潜在验签入口。当前静态无法确认 Core 的验签实现细节。
+目前有哪些能够证实的安全设计缺陷？
+Go 层 Grant 校验使用非密码学校验和/哈希，不能作为独立安全边界（已证实）。
+f_yth7iZXM 存在 proof 字段为空时返回高级基础 Grant 的静态代码路径（部分证实，可达性待确认）。
+expiry <= 0 被替换成 0xF48656FF 而不是拒绝（已证实代码行为，上游约束待确认）。
+Go 层设备绑定只是 Grant 内部自洽，不是与硬件指纹的直接比较；是否有 Core 兜底未证实（部分证实）。
+权限位/授权状态在多个 Go 函数中分散消费，运行期刷新一致性未证实（部分证实）。
+哪些问题因为虚拟化保护而无法确认？
+Core sender_cpp_core_begin_license_challenge / session_install_license_proof 的完整调用链与密码学验签算法、公钥/密钥来源；
+Core collect_hw_fingerprint 内部 MachineGuid / PhysicalDrive / SMBIOS 的精确读取和拼接流程；
+Core 是否独立执行功能权限强制检查；
+payload_b64 载荷内部 JSON 的完整字段与校验规则；
+Core 解析器 0x7b120 / 0x7d0c0 之后虚拟化代码的真实校验结果如何传递回 Go。
+五、阶段结论
+本阶段在不接触外网、不修改文件、不构造授权的前提下，完成了授权信任链、设备指纹与权限决策的离线审计。可以确认：
+
+授权数据装配主要由 Go 层完成，f_yth7iZXM 是唯一已定位的高级 Grant 装配入口；
+Go 层权限判定真实存在且可定位到具体 Flags 位与调用点（bit1/bit2/bit4/bit5 已证实，bit0 未发现显式检查）；
+Core 层已确认 JSON 解析函数（0x7b120、0x7d0c0）、proof 安装导出入口、硬件指纹相关字符串/API，但最关键的密码学验签与设备强绑定逻辑位于虚拟化代码中，当前无法静态确认；
+发现了若干可由代码证据支持的授权设计风险，但均可明确区分“已证实代码路径”与“可达性/可利用性未验证”，不将未验证结论写成已证实。
+本阶段到此结束；按边界要求，未继续进入脱壳、内存授权修改或授权绕过研究。
